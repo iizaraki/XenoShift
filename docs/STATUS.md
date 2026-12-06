@@ -4,6 +4,8 @@
 
 Set up the shared repository workflow before starting gameplay implementation. The initial plan exists. Repository access from both Codex accounts and the cross-account handoff have yet to be verified.
 
+The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Its historical connection notes are distinguished from current setup status; implementation has not started.
+
 ### Setup progress — 2026-12-07
 
 - Connected this workspace to `https://github.com/iizaraki/XenoShift` and verified read and push permissions for the current GitHub sign-in.
