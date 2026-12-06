@@ -11,8 +11,8 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - Connected this workspace to `https://github.com/iizaraki/XenoShift` and verified read and push permissions for the current GitHub sign-in.
 - Reviewed `main` at `028a552` (initial README commit). No open pull requests or issues existed before this setup change, and there were no existing repository instruction files to merge.
 - Added the supplied `AGENTS.md` and this status document on `codex/xenoshift-workflow-setup`, preserving the README and the supplied workflow instructions.
-- The setup handoff remains unfinished until the second Codex account verifies repository access. Keep the setup PR in draft while that check is pending; record routine verification results and next steps in its description.
-- Next: from the other account, inspect this setup branch and draft PR read-only and confirm its next step. After setup is merged, complete the default-branch and test-PR handoff check below.
+- The user requested merging the documentation into `main` before the second-account check. That check remains unfinished and will be tracked in a separate draft handoff PR; it does not block this documentation merge.
+- Next: from the other account, inspect the documentation on `main` and the draft handoff PR read-only, then complete the default-branch and test-PR check below.
 
 ## Agreed game direction
 
