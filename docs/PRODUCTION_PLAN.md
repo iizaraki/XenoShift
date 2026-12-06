@@ -6,6 +6,8 @@ The source used the working label "Alien City" and left the final name open; thi
 
 This is a build plan, not a claim that the described features exist. Proposed economy, tools, repository structure, and milestones remain proposals until implemented or explicitly decided.
 
+**Roster decision, 7 December 2026:** the initial planned roster now contains [20 Ben 10 aliens](ALIEN_ROSTER.md), with Heatblast, Four Arms, and XLR8 as the first three to build, in that order, and Alien X as a late-game unlock. The linked roster records power tiers, strengths, abilities, and proposed progression. This subsequent decision resolves the source brief's open first-alien choice; the original PDF is preserved unchanged.
+
 ## 1. Game blueprint
 
 XenoShift is a third-person, cooperative city adventure inspired by Ben 10 transformations. Players unlock aliens, respond to crimes, fight enemy NPCs, and rescue civilians. Player-versus-player combat is outside the current scope.
@@ -25,7 +27,7 @@ Suggested progression is hero XP for rank, credits for unlocks, and optional ali
 
 ### First playable milestone
 
-Prove the loop with one city block, one alien, one robbery, a transformation sequence, NPC combat, and a saved reward. Add a second alien immediately afterward to prove direct switching.
+Prove the loop with one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms immediately afterward to prove direct switching, then XLR8 as the third alien for traversal and rescue gameplay. Build toward the 20-alien roster incrementally after the core loop is verified.
 
 Preparing the original brief did not create a game, repository, installation, or connection. Subsequent setup progress is tracked separately in the status document.
 
@@ -183,10 +185,10 @@ Complete a playable loop before expanding the roster or filling the entire city.
 | Milestone | Deliverable | Ready when |
 | --- | --- | --- |
 | 1. Foundation | Third-person movement, simple blockout, source structure, and placeholder character. | Camera works near walls and the playtest is repeatable from documented setup. |
-| 2. One alien | Finished rig, core movement/attacks, human transformation, camera configuration, basic effects. | Transformation returns control reliably and all peers see the correct form. |
+| 2. One alien | Heatblast: finished rig, core movement/attacks, human transformation, camera configuration, basic effects. | Transformation returns control reliably and all peers see the correct form. |
 | 3. One crime | Robbery, enemy AI, clear objective, shared reward, and persistence. | One or several players can complete it; rewards occur once and survive rejoining. |
-| 4. Direct switching | Second alien, alien-to-alien sequence, watch selection, cooldown, and unlock path. | Health percentage is preserved; invalid space and interruptions are handled. |
-| 5. Small alpha | Third alien, rescue incident, stronger UI/audio/VFX, and finished district. | Core loops feel varied and intended devices handle a busy incident. |
+| 4. Direct switching | Four Arms as the second alien, alien-to-alien sequence, watch selection, cooldown, and unlock path. | Health percentage is preserved; invalid space and interruptions are handled. |
+| 5. Small alpha | XLR8 as the third alien, rescue incident, stronger UI/audio/VFX, and finished district. | Core loops feel varied and intended devices handle a busy incident. |
 | 6. City expansion | More districts, bank robbery, vehicle pursuits, and additional aliens. | New content reuses proven systems and passes the same checks. |
 
 ### Required playtests
@@ -199,12 +201,12 @@ Complete a playable loop before expanding the roster or filling the entire city.
 
 ### Decisions before full production
 
-- First three aliens and their roles.
+- Exact kits and balance for the selected first three: Heatblast (ranged fire), Four Arms (melee and lifting), and XLR8 (speed and rescue).
 - Visual style, target devices, and server size.
 - Transformation duration and protection; whether a form expires.
 - Exact unlock economy and which crimes can be completed solo.
 
-These decisions substantially affect art and scripting effort. After the shared repository setup is verified, choose the first alien and build the movement plus transformation prototype. Keep the larger city and roster in the backlog until that feels good to play.
+These decisions substantially affect art and scripting effort. After the shared repository setup is verified, build the movement plus transformation prototype with Heatblast. Keep the larger city and remaining roster in the backlog until that feels good to play; Alien X remains a late-game unlock.
 
 ## 9. Source workflow references
 
