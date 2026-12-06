@@ -23,7 +23,15 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 
 ## Next milestone after setup
 
-Prototype third-person movement on one city block. Add one alien, one robbery, and a saved reward. Add a second alien to verify direct switching before expanding the map and roster.
+Prototype third-person movement on one city block with **Heatblast** as the first alien, one robbery, and a saved reward. Add **Four Arms** second to verify direct switching and **XLR8** third for traversal and rescue gameplay before expanding the map and roster.
+
+### Alien roster decision - 2026-12-07
+
+- The initial planned roster is **20 Ben 10 aliens**, documented with power tiers, strengths, and signature abilities in [ALIEN_ROSTER.md](ALIEN_ROSTER.md).
+- Confirmed first-three build order: **Heatblast -> Four Arms -> XLR8**. **Alien X is a late-game unlock.** This settles the previous open question of which alien to build first.
+- Added Upgrade, Ghostfreak, Rath, Echo Echo, Jetray, Chromastone, Gravattack, and Clockwork to the original 12-alien proposal to reach 20.
+- Power tiers are XenoShift design rankings, not official canon rankings. Detailed kits, later build order, unlock costs, durations, cooldowns, and balance numbers remain proposals or open decisions.
+- All twenty aliens are unimplemented. The second-account access check remains pending in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2); its older instruction to choose the first alien is superseded by this decision. After setup, begin the Heatblast movement and transformation prototype.
 
 ## First handoff check
 
