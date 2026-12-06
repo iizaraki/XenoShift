@@ -21,3 +21,4 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 This repository currently contains planning and workflow documentation. Gameplay code, a playable place checkpoint, Rojo configuration, dependency setup, and runtime checks have not yet been added. GitHub access is verified for the current sign-in; the second-account handoff remains pending.
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
+Ignore this line
