@@ -53,6 +53,10 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **Cannonbolt is modeled and rigged in Blender.** Reuse the [source, two GLBs and curl previews](../assets/aliens/cannonbolt/README.md) for roster entry five. The standing model has 35,852 triangles and 40 bones. Eight joint tests passed in both the source and the re-imported standing GLB. The separate rolling GLB matches the closed shell and spins around its center. Next, import both forms beside Diamondhead in Studio, check scale and curl playback, and record the test-place checkpoint. Studio asset IDs and rolling gameplay are pending.
 
+### Rath art handoff
+
+**Rath is modeled and rigged in Blender and ready for likeness review.** For roster entry six, reuse the [editable source, rigged GLB, face close-up and pose sheet](../assets/aliens/rath/README.md). The face has an articulated muzzle and jaw. The rebuilt shoulders and forearms have skinned ink contours. Fourteen joint checks passed in the source and re-imported GLB. Next, compare the face and shoulders with the linked Alien Force drawing, then check scale, outlines and claw clearance beside Cannonbolt in Studio. The place checkpoint and asset IDs are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
