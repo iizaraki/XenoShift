@@ -18,7 +18,7 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 
 ## Current state
 
-Six aliens have editable Blender models and rigs. Select a character to see its source files, rigged GLB and pose instructions.
+Seven aliens have editable Blender models and rigs. Select a character to see its source files, rigged GLB and pose instructions.
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -27,6 +27,10 @@ Six aliens have editable Blender models and rigs. Select a character to see its 
 | [Diamondhead](assets/aliens/diamondhead/README.md) | [Cannonbolt](assets/aliens/cannonbolt/README.md) | [Rath](assets/aliens/rath/README.md) |
 | --- | --- | --- |
 | [![Diamondhead](assets/aliens/diamondhead/Diamondhead_Preview.png)](assets/aliens/diamondhead/README.md) | [![Cannonbolt](assets/aliens/cannonbolt/Cannonbolt_Preview.png)](assets/aliens/cannonbolt/README.md) | [![Rath](assets/aliens/rath/Rath_Preview.png)](assets/aliens/rath/README.md) |
+
+[**Humungousaur**](assets/aliens/humungousaur/README.md)
+
+<a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
