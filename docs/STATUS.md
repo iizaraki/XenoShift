@@ -31,7 +31,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 ### Four Arms art handoff
 
-**Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,880 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 is the next alien to model.
+**Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,880 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
 
 ### Alien roster decision - 2026-12-07
 
@@ -39,7 +39,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 - Confirmed first-three build order: **Heatblast -> Four Arms -> XLR8**. **Alien X is a late-game unlock.** This settles the previous open question of which alien to build first.
 - Added Upgrade, Ghostfreak, Rath, Echo Echo, Jetray, Chromastone, Gravattack, and Clockwork to the original 12-alien proposal to reach 20.
 - Power tiers are XenoShift design rankings, not official canon rankings. Detailed kits, later build order, unlock costs, durations, cooldowns, and balance numbers remain proposals or open decisions.
-- The Heatblast and Four Arms models and rigs are available in the art handoffs above. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+- The Heatblast, Four Arms and XLR8 models and rigs are available in the art handoffs on this page. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 ### XLR8 art handoff
 

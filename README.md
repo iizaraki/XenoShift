@@ -18,7 +18,7 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 
 ## Current state
 
-The first two aliens have editable Blender models and rigs. Their asset records include the source files, rigged GLBs, previews and pose instructions. Open [Heatblast](assets/aliens/heatblast/README.md) or [Four Arms](assets/aliens/four-arms/README.md). The next step is to compare them in Studio before implementing transformations. XLR8 is next in the modeling queue. The second-account handoff remains pending.
+The first three aliens have editable Blender models and rigs. Open [Heatblast](assets/aliens/heatblast/README.md), [Four Arms](assets/aliens/four-arms/README.md) or [XLR8](assets/aliens/xlr8/README.md) for source files, rigged GLBs, previews and pose instructions. The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
 yo wsp lol
