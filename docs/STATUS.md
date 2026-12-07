@@ -57,6 +57,12 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **Rath is modeled and rigged in Blender and ready for likeness review.** For roster entry six, reuse the [editable source, rigged GLB, face close-up and pose sheet](../assets/aliens/rath/README.md). The face has an articulated muzzle and jaw. The rebuilt shoulders and forearms have skinned ink contours. Fourteen joint checks passed in the source and re-imported GLB. Next, compare the face and shoulders with the linked Alien Force drawing, then check scale, outlines and claw clearance beside Cannonbolt in Studio. The place checkpoint and asset IDs are pending.
 
+### Outline review after Rath
+
+Rath is on `main` through [PR #11](https://github.com/iizaraki/XenoShift/pull/11). Five earlier characters were inspected in Blender and in their GLBs. [Diamondhead’s matched renders](../assets/aliens/diamondhead/Diamondhead_Outlines.png) show the new exportable crystal contour. The refined Four Arms and XLR8 on [PR #9](https://github.com/iizaraki/XenoShift/pull/9) have a separate [outline handoff](https://github.com/iizaraki/XenoShift/pull/12). Heatblast’s emissive channels separate the basalt plates, and Cannonbolt’s modeled dark rims separate the armor through the curl. Their existing treatments were retained.
+
+Next, check the three outlined exports at normal gameplay camera distance in a Studio test place and record the checkpoint.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
