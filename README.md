@@ -18,11 +18,15 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 
 ## Current state
 
-Four aliens have editable Blender models and rigs. Select an asset to open its source files, rigged GLB and pose instructions.
+Six aliens have editable Blender models and rigs. Select a character to see its source files, rigged GLB and pose instructions.
 
-| [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) | [Diamondhead](assets/aliens/diamondhead/README.md) |
-| --- | --- | --- | --- |
-| [![Heatblast standing](assets/aliens/heatblast/Heatblast_Preview.png)](assets/aliens/heatblast/README.md) | [![Four Arms standing](assets/aliens/four-arms/FourArms_Preview.png)](assets/aliens/four-arms/README.md) | [![XLR8 mid-stride](assets/aliens/xlr8/XLR8_Stride.png)](assets/aliens/xlr8/README.md) | [![Diamondhead](assets/aliens/diamondhead/Diamondhead_Preview.png)](assets/aliens/diamondhead/README.md) |
+| [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
+| --- | --- | --- |
+| [![Heatblast](assets/aliens/heatblast/Heatblast_Preview.png)](assets/aliens/heatblast/README.md) | [![Four Arms](assets/aliens/four-arms/FourArms_Preview.png)](assets/aliens/four-arms/README.md) | [![XLR8](assets/aliens/xlr8/XLR8_Stride.png)](assets/aliens/xlr8/README.md) |
+
+| [Diamondhead](assets/aliens/diamondhead/README.md) | [Cannonbolt](assets/aliens/cannonbolt/README.md) | [Rath](assets/aliens/rath/README.md) |
+| --- | --- | --- |
+| [![Diamondhead](assets/aliens/diamondhead/Diamondhead_Preview.png)](assets/aliens/diamondhead/README.md) | [![Cannonbolt](assets/aliens/cannonbolt/Cannonbolt_Preview.png)](assets/aliens/cannonbolt/README.md) | [![Rath](assets/aliens/rath/Rath_Preview.png)](assets/aliens/rath/README.md) |
 
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
