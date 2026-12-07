@@ -73,6 +73,12 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
+### Lodestar roster decision — 8 December 2026
+
+Lodestar replaces Upgrade at entry 11 of the [20-alien roster](ALIEN_ROSTER.md). His XenoShift power tier is S, with magnetism as his combat and rescue specialty.
+
+Humungousaur reached main through [PR #14](https://github.com/iizaraki/XenoShift/pull/14). The next design task is to agree on movesets before starting another alien model.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.

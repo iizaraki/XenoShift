@@ -2,7 +2,7 @@
 
 Decision recorded: 7 December 2026. Initial roster target: **20 Ben 10 aliens** from the classic continuity (the original series, Alien Force, Ultimate Alien, and Omniverse).
 
-The first three to build are **Heatblast, Four Arms, and XLR8, in that order**. **Alien X is a late-game unlock.** The roster includes the previously discussed 12 aliens plus Upgrade, Ghostfreak, Rath, Echo Echo, Jetray, Chromastone, Gravattack, and Clockwork to reach 20.
+The first three to build are **Heatblast, Four Arms, and XLR8, in that order**. **Alien X is a late-game unlock.** On 8 December 2026, Lodestar replaced Upgrade in slot 11 at XenoShift tier S.
 
 Twenty is the initial planned roster. The first playable loop starts with Heatblast. The models and rigs for [Heatblast](../assets/aliens/heatblast/README.md), [Four Arms](../assets/aliens/four-arms/README.md), [XLR8](../assets/aliens/xlr8/README.md), [Diamondhead](../assets/aliens/diamondhead/README.md) and [Cannonbolt](../assets/aliens/cannonbolt/README.md) are complete in Blender. The [Rath](../assets/aliens/rath/README.md) and [Humungousaur](../assets/aliens/humungousaur/README.md) models and rigs are ready for likeness review. Gameplay implementation is pending. The original [production brief](reference/Alien_City_Game_Production_Plan.pdf) records the earlier scope.
 
@@ -12,7 +12,7 @@ Twenty is the initial planned roster. The first playable loop starts with Heatbl
 
 - **SSS:** reality-level headline transformation.
 - **SS:** exceptional boss-event or time-control power.
-- **S:** high-impact energy or gravity specialist.
+- **S:** high-impact specialist in energy, magnetism, or gravity.
 - **A:** strong specialist or versatile combat form.
 - **B:** core combat, mobility, or utility form that remains useful throughout progression.
 
@@ -34,7 +34,7 @@ The numbers identify roster entries in proposed development order; they are not 
 | 8 | [Swampfire](https://ben10.fandom.com/wiki/Swampfire) | A | Regeneration and battlefield control | Fire generation, plant manipulation, regenerating his body. |
 | 9 | [Big Chill](https://ben10.fandom.com/wiki/Big_Chill_%28Classic%29) | A | Evasion and freezing | Ice breath, flight, phasing through solid matter. |
 | 10 | [Echo Echo](https://ben10.fandom.com/wiki/Echo_Echo) | A | Group control | Sonic attacks and self-duplication. |
-| 11 | [Upgrade](https://ben10.fandom.com/wiki/Upgrade_%28Classic%29) | B | Technology interaction | Merges with, controls, and enhances technology; reshapes his body. |
+| 11 | [Lodestar](https://dwaynemcduffie.com/wp-content/uploads/2024/07/WEBSITE-B10Evolutions-ep102-Duped-SCRIPT-AS-RECORDED.pdf#page=32) | S | Magnetic control in combat and rescues | Attracts and repels magnetic metal. |
 | 12 | [Ghostfreak](https://ben10.fandom.com/wiki/Ghostfreak) | A | Stealth and infiltration | Invisibility, intangibility, flight, possession. |
 | 13 | [Jetray](https://ben10.fandom.com/wiki/Jetray_%28Classic%29) | B | Fast aerial travel | High-speed flight and neuroshock blasts from eyes and tail. |
 | 14 | [Chromastone](https://ben10.fandom.com/wiki/Chromastone_%28Classic%29) | A | Energy defense and ranged attacks | Energy absorption, conversion and redirection, energy beams, flight. |
@@ -60,7 +60,7 @@ The names and order are confirmed. The exact kits above are implementation propo
 | Stage | Aliens | Purpose |
 | --- | --- | --- |
 | First playable loop and small alpha | Heatblast, Four Arms, XLR8 | Ranged combat, melee, direct switching, and fast city traversal. |
-| Expanded city roster | Diamondhead, Cannonbolt, Rath, Humungousaur, Swampfire, Big Chill, Echo Echo, Upgrade, Ghostfreak, Jetray, Chromastone | Defense, rescues, strength, crowd control, stealth, technology, and flight. Add incrementally after the core loop passes its checks. |
+| Expanded city roster | Diamondhead, Cannonbolt, Rath, Humungousaur, Swampfire, Big Chill, Echo Echo, Lodestar, Ghostfreak, Jetray, Chromastone | Defense, rescues, strength, crowd control, stealth, magnetic control, and flight. Add incrementally after the core loop passes its checks. |
 | Advanced progression | Feedback, Gravattack, Clockwork, Way Big, Atomix | Energy counters, gravity/time mechanics, and large outdoor boss events. |
 | Late-game headline unlock | Alien X | A major progression reward with a spectacular but bounded gameplay kit. |
 
@@ -86,7 +86,7 @@ These are game adaptations. They do not claim that canon Alien X is restricted t
 - **Swampfire:** tune regeneration with the shared health-percentage switching rule; changing forms must not grant free healing.
 - **Big Chill and Ghostfreak:** bound phasing to valid mission areas. Ghostfreak possession, if implemented, should target eligible NPCs rather than other players.
 - **Echo Echo:** cap active clones and clean them up on death, switching, and mission end. Clones must not multiply rewards.
-- **Upgrade:** begin with explicitly supported interactable devices; avoid promising arbitrary control of every city object.
+- **Lodestar** can use designated metal objects in city encounters. Pulling a shield away from an NPC or lifting a steel beam during a rescue are candidate interactions for moveset review.
 - **Chromastone and Feedback:** differentiate a flying energy defender from an absorption-focused counter attacker. Set absorption limits and eligible energy types.
 - **Gravattack and Clockwork:** limit affected targets, radius, and duration; preserve authoritative mission state and boss rules.
 - **Way Big and Atomix:** reserve large effects for appropriate outdoor encounters; validate space, camera framing, and performance before enabling them in crowded districts.
