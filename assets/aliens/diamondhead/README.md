@@ -1,0 +1,27 @@
+# Diamondhead
+
+The replacement character was built in an empty Blender scene from the original-series illustration selected for XenoShift. The crown, face, arm volumes, torso, legs and skeleton are new. The saved neutral camera follows the illustration’s three-quarter view. The geometry uses corresponding points on the two arms to establish their thickness. The single drawing leaves the rear surfaces open to interpretation. [Original-series reference](https://ben10hero.com/wp-content/uploads/2016/07/diamondhead_os.png)
+
+![Diamondhead in the reference stance](Diamondhead_Preview.png)
+
+## Assets
+
+| File | Use |
+| --- | --- |
+| [Blender source](Diamondhead.blend) | Editable mesh, FK rig, two packed textures and the reference camera |
+| [Skinned GLB](Diamondhead.glb) | Neutral character with its skeleton and embedded PBR material |
+| [Color atlas](Diamondhead_Color.png) and [surface map](Diamondhead_Surface.png) | 1024 × 512 maps for the crystal, costume and dial |
+| [Close-up](Diamondhead_Detail.png) | Compare the swept crown, eyes, chin and shoulder plates with the drawing |
+| [Rear](Diamondhead_Back.png) and [bent-arm pose](Diamondhead_Pose.png) | Inspect the model’s volume and shoulder movement under studio lights |
+
+The reference-angle and close-up renders use flatter color and ink contours for comparison with the cartoon. The GLB uses the character’s color and roughness maps.
+
+## Inspect the arms
+
+In Blender, select `Diamondhead`, enter Edit Mode and use Face Select. On each arm the broad shoulder plate is one five-sided face. The broad biceps face and each of the two long gauntlet panels are individual quads. They can be identified by the `Arm panel` integer face attribute and the matching numbered labels on the mesh object. GLB export triangulates those faces for rendering.
+
+Select `Diamondhead_Rig` in Pose Mode to bend `Forearm.L`, curl `Digit2.R` or rotate `Spire.L`. The source and re-imported GLB each contain one mesh, 4,126 triangles, 34 bones, one UV set and one material. Ten independent pose tests passed in each file. All eight labeled arm panels were checked in the saved Blender file for face count and flatness.
+
+## Studio handoff
+
+Review the likeness against the reference first. Then import the GLB beside Four Arms, check scale, raise both arms and inspect shoulder clearance and material response in the test place. Studio verification, asset IDs, the place checkpoint and gameplay abilities are pending.

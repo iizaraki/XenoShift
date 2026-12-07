@@ -45,6 +45,10 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **XLR8 modeling and rigging are complete in Blender.** The [asset record](../assets/aliens/xlr8/README.md) contains the editable source, the skinned GLB, the classic design reference and pose previews. Seven deformation checks passed in both files, including the articulated tail and roller. The next traversal task is to import XLR8 into a Studio test place, compare scale with Heatblast, and check wheel contact and tail clearance before authoring the run cycle. Four Arms has its own [art handoff in PR #5](https://github.com/iizaraki/XenoShift/pull/5).
 
+### Diamondhead art handoff
+
+**Replacement model and rig ready for likeness review.** The new character was built from an empty Blender scene using the confirmed original-series illustration. The [asset record](../assets/aliens/diamondhead/README.md) includes the reference, four previews, Blender source and GLB. The 4,126-triangle mesh has 34 bones. Eight broad arm panels are single planar polygons in the source. Ten isolated pose tests passed in both the saved source and the re-imported export. Next, review the likeness, then check scale and shoulder clearance beside Four Arms in Studio. Place checkpoint and asset IDs are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
