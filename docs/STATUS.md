@@ -29,7 +29,7 @@ XLR8, Four Arms and Heatblast have a second Blender art pass. Use the revised so
 
 ### Heatblast art handoff
 
-**Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 10,054 triangles and the rig has 31 bones. The revised [basalt neck collar](../assets/aliens/heatblast/Heatblast_Neck.png) passed head-turn and nod checks in the source and GLB. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.
+**Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 9,888 triangles and the rig has 31 bones. The [head and neck comparison](../assets/aliens/heatblast/Heatblast_Neck.png) shows the shorter throat, projecting chin and reshaped flame crown. The jaw and chest joins passed head-turn and nod checks in the source and GLB. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.
 
 Prototype third-person movement on one city block with **Heatblast** as the first alien, one robbery, and a saved reward. Add **Four Arms** second to verify direct switching and **XLR8** third for traversal and rescue gameplay before expanding the map and roster.
 

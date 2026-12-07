@@ -4,17 +4,17 @@ The second art pass adds raised basalt plates across the chest and both arms, wi
 
 ![Heatblast in a relaxed standing pose](Heatblast_Preview.png)
 
-The basalt collar rises behind the jaw and dips under the chin. Its glowing lower edge follows the slope of the shoulders. The collar shares vertices with the skull and upper chest.
+The skull sits forward over a short basalt throat. The chin projects over a modeled underside, and the collar widens into the shoulders. The brow and cheekbones carry the red skull markings. Four curved flame tips grow from the same mesh as the forehead.
 
-[Compare the previous neck, revised neck and side view](Heatblast_Neck.png).
+[Compare the previous and revised models at the same angle, then inspect the revised profile](Heatblast_Neck.png).
 
 ## Asset record
 
 | Property | Value |
 | --- | --- |
-| Version | 2.1, classic-series interpretation |
+| Version | 2.2, classic-series interpretation |
 | Authoring | XenoShift, modeled and rigged through the Blender Lab MCP extension in Blender 5.1.2 |
-| Geometry | One skinned mesh, 5,158 source vertices, 10,054 triangles |
+| Geometry | One skinned mesh, 5,059 source vertices, 9,888 triangles |
 | Skeleton | 31 bones including the root and three VFX sockets. The head, torso, arms, individual digits, legs, and feet can be posed. |
 | Surface | One UV set and one material. The [base color](Heatblast_Color.png) follows the beveled chest and arm plates and the molten seams. The [emissive map](Heatblast_Emissive.png) isolates the glowing areas. Both 2,048 × 2,048 maps are packed into the Blender file and embedded in the GLB. |
 | Orientation | Upright on +Z and facing -Y in Blender. The floor is at the feet, with the root at the origin. |
@@ -31,6 +31,6 @@ The basalt collar rises behind the jaw and dips under the chin. Its glowing lowe
 
 ## Verification and next use
 
-The saved Blender source was reopened and the GLB was separately reimported into Blender. Both passed deformation checks for the shoulder, forearm, hand, finger, head, thigh, shin, and foot. Clearing each test rotation returned the mesh to its bind pose. Vertex weights were normalized and the GLB retained one skinned mesh, one material, and all 31 bones. Four additional poses turned the head left and right and tilted it up and down. The jaw and collar met in each pose, the chest edge stayed anchored, and clearing the pose restored the bind shape in both files. A separate left/right test checked that the rock on each arm stayed in place when the opposite shoulder rotated.
+The saved Blender source was reopened and the GLB was separately reimported into Blender. Both passed deformation checks for the shoulder, forearm, hand, finger, head, thigh, shin, and foot. Clearing each test rotation returned the mesh to its bind pose. Vertex weights were normalized and the GLB retained one skinned mesh, one material, and all 31 bones. A topology check traced a closed surface from the chest through the throat, skull and flame tips. Four additional poses turned the head left and right and tilted it up and down. The jaw and collar met in each pose, the chest edge stayed anchored, and clearing the pose restored the bind shape in both files. A separate left/right test checked that the rock on each arm stayed in place when the opposite shoulder rotated.
 
 Next, import the GLB into a Studio test place. Check scale against the player, foot placement, skin deformation, materials, and camera clearance near walls. Record the place checkpoint and any assigned asset IDs. Movement clips, animated fire effects, and transformation gameplay are separate tasks.
