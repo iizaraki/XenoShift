@@ -23,15 +23,19 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 
 ## Next milestone after setup
 
+### Starter model revisions
+
+XLR8, Four Arms and Heatblast have a second Blender art pass. Use the revised sources and GLBs linked below for Studio testing. XLR8 has a projecting jaw, blade-shaped claws and a longer tail. Four Arms has a squared chin, fuller forearms and larger hands and feet. Heatblast has raised basalt plates, wider molten channels and a reshaped flame crown. All three exports passed their deformation checks. The next shared art task is to compare scale and ground contact in one Studio test place.
+
 ### Heatblast art handoff
 
-**Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 9,292 triangles and the rig has 31 bones. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.
+**Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 9,886 triangles and the rig has 31 bones. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.
 
 Prototype third-person movement on one city block with **Heatblast** as the first alien, one robbery, and a saved reward. Add **Four Arms** second to verify direct switching and **XLR8** third for traversal and rescue gameplay before expanding the map and roster.
 
 ### Four Arms art handoff
 
-**Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,880 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
+**Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,896 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
 
 ### Alien roster decision - 2026-12-07
 
@@ -39,15 +43,15 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 - Confirmed first-three build order: **Heatblast -> Four Arms -> XLR8**. **Alien X is a late-game unlock.** This settles the previous open question of which alien to build first.
 - Added Upgrade, Ghostfreak, Rath, Echo Echo, Jetray, Chromastone, Gravattack, and Clockwork to the original 12-alien proposal to reach 20.
 - Power tiers are XenoShift design rankings, not official canon rankings. Detailed kits, later build order, unlock costs, durations, cooldowns, and balance numbers remain proposals or open decisions.
-- The Heatblast, Four Arms and XLR8 models and rigs are available in the art handoffs on this page. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+- The Heatblast, Four Arms, XLR8 and Diamondhead models and rigs are available in the art handoffs on this page. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 ### XLR8 art handoff
 
-**XLR8 modeling and rigging are complete in Blender.** The [asset record](../assets/aliens/xlr8/README.md) contains the editable source, the skinned GLB, the classic design reference and pose previews. Seven deformation checks passed in both files, including the articulated tail and roller. The next traversal task is to import XLR8 into a Studio test place, compare scale with Heatblast, and check wheel contact and tail clearance before authoring the run cycle. Four Arms has its own [art handoff in PR #5](https://github.com/iizaraki/XenoShift/pull/5).
+**XLR8 modeling and rigging are complete in Blender.** The [asset record](../assets/aliens/xlr8/README.md) contains the editable source, the skinned GLB, the classic design reference and pose previews. Seven deformation checks passed in both files, including the articulated tail and roller. The next traversal task is to import XLR8 into a Studio test place, compare scale with Heatblast, and check wheel contact and tail clearance before authoring the run cycle. The [Four Arms asset record](../assets/aliens/four-arms/README.md) contains its current version.
 
 ### Diamondhead art handoff
 
-**Replacement model and rig ready for likeness review.** The new character was built from an empty Blender scene using the confirmed original-series illustration. The [asset record](../assets/aliens/diamondhead/README.md) includes the reference, four previews, Blender source and GLB. The 4,126-triangle mesh has 34 bones. Eight broad arm panels are single planar polygons in the source. Ten isolated pose tests passed in both the saved source and the re-imported export. Next, review the likeness, then check scale and shoulder clearance beside Four Arms in Studio. Place checkpoint and asset IDs are pending.
+**Replacement model and rig merged in [PR #8](https://github.com/iizaraki/XenoShift/pull/8).** The new character was built from an empty Blender scene using the confirmed original-series illustration. The [asset record](../assets/aliens/diamondhead/README.md) includes the reference, four previews, Blender source and GLB. The 4,126-triangle mesh has 34 bones. Eight broad arm panels are single planar polygons in the source. Ten isolated pose tests passed in both the saved source and the re-imported export. Next, review the likeness, then check scale and shoulder clearance beside Four Arms in Studio. Place checkpoint and asset IDs are pending.
 
 ## First handoff check
 

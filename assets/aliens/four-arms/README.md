@@ -1,8 +1,8 @@
 # Four Arms
 
-Second alien in the XenoShift build order. This is the editable original-series Four Arms model and rig, version 1. The model has four independently articulated arms, four amber eyes, two toes on each foot, paired forearm spurs and the Omnitrix on the upper-left sleeve.
+Second alien in the XenoShift build order. This is the editable original-series Four Arms model and rig, version 2. The model has four independently articulated arms, four amber eyes, two toes on each foot, paired forearm spurs and the Omnitrix on the upper-left sleeve. The second pass gives the chin a squarer profile, adds a brow ridge above both pairs of eyes, deepens the pectorals and forearms, and enlarges the hands and split-toed feet.
 
-![Four Arms, neutral three-quarter view](FourArms_Preview.png)
+![Four Arms in a relaxed three-quarter stance](FourArms_Preview.png)
 
 ## Files
 
@@ -19,7 +19,7 @@ The model and its texture were made in Blender and painted for this XenoShift pr
 
 Open the Blender source, select `FourArms_Rig` in the Outliner, enter Pose Mode and enable viewport overlays to see the bones. Select `UpperArm.High.L` and rotate it. Repeat with `UpperArm.Low.L`, `UpperArm.High.R` and `UpperArm.Low.R`. Each chain has a forearm, hand and finger bones. Each palm has an `FX_Palm` bone for effects. Use Pose > Clear Transform > All on the selected bones to restore their rest transforms.
 
-Verified in Blender 5.1 by reopening the source and importing the GLB into an empty scene. Both contained one skinned character mesh, 14,880 triangles, 60 bones, one UV map and one material. Vertex weights summed to one. Rotating each upper arm moved the matching hand and left the other three stationary within 0.0001 Blender units. The GLB retained its embedded texture.
+Verified in Blender 5.1 by reopening the source and importing the GLB into an empty scene. Both contained one skinned character mesh, 14,896 triangles, 60 bones, one UV map and one material. Vertex weights summed to one. Rotating each upper arm moved the matching hand and left the other three stationary within 0.0001 Blender units. The GLB retained its embedded texture.
 
 ## Studio handoff
 
