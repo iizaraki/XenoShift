@@ -4,7 +4,7 @@ Decision recorded: 7 December 2026. Initial roster target: **20 Ben 10 aliens** 
 
 The first three to build are **Heatblast, Four Arms, and XLR8, in that order**. **Alien X is a late-game unlock.** The roster includes the previously discussed 12 aliens plus Upgrade, Ghostfreak, Rath, Echo Echo, Jetray, Chromastone, Gravattack, and Clockwork to reach 20.
 
-Twenty is the initial planned roster, not a requirement to implement all twenty before testing the first playable loop or to grant all twenty at spawn. No aliens have been implemented yet. The original [production brief](reference/Alien_City_Game_Production_Plan.pdf) remains unchanged; this document records the subsequent roster decision.
+Twenty is the initial planned roster. The first playable loop starts with Heatblast. The [Heatblast model and rig](../assets/aliens/heatblast/README.md) are complete in Blender, and gameplay implementation is pending. The original [production brief](reference/Alien_City_Game_Production_Plan.pdf) records the earlier scope.
 
 ## How to read the ranking
 

@@ -23,6 +23,10 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 
 ## Next milestone after setup
 
+### Heatblast art handoff
+
+**Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 9,292 triangles and the rig has 31 bones. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.
+
 Prototype third-person movement on one city block with **Heatblast** as the first alien, one robbery, and a saved reward. Add **Four Arms** second to verify direct switching and **XLR8** third for traversal and rescue gameplay before expanding the map and roster.
 
 ### Alien roster decision - 2026-12-07
@@ -31,7 +35,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 - Confirmed first-three build order: **Heatblast -> Four Arms -> XLR8**. **Alien X is a late-game unlock.** This settles the previous open question of which alien to build first.
 - Added Upgrade, Ghostfreak, Rath, Echo Echo, Jetray, Chromastone, Gravattack, and Clockwork to the original 12-alien proposal to reach 20.
 - Power tiers are XenoShift design rankings, not official canon rankings. Detailed kits, later build order, unlock costs, durations, cooldowns, and balance numbers remain proposals or open decisions.
-- All twenty aliens are unimplemented. The second-account access check remains pending in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2); its older instruction to choose the first alien is superseded by this decision. After setup, begin the Heatblast movement and transformation prototype.
+- The Heatblast model and rig are available in the art handoff above. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 ## First handoff check
 
