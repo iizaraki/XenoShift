@@ -63,9 +63,15 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 ### Outline review after Rath
 
-Rath is on `main` through [PR #11](https://github.com/iizaraki/XenoShift/pull/11). Five earlier characters were inspected in Blender and in their GLBs. [Diamondhead’s matched renders](../assets/aliens/diamondhead/Diamondhead_Outlines.png) show the new exportable crystal contour. The refined Four Arms and XLR8 on [PR #9](https://github.com/iizaraki/XenoShift/pull/9) have a separate [outline handoff](https://github.com/iizaraki/XenoShift/pull/12). Heatblast’s emissive channels separate the basalt plates, and Cannonbolt’s modeled dark rims separate the armor through the curl. Their existing treatments were retained.
+Rath is on `main` through [PR #11](https://github.com/iizaraki/XenoShift/pull/11). Five earlier characters were inspected in Blender and in their GLBs. [Diamondhead’s matched renders](../assets/aliens/diamondhead/Diamondhead_Outlines.png) show the new exportable crystal contour. The Four Arms and XLR8 outlines landed in [PR #12](https://github.com/iizaraki/XenoShift/pull/12), which merged into [PR #9](https://github.com/iizaraki/XenoShift/pull/9). Both refined models reached main through #9. Diamondhead’s outline reached main through [PR #13](https://github.com/iizaraki/XenoShift/pull/13). The Blender source, GLB and outline comparison for each of the three characters on main matched its reviewed version. Heatblast’s emissive channels separate the basalt plates, and Cannonbolt’s modeled dark rims separate the armor through the curl. Their existing treatments were retained.
 
 Next, check the three outlined exports at normal gameplay camera distance in a Studio test place and record the checkpoint.
+
+### Humungousaur art handoff
+
+**The standard Alien Force Humungousaur model and rig are ready for likeness review.** Reuse the existing [Blender source, GLB and reference](../assets/aliens/humungousaur/README.md) for roster entry seven. The [outline comparison](../assets/aliens/humungousaur/Humungousaur_Outlines.png) uses a fresh import of the GLB. All 17 joint checks passed on both the source and the export, including motion of the outline with the jaw, fingers, toes and tail.
+
+Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
 ## First handoff check
 
