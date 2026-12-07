@@ -49,6 +49,10 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **Replacement model and rig ready for likeness review.** The new character was built from an empty Blender scene using the confirmed original-series illustration. The [asset record](../assets/aliens/diamondhead/README.md) includes the reference, four previews, Blender source and GLB. The 4,126-triangle mesh has 34 bones. Eight broad arm panels are single planar polygons in the source. Ten isolated pose tests passed in both the saved source and the re-imported export. Next, review the likeness, then check scale and shoulder clearance beside Four Arms in Studio. Place checkpoint and asset IDs are pending.
 
+### Cannonbolt art handoff
+
+**Cannonbolt is modeled and rigged in Blender.** Reuse the [source, two GLBs and curl previews](../assets/aliens/cannonbolt/README.md) for roster entry five. The standing model has 35,852 triangles and 40 bones. Eight joint tests passed in both the source and the re-imported standing GLB. The separate rolling GLB matches the closed shell and spins around its center. Next, import both forms beside Diamondhead in Studio, check scale and curl playback, and record the test-place checkpoint. Studio asset IDs and rolling gameplay are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
