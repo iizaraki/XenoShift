@@ -47,7 +47,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 ### Diamondhead art handoff
 
-**Model and rig complete in Blender.** Use the [Diamondhead asset record](../assets/aliens/diamondhead/README.md) for the source, GLB, original-series reference and three previews. The model has 4,134 triangles and 34 bones. Ten isolated pose checks passed in both the saved source and re-imported export. Next, compare scale with Four Arms in Studio and check shoulder clearance against the two back crystals. Place checkpoint and asset IDs are pending.
+**Model and rig complete in Blender.** Use the [Diamondhead asset record](../assets/aliens/diamondhead/README.md) for the source, GLB, original-series reference and four previews. The refined polygon model has 7,212 triangles and 34 bones. The GLB includes color and roughness maps for the faceted crystal and matte suit. Ten isolated pose checks passed in both the saved source and re-imported export. Next, compare scale with Four Arms in Studio and check shoulder clearance against the two back crystals. Place checkpoint and asset IDs are pending.
 
 ## First handoff check
 
