@@ -1,28 +1,27 @@
 # Diamondhead
 
-Diamondhead is roster entry four. This XenoShift model follows the original-series full-body illustration, including the sloped brow, narrow amber eyes, angular chin, tall paired back crystals and the Omnitrix on his left chest. The black half of the suit continues down his right leg and the white half down his left. [Visual reference](https://ben10hero.com/wp-content/uploads/2016/07/diamondhead_os.png)
+The replacement character was built in an empty Blender scene from the original-series illustration selected for XenoShift. The crown, face, arm volumes, torso, legs and skeleton are new. The saved neutral camera follows the illustration’s three-quarter view. The geometry uses corresponding points on the two arms to establish their thickness. The single drawing leaves the rear surfaces open to interpretation. [Original-series reference](https://ben10hero.com/wp-content/uploads/2016/07/diamondhead_os.png)
 
-![Diamondhead in a neutral stance](Diamondhead_Preview.png)
+![Diamondhead in the reference stance](Diamondhead_Preview.png)
 
-The brow, eye sockets, cheek planes and chin use modeled geometry. Narrow bevels catch light along the crystal facets. The chest panel, turned wrists and individually weighted fingers are visible in the [detail view](Diamondhead_Detail.png) and [posed view](Diamondhead_Pose.png).
+## Assets
 
-## Files
-
-| Asset | Use |
+| File | Use |
 | --- | --- |
-| [Blender source](Diamondhead.blend) | Editable neutral model, rig, packed color and surface maps, and presentation stage |
-| [Rigged GLB](Diamondhead.glb) | Character with both maps embedded for import |
-| [Base color atlas](Diamondhead_Color.png) | 512 × 512 atlas for the classic color palette |
-| [Surface map](Diamondhead_Surface.png) | 512 × 512 packed map with crystal and cloth roughness in green and metallic in blue |
-| [Rear view](Diamondhead_Back.png) | Placement and shape of the two back crystals |
-| [Posed view](Diamondhead_Pose.png) | Shoulder, elbow and hand articulation |
+| [Blender source](Diamondhead.blend) | Editable mesh, FK rig, two packed textures and the reference camera |
+| [Skinned GLB](Diamondhead.glb) | Neutral character with its skeleton and embedded PBR material |
+| [Color atlas](Diamondhead_Color.png) and [surface map](Diamondhead_Surface.png) | 1024 × 512 maps for the crystal, costume and dial |
+| [Close-up](Diamondhead_Detail.png) | Compare the swept crown, eyes, chin and shoulder plates with the drawing |
+| [Rear](Diamondhead_Back.png) and [bent-arm pose](Diamondhead_Pose.png) | Inspect the model’s volume and shoulder movement under studio lights |
 
-## Pose and verify
+The reference-angle and close-up renders use flatter color and ink contours for comparison with the cartoon. The GLB uses the character’s color and roughness maps.
 
-Open the source in Blender, enable viewport overlays and select `Diamondhead_Rig` in the Outliner. Enter Pose Mode and rotate `Forearm.L` to bend the elbow. Rotate `Digit2.R` to curl the middle finger, or `Spire.L` to adjust the left back crystal independently.
+## Inspect the arms
 
-The reopened source and freshly re-imported GLB each contained one character mesh, 7,212 triangles, 34 bones, one UV map and one material. Both retained two packed textures and normalized vertex weights. The exported material uses the surface map for roughness and metallic response. The sampled suit and crystal roughness values were 0.79 and 0.31 respectively. Ten isolated rotations covered the head, both back crystals, both upper arms, a forearm, a finger, both thighs and a shin. In each check the intended vertices moved while the comparison group stayed stationary within 0.0001 Blender units.
+In Blender, select `Diamondhead`, enter Edit Mode and use Face Select. On each arm the broad shoulder plate is one five-sided face. The broad biceps face and each of the two long gauntlet panels are individual quads. They can be identified by the `Arm panel` integer face attribute and the matching numbered labels on the mesh object. GLB export triangulates those faces for rendering.
+
+Select `Diamondhead_Rig` in Pose Mode to bend `Forearm.L`, curl `Digit2.R` or rotate `Spire.L`. The source and re-imported GLB each contain one mesh, 4,126 triangles, 34 bones, one UV set and one material. Ten independent pose tests passed in each file. All eight labeled arm panels were checked in the saved Blender file for face count and flatness.
 
 ## Studio handoff
 
-Import the GLB beside Four Arms in a Studio test place. Compare scale, check shoulder-to-spire clearance with the arms raised, and inspect the crystal highlights under the place lighting. Record the place checkpoint and asset IDs after import. Studio testing, animation clips and crystal abilities are pending.
+Review the likeness against the reference first. Then import the GLB beside Four Arms, check scale, raise both arms and inspect shoulder clearance and material response in the test place. Studio verification, asset IDs, the place checkpoint and gameplay abilities are pending.
