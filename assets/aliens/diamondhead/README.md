@@ -14,14 +14,16 @@ The replacement character was built in an empty Blender scene from the original-
 | [Close-up](Diamondhead_Detail.png) | Compare the swept crown, eyes, chin and shoulder plates with the drawing |
 | [Rear](Diamondhead_Back.png) and [bent-arm pose](Diamondhead_Pose.png) | Inspect the model’s volume and shoulder movement under studio lights |
 
-The reference-angle and close-up renders use flatter color and ink contours for comparison with the cartoon. The GLB uses the character’s color and roughness maps.
+The reference-angle portrait and close-up use Blender render lines. The current GLB also carries a deep green silhouette around the crown, spires, arms and suit. The two views below use the same camera, pose and lighting, with the contour switched on in the second view.
+
+![Diamondhead with the outline off and on](Diamondhead_Outlines.png)
 
 ## Inspect the arms
 
 In Blender, select `Diamondhead`, enter Edit Mode and use Face Select. On each arm the broad shoulder plate is one five-sided face. The broad biceps face and each of the two long gauntlet panels are individual quads. They can be identified by the `Arm panel` integer face attribute and the matching numbered labels on the mesh object. GLB export triangulates those faces for rendering.
 
-Select `Diamondhead_Rig` in Pose Mode to bend `Forearm.L`, curl `Digit2.R` or rotate `Spire.L`. The source and re-imported GLB each contain one mesh, 4,126 triangles, 34 bones, one UV set and one material. Ten independent pose tests passed in each file. All eight labeled arm panels were checked in the saved Blender file for face count and flatness.
+Select `Diamondhead_Rig` in Pose Mode to bend `Forearm.L`, curl `Digit2.R` or rotate `Spire.L`. The original surface has 4,126 triangles. The source and GLB also include a 2,718-triangle one-sided mesh named `Diamondhead_Ink`, for 6,844 triangles on the same 34-bone rig. Hide this object to inspect the original planes. Ten independent pose tests passed in each file. All eight labeled arm panels were checked in the saved Blender file for face count and flatness.
 
 ## Studio handoff
 
-Review the likeness against the reference first. Then import the GLB beside Four Arms, check scale, raise both arms and inspect shoulder clearance and material response in the test place. Studio verification, asset IDs, the place checkpoint and gameplay abilities are pending.
+Review the likeness against the reference first. Then import the GLB beside Four Arms, check scale, raise both arms and inspect shoulder clearance and material response in the test place. Four contour checks on the head, upper arm, forearm and spire passed in the saved source and a fresh GLB import. In Studio, inspect the crystal edges with backface culling enabled on the ink mesh. Studio verification, asset IDs, the place checkpoint and gameplay abilities are pending.
