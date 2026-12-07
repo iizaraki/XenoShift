@@ -15,6 +15,23 @@ Roster entry 7 is Humungousaur in his standard *Alien Force* form. The reference
 | [Turnaround and reach pose](Humungousaur_Turnaround.png) | Check the front, profile, back, arm bend and tail |
 | [Exported outline comparison](Humungousaur_Outlines.png) | Matched renders of the re-imported GLB with its three outline meshes hidden and visible |
 
+## Proportions
+
+The revised chest flares from the waist into broader shoulders. The elbows sit farther out, the forearms taper toward larger hands, and the wider feet support the stance. The comparison uses the same camera, ground plane and framing for both revisions.
+
+![Previous and revised Humungousaur at the same scale](Humungousaur_Proportions.png)
+
+Measurements are in Blender units in the neutral pose, excluding the outline. Widths were sampled on horizontal slices at corresponding fractions of standing height.
+
+| Dimension | Previous | Revised | Change |
+| --- | ---: | ---: | ---: |
+| Standing height | 6.34 | 6.92 | +9% |
+| Shoulder span | 3.53 | 4.89 | +39% |
+| Chest width | 2.20 | 3.11 | +42% |
+| Upper-arm width | 0.58 | 0.95 | +65% |
+| Forearm width | 0.83 | 1.22 | +47% |
+| Palm width | 0.74 | 1.04 | +40% |
+
 ## Open and pose
 
 1. Open the source in Blender 5.1. Press **F12** for the portrait. For the solid viewport, enable backface culling to see the outline. Turn on viewport overlays to see the bones, or select `Humungousaur_Rig` in the Outliner.
@@ -26,7 +43,7 @@ Roster entry 7 is Humungousaur in his standard *Alien Force* form. The reference
 
 ## Verification and next step
 
-The Blender source and its re-imported GLB each contain 50 bones and 44,862 triangles across 11 skinned meshes. The character uses 32,320 triangles and the three outline meshes use 12,542. The largest individual mesh is the head at 6,392 triangles. Vertex weights are normalized, with up to four influences per vertex.
+The Blender source and its re-imported GLB each contain 50 bones and 44,632 triangles across 11 skinned meshes. The character uses 32,404 triangles and the three outline meshes use 12,228. The largest individual mesh is the head at 6,392 triangles. Vertex weights are normalized, with up to four influences per vertex.
 
 Seventeen isolated joint tests passed in each file. Each rotation moved both the intended skin and its outline while an unrelated control stayed still. Tests covered the two neck joints, head, jaw, collar, upper arm, forearm, hand, finger, thumb, thigh, shin, foot, toe and three tail joints. The two embedded textures and single-sided outline material survived export. The greatest rest-position difference after re-import was under 0.000003 Blender units.
 
