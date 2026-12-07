@@ -41,6 +41,10 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 - Power tiers are XenoShift design rankings, not official canon rankings. Detailed kits, later build order, unlock costs, durations, cooldowns, and balance numbers remain proposals or open decisions.
 - The Heatblast and Four Arms models and rigs are available in the art handoffs above. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
+### XLR8 art handoff
+
+**XLR8 modeling and rigging are complete in Blender.** The [asset record](../assets/aliens/xlr8/README.md) contains the editable source, the skinned GLB, the classic design reference and pose previews. Seven deformation checks passed in both files, including the articulated tail and roller. The next traversal task is to import XLR8 into a Studio test place, compare scale with Heatblast, and check wheel contact and tail clearance before authoring the run cycle. Four Arms has its own [art handoff in PR #5](https://github.com/iizaraki/XenoShift/pull/5).
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
