@@ -50,7 +50,7 @@ The numbers identify roster entries in proposed development order; they are not 
 | Order | Alien | Proposed first gameplay kit | Prototype acceptance check |
 | --- | --- | --- | --- |
 | 1 | Heatblast | Fireball, short flame burst, and a limited fire-propelled dash. | Transform from human, restore the third-person camera, fight robbery NPCs, and save the reward without damaging other players. |
-| 2 | Four Arms | Melee combo, ground slam, and heavy lifting for rescue interactions. | Switch directly between Heatblast and Four Arms; preserve health percentage, validate space for the larger body, and keep animations and hit detection aligned. |
+| 2 | Four Arms | Melee combo, ground slam, and heavy lifting for rescue interactions. | Leave Heatblast early, wait out the shortened recharge as a human, then select Four Arms. Preserve health percentage, validate space for his larger body, and check animations and hit detection. |
 | 3 | XLR8 | Sprint, short dash, and rapid strikes; fast response to incidents. | Handle high-speed collisions and camera movement safely, reach objectives, and keep rescue rewards valid without skipping mission stages. |
 
 The names and order are confirmed. The exact kits above are implementation proposals, with damage, cooldowns, durations, controls, and animation requirements still to be tuned. First-player ownership and exact unlock costs for these three are not yet decided.
@@ -59,7 +59,7 @@ The names and order are confirmed. The exact kits above are implementation propo
 
 | Stage | Aliens | Purpose |
 | --- | --- | --- |
-| First playable loop and small alpha | Heatblast, Four Arms, XLR8 | Ranged combat, melee, direct switching, and fast city traversal. |
+| First playable loop and small alpha | Heatblast, Four Arms, XLR8 | Ranged combat, melee, switching through human form, and fast city traversal. |
 | Expanded city roster | Diamondhead, Cannonbolt, Rath, Humungousaur, Swampfire, Big Chill, Echo Echo, Upgrade, Ghostfreak, Jetray, Chromastone | Defense, rescues, strength, crowd control, stealth, technology, and flight. Add incrementally after the core loop passes its checks. |
 | Advanced progression | Feedback, Gravattack, Clockwork, Way Big, Atomix | Energy counters, gravity/time mechanics, and large outdoor boss events. |
 | Late-game headline unlock | Alien X | A major progression reward with a spectacular but bounded gameplay kit. |

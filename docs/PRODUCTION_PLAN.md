@@ -16,7 +16,7 @@ XenoShift is a third-person, cooperative city adventure inspired by Ben 10 trans
 
 - **One city map:** buildings, skyscrapers, roads, zebra crossings, alleys, rooftops, and basic street details. Build in sections toward one large map.
 - **Unlockable aliens:** each needs a model, rig, animations, abilities, visual effects, and sounds.
-- **Transformation cinematics:** support human-to-alien and direct alien-to-alien switching, returning cleanly to third-person play.
+- Transformation cinematics cover becoming an alien and reverting to human form. The player spends the Omnitrix recharge in human form before choosing another available alien.
 - **Crime response:** cooperation and useful contributions should matter alongside fighting.
 
 ### Proposed gameplay loop
@@ -27,7 +27,7 @@ Suggested progression is hero XP for rank, credits for unlocks, and optional ali
 
 ### First playable milestone
 
-Prove the loop with one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms immediately afterward to prove direct switching, then XLR8 as the third alien for traversal and rescue gameplay. Build toward the 20-alien roster incrementally after the core loop is verified.
+Prove the loop with one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms immediately afterward to test switching through human form, then XLR8 as the third alien for traversal and rescue gameplay. Build toward the 20-alien roster incrementally after the core loop is verified.
 
 Preparing the original brief did not create a game, repository, installation, or connection. Subsequent setup progress is tracked separately in the status document.
 
@@ -49,6 +49,12 @@ Use Luau for gameplay. Separate reusable systems from alien-specific settings so
 
 The **server** validates actions and owns damage, unlocks, rewards, mission state, and transformation approval. The **client** reads controls, presents the camera and UI, and plays responsive audiovisual feedback. Validate client reward amounts and hit claims rather than trusting them.
 
+### Blocking and movesets
+
+A successful block stops all damage from a normal punch. A blockable ability deals 10% of its usual damage through guard. An unblockable move deals its usual damage through guard. For example, a punch, a blockable ability and an unblockable ability that each ordinarily deal 100 damage deal 0, 10 and 100 respectively against a successful block.
+
+A standard alien has five base moves and a separate special ability. Two of the five bypass guard. Ultimate form has four stronger moves, two of them unblockable, and boosts the special ability. Normal punches are separate from those moves. Each alien that can punch has three punch animations, an alien-specific attack speed and a short recovery after four punches. Way Big has no normal punches.
+
 ### Per-alien configuration
 
 Use a consistent record for model references, animation IDs, movement settings, camera offset, health rules, abilities, cooldowns, effect references, sounds, and unlock requirements. Keep abilities reusable where possible.
@@ -69,7 +75,8 @@ The cinematic must preserve movement, combat, and other players' views.
 ### Supported transitions
 
 - **Human to alien:** watch activation, energy buildup, model change, and alien reveal.
-- **Alien to alien:** the current alien braces or triggers a body-mounted effect, changes form, and reveals the next alien. No human watch animation is required.
+- **Early switch.** The player reverts to their human avatar. The previous alien’s individual cooldown starts immediately and scales with the fraction of its active time used. At 50% charge remaining, it takes half its normal cooldown. The Omnitrix also enters a shortened recharge. While it recharges, every alien is unavailable. Once it is ready, the player can select any eligible alien. The previous alien also needs its individual cooldown to expire.
+- **Full timeout.** Each alien has an active time limit. At expiry, the player returns to human form for the full Omnitrix recharge. The previous alien also has its normal individual cooldown.
 - **Alien to human:** a short reverse transition restores the player's appearance and normal movement.
 
 ### Recommended cinematic rules
@@ -78,7 +85,7 @@ Use a longer first-unlock reveal and a short repeat sequence during missions. Ma
 
 Preserve health percentage when switching. Define brief transition protection and a shared cooldown so switching cannot provide constant invulnerability. Fit the camera to large and small aliens and restore the correct view even after failure.
 
-**Acceptance check:** two players can transform simultaneously; both see the correct forms and effects; each camera returns to its own character; direct switching grants no free healing.
+**Acceptance check:** two players can transform simultaneously; both see the correct forms and effects; each camera returns to its own character; switching preserves health percentage. On an early exit at half charge, verify that the player becomes human, the previous alien starts half its individual cooldown, and another eligible alien becomes selectable only after the shortened watch recharge.
 
 ## 4. Alien art and animation
 
@@ -187,7 +194,7 @@ Complete a playable loop before expanding the roster or filling the entire city.
 | 1. Foundation | Third-person movement, simple blockout, source structure, and placeholder character. | Camera works near walls and the playtest is repeatable from documented setup. |
 | 2. One alien | Heatblast: finished rig, core movement/attacks, human transformation, camera configuration, basic effects. | Transformation returns control reliably and all peers see the correct form. |
 | 3. One crime | Robbery, enemy AI, clear objective, shared reward, and persistence. | One or several players can complete it; rewards occur once and survive rejoining. |
-| 4. Direct switching | Four Arms as the second alien, alien-to-alien sequence, watch selection, cooldown, and unlock path. | Health percentage is preserved; invalid space and interruptions are handled. |
+| 4. Switching through human form | Four Arms as the second alien, early reversion, watch recharge, per-alien cooldown, and unlock path. | Health percentage is preserved; invalid space and interruptions are handled. |
 | 5. Small alpha | XLR8 as the third alien, rescue incident, stronger UI/audio/VFX, and finished district. | Core loops feel varied and intended devices handle a busy incident. |
 | 6. City expansion | More districts, bank robbery, vehicle pursuits, and additional aliens. | New content reuses proven systems and passes the same checks. |
 
@@ -203,7 +210,7 @@ Complete a playable loop before expanding the roster or filling the entire city.
 
 - Exact kits and balance for the selected first three: Heatblast (ranged fire), Four Arms (melee and lifting), and XLR8 (speed and rescue).
 - Visual style, target devices, and server size.
-- Transformation duration and protection; whether a form expires.
+- Per-alien time limits and full cooldowns, full and shortened Omnitrix recharge durations, the next alien’s starting charge after recharge, and transition protection.
 - Exact unlock economy and which crimes can be completed solo.
 
 These decisions substantially affect art and scripting effort. After the shared repository setup is verified, build the movement plus transformation prototype with Heatblast. Keep the larger city and remaining roster in the backlog until that feels good to play; Alien X remains a late-game unlock.
