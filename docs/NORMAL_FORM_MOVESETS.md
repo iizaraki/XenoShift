@@ -10,6 +10,23 @@
 - Every unblockable has a visible windup and a way to evade it after the warning starts. A move can bypass ordinary guard while encounter shields, invulnerable phases, solid cover and movement boundaries still apply. The server resolves hits and each target's eligibility.
 - The table uses the approved S-tier Lodestar for slot 11. Alien X stays the late-game unlock. [Project roster](ALIEN_ROSTER.md) · [Lodestar roster change in PR #15](https://github.com/iizaraki/XenoShift/pull/15)
 
+## Weight and impact damage
+
+Each alien has a gameplay weight expressed as a multiplier. These are starting values for playtests. Apply the attacking alien’s multiplier to the base damage of a body impact, then apply the move’s ordinary guard rule. Punches, body checks, rolls into an enemy and direct stomps qualify. Fire, beams, psychic attacks and emitted shockwaves use their listed damage. An impact can hit each target once per strike.
+
+| Gameplay weight | Aliens |
+| --- | --- |
+| 0.75× | Echo Echo, Ghostfreak |
+| 0.90× | XLR8, Big Chill, Jetray |
+| 1.00× | Heatblast, Swampfire, Feedback, Alien X |
+| 1.15× | Rath, Lodestar |
+| 1.30× | Diamondhead, Chromastone, Clockwork, Atomix |
+| 1.50× | Four Arms, Cannonbolt, Humungousaur |
+| 1.75× | Gravattack |
+| 2.00× | Way Big |
+
+For a hard landing directly on a hostile target, start with 20 base damage at a downward speed of at least 35 studs/second. That gives Echo Echo 15 damage, Humungousaur 30 and Way Big 40 before guard. A successful guard takes 10% of an ordinary landing. If a move such as Drop Ball already scores the impact, resolve its own damage and guard rule once. Walking through someone, hovering, teleporting, or passing through a target while intangible deals zero contact damage. Apply the existing PvE/PvP target rules to every impact.
+
 ## Moves by alien
 
 | Alien | Standard moves | Two unblockable attacks | Special ability |
@@ -33,11 +50,29 @@
 | 17. Clockwork | **Time Ray** slow one target<br>**Pendulum Sweep** sweep a close arc<br>**Fast Forward** briefly accelerate his own movement | **Stasis Dial** a closing clock face strikes once and briefly holds enemies inside<br>**Afterstrike** a ticking afterimage strikes its marked spot on the final beat | **Time Anchor** mark safe ground and reactivate to return there if the path is still allowed. Only Clockwork’s position rewinds. Health, ability cooldowns and transformation timers keep their current values. |
 | 18. Way Big | **Giant Sweep** clear a broad arc with one foot | **Quake Stomp** lift a foot, then send a ground ring outward<br>**Titan Toss** reach down with both hands. Throw an eligible giant NPC, or strike for stagger against a boss or smaller opponent. | **Cosmic Ray** cross his forearms and channel a long-range beam down a fixed outdoor lane. Guard reduces its damage. |
 | 19. Atomix | **Atom Bolt** quick energy sphere<br>**Reactor Pulse** push enemies out of close range<br>**Jet Ascent** burst upward for a new firing angle | **Fusion Sphere** a slow, bright orb bursts at its marked destination<br>**Core Sweep** a charged beam sweeps one readable arc | **Reactor Overdrive** hold still to build charge, then spend it to widen the next Atom Bolt or Reactor Pulse. Both keep their usual guard behavior. |
-| 20. Alien X | **Starbolt** precise ranged shot<br>**Space Fold** blink to a visible safe point<br>**Celestial Lift** lift an eligible NPC or object. Against a player, lift loose debris as a blockable shot. | **Pocket Stasis** a shrinking star ring bursts once, briefly freezing ordinary NPCs. Players keep movement and take only the hit.<br>**Spatial Collapse** marked edges fold inward and deal one hit | **Celestial Verdict** mark a target area and ask Bellicus and Serena for a ruling. On unanimous approval, a giant fist outlined in stars strikes the marked area once for heavy damage. |
+| 20. Alien X | **Starbolt** precise ranged shot<br>**Pocket Stasis** a shrinking star ring briefly freezes ordinary NPCs and deals one blockable hit. Players keep movement.<br>**Celestial Lift** lift an eligible NPC or object. Against a player, lift loose debris as a blockable shot. | **Spatial Collapse** marked edges fold inward and deal one hit<br>**Celestial Verdict** mark an area for a heavy strike from a giant fist outlined in stars. Both voices must agree. | **Space Fold** hold R to extend range, aim with the camera and release to teleport instantly. Alien X arrives hovering. |
+
+### Space Fold and permanent hover
+
+Alien X always floats in normal and Ultimate form, including at rest, while moving, guarding, charging and recovering. His feet stay clear of the floor. He can arrive at a clear point in midair and hold that altitude.
+
+Hold the special input (R on keyboard) to preview a destination along the current camera aim. Release to teleport there instantly. A tap gives a short blink. Range grows every completed 0.25 seconds, up to 24 steps. At 6 seconds the teleport fires automatically. Releasing afterward cannot fire it again. Ultimate uses the same input, timing and targeting with faster range growth.
+
+Proposed distance tuning starts both forms at 16 studs. Each of the first eight steps adds 4 studs in normal form, the next eight add 8 each, and the last eight add 12 each. Ultimate doubles each step to 8, 16 and 24 studs. The preview follows the camera as the player aims. Examples below assume open space.
+
+| Hold time | Normal range | Ultimate range |
+| --- | ---: | ---: |
+| Tap | 16 studs | 16 studs |
+| 0.25 s | 20 studs | 24 studs |
+| 2 s | 48 studs | 80 studs |
+| 4 s | 112 studs | 208 studs |
+| 6 s | 208 studs | 400 studs |
+
+Measure travel from Alien X. Stop the preview at the first obstruction with enough clearance for his full body. The server checks charge time, path, clearance and arena bounds again when the teleport fires. If the path becomes blocked, shorten it to the last valid point. If there is no safe destination, he stays in place. Space Fold uses its own cooldown and needs no vote.
 
 ### Celestial Verdict vote
 
-When the server accepts an activation, it locks the target area and rolls once for each voice. Bellicus and Serena each have an independent 50% chance to agree. Players see the target outline and hear both answers. Two yes votes call down the fist (25%). Any no vote dismisses the outline and deals zero damage (75%). Either outcome starts the same full special cooldown when the vote resolves. Repeated inputs during the vote or cooldown cannot start a second vote.
+Celestial Verdict is normal-form move 5. When the server accepts the attack, it locks the target area and rolls once for each voice. Bellicus and Serena each have an independent 50% chance to agree. Players see the target outline and hear both answers. Two yes votes call down the fist (25%). Any no vote dismisses the outline and deals zero damage (75%). Either outcome starts the same full move 5 cooldown when the vote resolves. An approved hit bypasses guard and respects boss phase shields. Repeated inputs during the vote or cooldown cannot start a second vote.
 
 ## Boss fights and future PvP
 
@@ -66,7 +101,7 @@ In a future PvP arena, ordinary guard uses the same damage rules. Give players a
 | Clockwork | Anchor behind cover, draw a sweeping attack away from allies and rewind to the anchor. | Cover the visible anchor or leave the ticking dial. Damage dealt before his return sticks. |
 | Way Big | Contest a giant enemy outdoors. Jumpable ground rings clear escorts while Cosmic Ray punishes a stationary weak point. | Leave the stomp ring or jump it. His forearm cross fixes the beam lane, giving time to step aside or guard. |
 | Atomix | Charge during a quiet phase and widen a pulse to strip away clustered reinforcements. | Pressure the stationary charge or wait out the slow sphere behind cover. Step behind the sweeping beam. |
-| Alien X | Call for Celestial Verdict as the boss exposes a weak point. An approved strike deals heavy damage during that opening. Boss phase shields still apply. | Move out of the marked area while the voices vote, or hold guard to take 10% of the hit if it lands. |
+| Alien X | Aim Space Fold past a sweep to reach the boss’s exposed flank. Call for Verdict while the weak point is vulnerable. | Leave the marked area while the voices vote. A successful Verdict bypasses guard. Watch where Alien X reappears after Space Fold. |
 
 ## Reference choices
 
@@ -81,4 +116,6 @@ Alien X’s two-voice windup draws on Ben’s debate with Bellicus and Serena in
 1. Run the one-block robbery as Heatblast. Aim Fireball at one robber, interrupt a group with Flame Burst, and cut off a getaway route with Firebreak. Check that a civilian, teammate or mission trigger in the fire stays safe.
 2. At a training dummy, use 100 test damage for a punch, Fireball and Flame Pillar. Expect 0, 10 and 100 damage against a successful guard. Walk out of the pillar’s warning circle and expect zero. Check the result on the server and both clients.
 3. In an isolated boss test, try the pillar during a shield phase and an exposed phase. In an opt-in two-player test, verify that the second client can see the warning and dodge. Tune damage, windup, recovery, charge caps and cooldowns from those results before expanding to the other 19.
-4. For Celestial Verdict, force each of the four vote pairs once. Expect one strike on yes/yes and zero on each other pair. Confirm the same full special cooldown on all four, including a successful vote where the defender dodges. Repeated inputs during deliberation must yield only the original result.
+4. For Celestial Verdict, force each of the four vote pairs once. Expect one strike on yes/yes and zero on each other pair. Confirm the same full move 5 cooldown on all four, including a successful vote where the defender dodges. An approved hit deals full damage through guard. Repeated inputs during deliberation must yield only the original result.
+5. Compare both Space Fold ranges at the times above, just below a step and on a blocked camera line. Check that aiming upward ends in a hover and releasing R after the automatic cast causes a single teleport. Verify that a Verdict veto leaves Space Fold available if its own cooldown is ready.
+6. Drop Echo Echo, Humungousaur and Way Big onto the same hostile dummy at 35 studs/second. Compare the unguarded results with the weight examples. Check a standing overlap, an allied target and a teleport arrival for zero damage.

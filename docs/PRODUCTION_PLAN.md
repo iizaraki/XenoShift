@@ -59,7 +59,7 @@ The [normal-form moveset table](NORMAL_FORM_MOVESETS.md) proposes the individual
 
 ### Per-alien configuration
 
-Use a consistent record for model references, animation IDs, movement settings, camera offset, health rules, abilities, cooldowns, effect references, sounds, and unlock requirements. Keep abilities reusable where possible.
+Use a consistent record for model references, animation IDs, movement settings, [impact weight](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage), camera offset, health rules, abilities, cooldowns, effect references, sounds, and unlock requirements. Keep abilities reusable where possible.
 
 ## 3. Transformations and camera
 

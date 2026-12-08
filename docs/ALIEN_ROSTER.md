@@ -74,7 +74,7 @@ Keep Alien X as the strongest headline transformation while preserving reasons t
 
 - Propose a late-game milestone or quest unlock; do not invent a required level, price, or purchase mechanism yet.
 - Use a limited active window and a long cooldown, with exact values decided by playtests.
-- Prototype local time-freeze, telekinetic control and a heavy strike that requires both voices to agree. See the [Celestial Verdict vote](NORMAL_FORM_MOVESETS.md#celestial-verdict-vote).
+- Alien X always hovers. His special is a camera-aimed teleport in both forms. His fifth normal move is a heavy strike that requires both voices to agree. See [Space Fold](NORMAL_FORM_MOVESETS.md#space-fold-and-permanent-hover) and the [Celestial Verdict vote](NORMAL_FORM_MOVESETS.md#celestial-verdict-vote).
 - Validate abilities on the server. Bosses need explicit resistance rules; time effects must not freeze the entire server, duplicate payouts, reset progression, or affect other players' control.
 - Give the first unlock an extended reveal and subsequent transformations a shorter sequence.
 
