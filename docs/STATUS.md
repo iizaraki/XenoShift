@@ -104,6 +104,12 @@ All ten models preceding Lodestar were reviewed from the front and side. Humungo
 
 Next, test the revised GLBs at gameplay distance in Studio, starting with Humungousaur beside Rath. When combining the Heatblast model with [PR #20](https://github.com/iizaraki/XenoShift/pull/20), use its animated source and run the verified profile script.
 
+### Ghostfreak art handoff
+
+Ghostfreak, roster entry 12, has an original-series model ready for likeness review. The [asset record](../assets/aliens/ghostfreak/README.md) links the editable Blender file, static GLB, series references and turnaround. Five outline meshes follow the shroud, cowl, arms and tail. The export retained the finger gaps and reproduced the Blender geometry.
+
+Next, review the cowl, hands and tail against the reference. After approval, rig the character and outlines in this model’s branch. Studio verification and asset IDs are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.

@@ -48,6 +48,10 @@ Eleven aliens have Blender models and rigs. Select a character for source files,
 
 <a href="assets/aliens/lodestar/README.md"><img src="assets/aliens/lodestar/Lodestar_Preview.png" width="220" alt="Alien Force Lodestar with a floating metal head and gold pincers"></a>
 
+[**Ghostfreak · model ready for likeness review**](assets/aliens/ghostfreak/README.md)
+
+<a href="assets/aliens/ghostfreak/README.md"><img src="assets/aliens/ghostfreak/Ghostfreak_Preview.png" width="220" alt="Original-series Ghostfreak in his grey shroud with a single pink eye and curled tail"></a>
+
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
