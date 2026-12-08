@@ -44,6 +44,10 @@ Ten aliens have Blender models and rigs. Select a character for source files, pr
 
 <a href="assets/aliens/echo-echo/README.md"><img src="assets/aliens/echo-echo/EchoEcho_Preview.png" width="220" alt="Echo Echo in his Alien Force suit"></a>
 
+[**Lodestar · model ready for likeness review**](assets/aliens/lodestar/README.md)
+
+<a href="assets/aliens/lodestar/README.md"><img src="assets/aliens/lodestar/Lodestar_Preview.png" width="220" alt="Alien Force Lodestar with a floating metal head and gold pincers"></a>
+
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
