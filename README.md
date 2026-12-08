@@ -18,7 +18,7 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 
 ## Current state
 
-Nine aliens have Blender models and rigs. Select a character for source files, previews and verification.
+Ten aliens have Blender models and rigs. Select a character for source files, previews and verification.
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -39,6 +39,10 @@ Nine aliens have Blender models and rigs. Select a character for source files, p
 [**Big Chill**](assets/aliens/big-chill/README.md)
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
+
+[**Echo Echo**](assets/aliens/echo-echo/README.md)
+
+<a href="assets/aliens/echo-echo/README.md"><img src="assets/aliens/echo-echo/EchoEcho_Preview.png" width="220" alt="Echo Echo in his Alien Force suit"></a>
 
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 

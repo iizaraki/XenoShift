@@ -85,6 +85,12 @@ Big Chill’s approved *Alien Force* model has a 56-bone rig in both the spread 
 
 The source passed 28 independent joint checks. The reimported spread and cloaked GLBs passed 23 and 13 respectively. Next, import both GLBs into a Studio test place and check wing clearance and the cloak silhouette at gameplay distance. The place checkpoint, asset IDs and gameplay animations are pending.
 
+### Echo Echo art handoff
+
+Echo Echo’s approved *Alien Force* model has a 38-bone rig. Both shoulder cables flex with the head, clavicles and arms while their ends follow the ear receivers and backpack. The [asset handoff](../assets/aliens/echo-echo/README.md) includes the Blender source, neutral and open-mouth rigged GLBs, and a [front and rear motion preview](../assets/aliens/echo-echo/EchoEcho_Rig.gif).
+
+The source and both reimported GLBs each passed 38 independent joint checks and a 53-frame deformation test across all ten outlined regions. Next, import both forms into a Studio test place and check cable clearance and outline visibility at gameplay distance. The place checkpoint, asset IDs and gameplay effects are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
