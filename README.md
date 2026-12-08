@@ -18,7 +18,7 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 
 ## Current state
 
-Ten aliens have Blender models and rigs. Select a character for source files, previews and verification.
+Eleven aliens have Blender models and rigs. Select a character for source files, previews and verification.
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -43,6 +43,10 @@ Ten aliens have Blender models and rigs. Select a character for source files, pr
 [**Echo Echo**](assets/aliens/echo-echo/README.md)
 
 <a href="assets/aliens/echo-echo/README.md"><img src="assets/aliens/echo-echo/EchoEcho_Preview.png" width="220" alt="Echo Echo in his Alien Force suit"></a>
+
+[**Lodestar**](assets/aliens/lodestar/README.md)
+
+<a href="assets/aliens/lodestar/README.md"><img src="assets/aliens/lodestar/Lodestar_Preview.png" width="220" alt="Alien Force Lodestar with a floating metal head and gold pincers"></a>
 
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 

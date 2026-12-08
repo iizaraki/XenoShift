@@ -92,6 +92,12 @@ Echo Echo’s approved *Alien Force* model has a 38-bone rig. Both shoulder cabl
 
 The source and both reimported GLBs each passed 38 independent joint checks and a 53-frame deformation test across all ten outlined regions. Next, import both forms into a Studio test place and check cable clearance and outline visibility at gameplay distance. The place checkpoint, asset IDs and gameplay effects are pending.
 
+### Lodestar art handoff
+
+Lodestar’s *Alien Force* model and 29-bone rig are complete in Blender. The shoulder arch is 27% deeper in profile. The [asset record](../assets/aliens/lodestar/README.md) links the source, skinned GLB, profile comparison, motion preview and series references. Both the source and reimported GLB passed 29 individual bone checks and a 49-frame pose test across all 21 meshes. The floating head cleared the shoulders and all ten outlines followed their surfaces.
+
+Next, import Lodestar beside Echo Echo in a Studio test place and check scale, head clearance and pincer outlines at gameplay distance. The place checkpoint and asset IDs are pending. [PR #15](https://github.com/iizaraki/XenoShift/pull/15) tracks the S-tier roster swap in slot 11.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
