@@ -19,7 +19,7 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - XenoShift is a third-person Roblox game about transforming into aliens and responding to city crimes. Players can respond solo or cooperate against NPCs. PvP is deferred.
 - The long-term map is a single large city with buildings, skyscrapers, roads, zebra crossings, and mission locations. Start with one playable block.
 - Aliens are unlockable and need distinct models, rigs, animations, abilities, VFX, and sounds.
-- Transformations have cutscenes and support both human-to-alien and direct alien-to-alien switching. Return control to the third-person camera after the sequence.
+- Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
 
 ## Next milestone after setup
 
@@ -31,7 +31,7 @@ XLR8, Four Arms and Heatblast have a second Blender art pass. Use the revised so
 
 **Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 9,888 triangles and the rig has 31 bones. The [head and neck comparison](../assets/aliens/heatblast/Heatblast_Neck.png) shows the shorter throat, projecting chin and reshaped flame crown. The jaw and chest joins passed head-turn and nod checks in the source and GLB. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.
 
-Prototype third-person movement on one city block with **Heatblast** as the first alien, one robbery, and a saved reward. Add **Four Arms** second to verify direct switching and **XLR8** third for traversal and rescue gameplay before expanding the map and roster.
+Prototype third-person movement on one city block with **Heatblast** as the first alien, one robbery, and a saved reward. Add **Four Arms** second to test early switching and both cooldowns and **XLR8** third for traversal and rescue gameplay before expanding the map and roster.
 
 ### Four Arms art handoff
 
