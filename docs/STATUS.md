@@ -20,6 +20,7 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - The long-term map is a single large city with buildings, skyscrapers, roads, zebra crossings, and mission locations. Start with one playable block.
 - Aliens are unlockable and need distinct models, rigs, animations, abilities, VFX, and sounds.
 - Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
+- The [offline cooldown rule](PRODUCTION_PLAN.md#supported-transitions) is agreed. Time offline counts toward both the watch recharge and each alien’s cooldown. Persistence and rejoin playtesting are pending.
 
 ## Next milestone after setup
 

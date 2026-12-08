@@ -77,6 +77,7 @@ The cinematic must preserve movement, combat, and other players' views.
 - **Human to alien:** watch activation, energy buildup, model change, and alien reveal.
 - **Early switch.** The player reverts to their human avatar. The previous alien’s individual cooldown starts immediately and scales with the fraction of its active time used. At 50% charge remaining, it takes half its normal cooldown. The Omnitrix recharge in human form equals the full watch recharge duration multiplied by the fraction of charge used. For example, using 25% of a form with a 90-second full watch recharge gives a 22.5-second wait. While it recharges, every alien is unavailable. Once it is ready, the next eligible alien selected starts at 100% Omnitrix charge and receives its full per-alien time limit. The previous alien also needs its individual cooldown to expire.
 - **Full timeout.** Each alien has an active time limit. At expiry, the player returns to human form for the full Omnitrix recharge. The previous alien also has its normal individual cooldown.
+- **Offline cooldowns.** Time spent offline counts toward the Omnitrix recharge and each alien’s individual cooldown. The server saves a separate expiry time for each active timer. When the player rejoins any server, only the remaining time applies. An alien is available once both its own cooldown and the watch recharge have expired, provided it is otherwise eligible.
 - **Alien to human:** a short reverse transition restores the player's appearance and normal movement.
 
 ### Recommended cinematic rules
@@ -86,6 +87,8 @@ Use a longer first-unlock reveal and a short repeat sequence during missions. Ma
 Preserve health percentage when switching. Define brief transition protection and a shared cooldown so switching cannot provide constant invulnerability. Fit the camera to large and small aliens and restore the correct view even after failure.
 
 **Acceptance check:** two players can transform simultaneously; both see the correct forms and effects; each camera returns to its own character; switching preserves health percentage. For a playtest with a 90-second full watch recharge, leave Heatblast after using 50% of his charge. Verify the player becomes human, Heatblast starts half his individual cooldown, and Four Arms becomes selectable after 45 seconds if he is otherwise eligible. Select that alien and verify it starts at 100% Omnitrix charge with its full time limit.
+
+**Rejoin playtest.** Leave with 30 seconds left on the watch and 90 seconds left on Heatblast. Rejoin another server 45 seconds later. The watch should be ready, Four Arms should be selectable if otherwise eligible, and Heatblast should have 45 seconds left. Repeat from the same starting state with 90 seconds offline and verify Heatblast is ready on return.
 
 ## 4. Alien art and animation
 
