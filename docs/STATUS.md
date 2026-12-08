@@ -79,6 +79,12 @@ Swampfire, roster entry eight, has an approved *Alien Force* look and a 41-bone 
 
 Next, import Swampfire beside Heatblast in Studio and record root contact, relative scale and outline visibility at gameplay distance. The Studio checkpoint, asset IDs and gameplay animations are pending.
 
+### Big Chill art handoff
+
+Roster entry nine has an editable *Alien Force* model in likeness review. The [asset record](../assets/aliens/big-chill/README.md) links the Blender source, separate spread and cloaked GLBs, face and dorsal views, and an outline comparison. Both appearances rebuilt from the embedded scripts and passed GLB reimport checks.
+
+Next, review the wing and cloak silhouettes, then rig the approved model. Studio import, a place checkpoint and gameplay animations are pending. Swampfire is available on main through [PR #17](https://github.com/iizaraki/XenoShift/pull/17).
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
