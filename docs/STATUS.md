@@ -85,6 +85,12 @@ Big Chill’s approved *Alien Force* model has a 56-bone rig in both the spread 
 
 The source passed 28 independent joint checks. The reimported spread and cloaked GLBs passed 23 and 13 respectively. Next, import both GLBs into a Studio test place and check wing clearance and the cloak silhouette at gameplay distance. The place checkpoint, asset IDs and gameplay animations are pending.
 
+### Echo Echo art handoff
+
+Roster entry ten is ready for likeness review. The [asset record](../assets/aliens/echo-echo/README.md) includes the Blender source, GLB, turnaround and reference links. The [speaker preview](../assets/aliens/echo-echo/EchoEcho_Speaker.gif) exercises the face and outline together on the imported GLB.
+
+Next, review the neutral and open faces, then bind the body and cables. Studio validation and gameplay effects are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
