@@ -2,9 +2,9 @@
 
 ## Current milestone
 
-Set up the shared repository workflow before starting gameplay implementation. The initial plan exists. Repository access from both Codex accounts and the cross-account handoff have yet to be verified.
+The combat design covers all 20 roster entries. Eleven alien models and rigs are on the default branch. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
-The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Its historical connection notes are distinguished from current setup status; implementation has not started.
+The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
 ### Setup progress — 2026-12-07
 
@@ -21,6 +21,12 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - Aliens are unlockable and need distinct models, rigs, animations, abilities, VFX, and sounds.
 - Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
 - The [offline cooldown rule](PRODUCTION_PLAN.md#supported-transitions) is agreed. Time offline counts toward both the watch recharge and each alien’s cooldown. Persistence and rejoin playtesting are pending.
+
+### Normal-form combat design — 2026-12-09
+
+The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his chargeable teleport special, and has Celestial Verdict in normal slot 5. All twenty forms have proposed [gameplay weights for impact damage](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage). The next combat task is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
+
+The separate art handoffs cover [Heatblast’s punch and guard clips](https://github.com/iizaraki/XenoShift/pull/20) and [Ghostfreak’s outlined model](https://github.com/iizaraki/XenoShift/pull/24). Ghostfreak’s rig is pending.
 
 ## Next milestone after setup
 
@@ -42,8 +48,8 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 - The initial planned roster is **20 Ben 10 aliens**, documented with power tiers, strengths, and signature abilities in [ALIEN_ROSTER.md](ALIEN_ROSTER.md).
 - Confirmed first-three build order: **Heatblast -> Four Arms -> XLR8**. **Alien X is a late-game unlock.** This settles the previous open question of which alien to build first.
-- Added Upgrade, Ghostfreak, Rath, Echo Echo, Jetray, Chromastone, Gravattack, and Clockwork to the original 12-alien proposal to reach 20.
-- Power tiers are XenoShift design rankings, not official canon rankings. Detailed kits, later build order, unlock costs, durations, cooldowns, and balance numbers remain proposals or open decisions.
+- The 7 December list included Upgrade. On 8 December, S-tier Lodestar took slot 11.
+- Power tiers are XenoShift design rankings, not official canon rankings. The current [combat design](NORMAL_FORM_MOVESETS.md) records the kits. Later build order, unlock costs and balance values remain open.
 - The Heatblast, Four Arms, XLR8 and Diamondhead models and rigs are available in the art handoffs on this page. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 ### XLR8 art handoff
@@ -74,6 +80,12 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
+### Lodestar roster decision — 8 December 2026
+
+Lodestar replaces Upgrade at entry 11 of the [20-alien roster](ALIEN_ROSTER.md). His XenoShift power tier is S, with magnetism as his combat and rescue specialty.
+
+Humungousaur reached main through [PR #14](https://github.com/iizaraki/XenoShift/pull/14). The 20 normal-form kits are now recorded in the [combat design](NORMAL_FORM_MOVESETS.md).
+
 ### Swampfire art handoff
 
 Swampfire, roster entry eight, has an approved *Alien Force* look and a 41-bone Blender rig. Reuse the [editable source and GLB](../assets/aliens/swampfire/README.md) for further work. Fourteen movement checks passed on the character and its skinned outlines in both files. The [turnaround](../assets/aliens/swampfire/Swampfire_Turnaround.png) includes a bent-arm pose.
@@ -96,7 +108,7 @@ The source and both reimported GLBs each passed 38 independent joint checks and 
 
 Lodestar’s *Alien Force* model and 29-bone rig are complete in Blender. The shoulder arch is 27% deeper in profile. The [asset record](../assets/aliens/lodestar/README.md) links the source, skinned GLB, profile comparison, motion preview and series references. Both the source and reimported GLB passed 29 individual bone checks and a 49-frame pose test across all 21 meshes. The floating head cleared the shoulders and all ten outlines followed their surfaces.
 
-Next, import Lodestar beside Echo Echo in a Studio test place and check scale, head clearance and pincer outlines at gameplay distance. The place checkpoint and asset IDs are pending. [PR #15](https://github.com/iizaraki/XenoShift/pull/15) tracks the S-tier roster swap in slot 11.
+Next, import Lodestar beside Echo Echo in a Studio test place and check scale, head clearance and pincer outlines at gameplay distance. The place checkpoint and asset IDs are pending. Lodestar occupies slot 11 at tier S in the [current roster](ALIEN_ROSTER.md).
 
 ### Earlier alien side profiles
 
