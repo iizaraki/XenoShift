@@ -73,6 +73,12 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
+### Swampfire art handoff
+
+Swampfire, roster entry eight, has an approved *Alien Force* look and a 41-bone Blender rig. Reuse the [editable source and GLB](../assets/aliens/swampfire/README.md) for further work. Fourteen movement checks passed on the character and its skinned outlines in both files. The [turnaround](../assets/aliens/swampfire/Swampfire_Turnaround.png) includes a bent-arm pose.
+
+Next, import Swampfire beside Heatblast in Studio and record root contact, relative scale and outline visibility at gameplay distance. The Studio checkpoint, asset IDs and gameplay animations are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.

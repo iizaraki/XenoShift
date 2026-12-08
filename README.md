@@ -32,6 +32,10 @@ Seven aliens have editable Blender models and rigs. Select a character to see it
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
+[**Swampfire**](assets/aliens/swampfire/README.md)
+
+<a href="assets/aliens/swampfire/README.md"><img src="assets/aliens/swampfire/Swampfire_Preview.png" width="220" alt="Swampfire in his original Alien Force form"></a>
+
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
