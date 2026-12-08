@@ -1,6 +1,6 @@
 # Normal-form movesets
 
-**Design draft for playtesting.** Heatblast controls space, Four Arms moves heavy objects and enemies, and XLR8 gets people out of danger. These three can play the same robbery and contribute in different ways. The roster below extends that idea to all 20 aliens, including future boss fights and PvP.
+**Design draft for playtesting.** Heatblast controls space, Four Arms moves heavy objects and enemies, and XLR8 can catch a getaway car before it clears the block. These three can play the same robbery and contribute in different ways. The roster below extends that idea to all 20 aliens, including future boss fights and PvP.
 
 ## Combat rules
 
@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | 1. Heatblast | **Fireball** single aimed shot<br>**Flame Burst** short cone that pushes enemies back<br>**Jet Dash** short directional burst | **Flame Pillar** a glowing circle erupts underfoot<br>**Firebreak** trace a burning line that flares after a beat | **Fire Surf** ride a slab of rock on a fire jet to cross streets or reach a rooftop. |
 | 2. Four Arms | **Four-Hit Rush** alternating upper and lower fists<br>**Twin Uppercut** lift one nearby enemy<br>**Thunderclap** shove a crowd away from a civilian | **Seismic Slam** raised fists signal a ground wave to jump<br>**Grab and Toss** catch one enemy in reach and choose where it lands | **Heavy Lift** carry tagged heavy debris, set it down as cover, or throw it. The thrown hit is blockable. |
-| 3. XLR8 | **Quick Step** short sidestep or forward dash<br>**Passing Strike** clip one target on a drive-by<br>**Vortex Run** circle a spot to draw enemies inward | **Redline Rush** crouch, then sprint down a fixed lane<br>**Skid Sweep** hook back through a visible curved skid trail | **Rescue Relay** enter a steerable sprint and carry one consenting ally or mission civilian to safety. |
+| 3. XLR8 | **Quick Step** short sidestep or forward dash<br>**Passing Strike** clip one target on a drive-by<br>**Vortex Run** circle a spot to draw enemies inward | **Redline Rush** crouch, then sprint down a fixed lane<br>**Skid Sweep** hook back through a visible curved skid trail | **Ultra Speed** briefly accelerate well beyond his normal run. Keep steering to weave between hazards, overtake a getaway car or flank an enemy. A blue trail shows his route. |
 | 4. Diamondhead | **Shard Volley** fan of crystal shards<br>**Blade Sweep** wide crystal-arm slash<br>**Ricochet Shard** bank one shot off a crystal wall | **Fault Spire** a ground crack marks the rising spike<br>**Crystal Vise** two ridges close on a marked gap and strike anyone caught between them | **Crystal Architect** place a temporary wall for cover or a ramp for a rescue. His own walls give Ricochet Shard a bank shot. |
 | 5. Cannonbolt | **Bank Shot** roll into a wall to rebound<br>**Shell Hop** bounce over low cover<br>**Brake Spin** stop rolling and shove nearby enemies | **Wrecking Run** wind up, then commit to a straight charge<br>**Drop Ball** slam into a marked landing circle | **Roll Up** hold a sustained armored roll, build speed downhill and spend it on a rebound. The shell reduces frontal impact damage. Rolling attacks curl him automatically. |
 | 6. Rath | **Claw Rake** quick paired slashes<br>**Pounce** leap onto an enemy’s position<br>**Shoulder Check** drive one enemy sideways | **Grapple Slam** arms spread before a short grab<br>**Flying Elbow** leap high and land on a marked spot | **Let Me Tell Ya!** challenge one enemy and gain chase speed toward it. A tauntable NPC turns to Rath. A player keeps control. |
@@ -33,7 +33,11 @@
 | 17. Clockwork | **Time Ray** slow one target<br>**Pendulum Sweep** sweep a close arc<br>**Fast Forward** briefly accelerate his own movement | **Stasis Dial** a closing clock face strikes once and briefly holds enemies inside<br>**Afterstrike** a ticking afterimage strikes its marked spot on the final beat | **Time Anchor** mark safe ground and reactivate to return there if the path is still allowed. Only Clockwork’s position rewinds. Health, ability cooldowns and transformation timers keep their current values. |
 | 18. Way Big | **Giant Sweep** clear a broad arc with one foot | **Quake Stomp** lift a foot, then send a ground ring outward<br>**Titan Toss** reach down with both hands. Throw an eligible giant NPC, or strike for stagger against a boss or smaller opponent. | **Cosmic Ray** cross his forearms and channel a long-range beam down a fixed outdoor lane. Guard reduces its damage. |
 | 19. Atomix | **Atom Bolt** quick energy sphere<br>**Reactor Pulse** push enemies out of close range<br>**Jet Ascent** burst upward for a new firing angle | **Fusion Sphere** a slow, bright orb bursts at its marked destination<br>**Core Sweep** a charged beam sweeps one readable arc | **Reactor Overdrive** hold still to build charge, then spend it to widen the next Atom Bolt or Reactor Pulse. Both keep their usual guard behavior. |
-| 20. Alien X | **Starbolt** precise ranged shot<br>**Space Fold** blink to a visible safe point<br>**Celestial Lift** lift an eligible NPC or object. Against a player, lift loose debris as a blockable shot. | **Pocket Stasis** a shrinking star ring bursts once, briefly freezing ordinary NPCs. Players keep movement and take only the hit.<br>**Spatial Collapse** marked edges fold inward and deal one hit | **Reality Edit** two voices signal the decision. Hostile projectiles inside the chosen circle turn into harmless stars, leaving a brief projectile shelter for allies. |
+| 20. Alien X | **Starbolt** precise ranged shot<br>**Space Fold** blink to a visible safe point<br>**Celestial Lift** lift an eligible NPC or object. Against a player, lift loose debris as a blockable shot. | **Pocket Stasis** a shrinking star ring bursts once, briefly freezing ordinary NPCs. Players keep movement and take only the hit.<br>**Spatial Collapse** marked edges fold inward and deal one hit | **Celestial Verdict** mark a target area and ask Bellicus and Serena for a ruling. On unanimous approval, a giant fist outlined in stars strikes the marked area once for heavy damage. |
+
+### Celestial Verdict vote
+
+When the server accepts an activation, it locks the target area and rolls once for each voice. Bellicus and Serena each have an independent 50% chance to agree. Players see the target outline and hear both answers. Two yes votes call down the fist (25%). Any no vote dismisses the outline and deals zero damage (75%). Either outcome starts the same full special cooldown when the vote resolves. Repeated inputs during the vote or cooldown cannot start a second vote.
 
 ## Boss fights and future PvP
 
@@ -45,7 +49,7 @@ In a future PvP arena, ordinary guard uses the same damage rules. Give players a
 | --- | --- | --- |
 | Heatblast | Cut off reinforcements with Firebreak while teammates focus on the boss. | Step across the burning line before it flares. Sidestep the pillar when its circle appears. |
 | Four Arms | Carry fallen cover to the squad. Use Seismic Slam during the boss’s exposed stance. | Jump the wave or backstep when all four hands open for the grab. A missed grab leaves him in reach. |
-| XLR8 | Move a downed teammate out of the next impact zone, with their consent. | Step perpendicular to his crouched charge. Cut inside the skid arc instead of chasing him. |
+| XLR8 | Use Ultra Speed to outrun a sweeping beam and reach the boss’s exposed flank before its armor closes. | Watch the blue trail and aim for the corner he is turning into. He can still take hits at full speed. |
 | Diamondhead | Build a wall against aimed fire, then bank a shard around it into a weak point. | Change angle around the wall. Move through the open end of the vise while the ridges grow. |
 | Cannonbolt | Line up Wrecking Run with an open armor seam for stagger. Rebound off arena walls to line up again. | Move across the charge. His wide turn gives a clean shot after a miss. |
 | Rath | Pull escorts off a teammate, then pounce when the boss finishes a heavy swing. | Sidestep his open-arm grab and punish the landing. The challenge cannot turn your camera. |
@@ -62,7 +66,7 @@ In a future PvP arena, ordinary guard uses the same damage rules. Give players a
 | Clockwork | Anchor behind cover, draw a sweeping attack away from allies and rewind to the anchor. | Cover the visible anchor or leave the ticking dial. Damage dealt before his return sticks. |
 | Way Big | Contest a giant enemy outdoors. Jumpable ground rings clear escorts while Cosmic Ray punishes a stationary weak point. | Leave the stomp ring or jump it. His forearm cross fixes the beam lane, giving time to step aside or guard. |
 | Atomix | Charge during a quiet phase and widen a pulse to strip away clustered reinforcements. | Pressure the stationary charge or wait out the slow sphere behind cover. Step behind the sweeping beam. |
-| Alien X | Turn one projectile barrage into a safe pocket for a revive while the rest of the arena stays dangerous. | Leave the star ring before it closes. Use melee or move outside the shelter for a fresh firing angle. |
+| Alien X | Call for Celestial Verdict as the boss exposes a weak point. An approved strike deals heavy damage during that opening. Boss phase shields still apply. | Move out of the marked area while the voices vote, or hold guard to take 10% of the hit if it lands. |
 
 ## Reference choices
 
@@ -70,10 +74,11 @@ Move names, inputs, hit areas and encounter restrictions are XenoShift design de
 
 Three episodes influenced specific mechanics. Cannonbolt gets an armor-opening charge from *The Big Tick*. Feedback stores an incoming attack for one deliberate return, drawing on *A New Dawn*. Clockwork’s personal rewind adapts the reversal in *And Then There Was Ben* to a move that can work in multiplayer. [Wikipedia’s original-series episode guide](https://en.wikipedia.org/wiki/List_of_Ben_10_%282005_TV_series%29_episodes) · [Wikipedia’s Omniverse episode guide](https://en.wikipedia.org/wiki/List_of_Ben_10:_Omniverse_episodes)
 
-Alien X’s two-voice windup draws on Ben’s debate with Bellicus and Serena in *X = Ben + 2*. It gives the player a quick, recognizable cue and opposing players time to react before Reality Edit takes effect. [Wikipedia’s Alien Force episode guide](https://en.wikipedia.org/wiki/List_of_Ben_10:_Alien_Force_episodes)
+Alien X’s two-voice windup draws on Ben’s debate with Bellicus and Serena in *X = Ben + 2*. XenoShift turns that debate into two independent votes for an attack. The odds and cooldown are game design choices. [Wikipedia’s Alien Force episode guide](https://en.wikipedia.org/wiki/List_of_Ben_10:_Alien_Force_episodes)
 
 ## First playtest
 
 1. Run the one-block robbery as Heatblast. Aim Fireball at one robber, interrupt a group with Flame Burst, and cut off a getaway route with Firebreak. Check that a civilian, teammate or mission trigger in the fire stays safe.
 2. At a training dummy, use 100 test damage for a punch, Fireball and Flame Pillar. Expect 0, 10 and 100 damage against a successful guard. Walk out of the pillar’s warning circle and expect zero. Check the result on the server and both clients.
 3. In an isolated boss test, try the pillar during a shield phase and an exposed phase. In an opt-in two-player test, verify that the second client can see the warning and dodge. Tune damage, windup, recovery, charge caps and cooldowns from those results before expanding to the other 19.
+4. For Celestial Verdict, force each of the four vote pairs once. Expect one strike on yes/yes and zero on each other pair. Confirm the same full special cooldown on all four, including a successful vote where the defender dodges. Repeated inputs during deliberation must yield only the original result.

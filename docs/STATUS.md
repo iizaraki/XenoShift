@@ -24,7 +24,7 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 
 ### Normal-form combat design — 2026-12-09
 
-The [normal-form moveset draft](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). Next combat task after kit review is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
+The [normal-form moveset draft](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X’s offensive special, Celestial Verdict, requires both voices to agree and spends its cooldown on either outcome. Next combat task after kit review is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
 
 ## Next milestone after setup
 
