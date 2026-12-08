@@ -1,6 +1,6 @@
 # Normal-form movesets
 
-**Design draft for playtesting.** Heatblast controls space, Four Arms moves heavy objects and enemies, and XLR8 can catch a getaway car before it clears the block. These three can play the same robbery and contribute in different ways. The roster below extends that idea to all 20 aliens, including future boss fights and PvP.
+**Combat design for playtesting.** Heatblast controls space, Four Arms moves heavy objects and enemies, and XLR8 can catch a getaway car before it clears the block. These three can play the same robbery and contribute in different ways. The roster below extends that idea to all 20 aliens, including future boss fights and PvP.
 
 ## Combat rules
 
@@ -8,7 +8,7 @@
 - A successful guard stops all normal punch damage. It takes 10% of the usual damage from a standard ability and 100% from an unblockable. Guard also stops the push, pull, slow or hold from a standard attack. Mobility and utility moves with no hit deal no chip damage. Damaging specials and objects thrown by a special respect guard.
 - Basic punches use three alien-specific animations, the alien’s own attack speed and a short recovery after punch four. Four Arms’ Four-Hit Rush uses an ability slot and cooldown. It does not reset punch recovery. The watch, alien cooldown and Ultimate meter keep their existing rules. [Production combat rules](PRODUCTION_PLAN.md#blocking-and-movesets) · [Transformation rules](PRODUCTION_PLAN.md#supported-transitions)
 - Every unblockable has a visible windup and a way to evade it after the warning starts. A move can bypass ordinary guard while encounter shields, invulnerable phases, solid cover and movement boundaries still apply. The server resolves hits and each target's eligibility.
-- The table uses the approved S-tier Lodestar for slot 11. Alien X stays the late-game unlock. [Project roster](ALIEN_ROSTER.md) · [Lodestar roster change in PR #15](https://github.com/iizaraki/XenoShift/pull/15)
+- S-tier Lodestar occupies slot 11. Alien X is the late-game unlock. [Project roster](ALIEN_ROSTER.md)
 
 ## Weight and impact damage
 

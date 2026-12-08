@@ -1,11 +1,12 @@
 # XenoShift
 
-XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. Players can respond solo or cooperate; PvP is outside the current scope.
+XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. The first playable release supports solo and cooperative PvE. Boss encounters and PvP are planned for later.
 
 ## Project documentation
 
 - [Production plan](docs/PRODUCTION_PLAN.md): game direction, scripting systems, transformations, art pipeline, city content, tools, milestones, and playtest requirements.
-- [20-alien roster](docs/ALIEN_ROSTER.md): power tiers, strengths, special abilities, build order, and proposed unlock stages.
+- [20-alien roster](docs/ALIEN_ROSTER.md) with power tiers, strengths, build order and proposed unlock stages.
+- [Normal-form movesets for all 20 aliens](docs/NORMAL_FORM_MOVESETS.md) with special abilities, unblockables, impact weights, boss roles and PvP counters.
 - [Project status](docs/STATUS.md): current milestone, setup progress, and next shared priority.
 - [Contributor instructions](AGENTS.md): checks before each task and the PR handoff format.
 - [Original production brief (PDF)](docs/reference/Alien_City_Game_Production_Plan.pdf): the unchanged nine-page version 0.1 source, dated 7 December 2026.
@@ -14,7 +15,7 @@ XenoShift is a planned third-person Roblox city adventure about unlocking unique
 
 Build one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms second to verify switching through human form and Omnitrix recharge, then XLR8 third for fast traversal and rescue gameplay. Expand the district and roster after that loop works reliably.
 
-The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a late-game unlock**. The [roster document](docs/ALIEN_ROSTER.md) separates proposed game power tiers from implementation order; these are planned features, not playable content yet.
+The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game unlock**. XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his teleport special and calls for Celestial Verdict with his fifth move. Gameplay implementation and Studio balance tests are pending.
 
 ## Current state
 
