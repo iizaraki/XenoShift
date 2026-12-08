@@ -45,6 +45,8 @@ The numbers identify roster entries in proposed development order; they are not 
 | 19 | [Atomix](https://ben10.fandom.com/wiki/Atomix) | SS | Extreme energy output | Nuclear-energy attacks, powerful energy spheres, flight. |
 | 20 | [Alien X](https://ben10.fandom.com/wiki/Alien_X_%28Classic%29) | SSS | Cosmic-level power | Reality, space, and time manipulation. |
 
+The [normal-form movesets](NORMAL_FORM_MOVESETS.md) propose a complete kit for each alien, with two unblockable attacks, one special, and examples for boss fights and future PvP. The design uses the confirmed Lodestar substitution from [PR #15](https://github.com/iizaraki/XenoShift/pull/15).
+
 ## First three: confirmed build sequence
 
 | Order | Alien | Proposed first gameplay kit | Prototype acceptance check |

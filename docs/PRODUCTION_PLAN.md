@@ -55,6 +55,8 @@ A successful block stops all damage from a normal punch. A blockable ability dea
 
 A standard alien has five base moves and a separate special ability. Two of the five bypass guard. Ultimate form has four stronger moves, two of them unblockable, and boosts the special ability. Normal punches are separate from those moves. Each alien that can punch has three punch animations, an alien-specific attack speed and a short recovery after four punches. Way Big has no normal punches.
 
+The [normal-form moveset table](NORMAL_FORM_MOVESETS.md) proposes the individual abilities, Way Big’s reduced kit and counterplay for boss fights and future PvP.
+
 ### Per-alien configuration
 
 Use a consistent record for model references, animation IDs, movement settings, camera offset, health rules, abilities, cooldowns, effect references, sounds, and unlock requirements. Keep abilities reusable where possible.
