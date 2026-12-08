@@ -18,7 +18,7 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 
 ## Current state
 
-Eleven aliens have Blender models and rigs. Select a character for source files, previews and verification.
+Eleven aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |

@@ -98,6 +98,12 @@ Lodestar’s *Alien Force* model and 29-bone rig are complete in Blender. The sh
 
 Next, import Lodestar beside Echo Echo in a Studio test place and check scale, head clearance and pincer outlines at gameplay distance. The place checkpoint and asset IDs are pending. [PR #15](https://github.com/iizaraki/XenoShift/pull/15) tracks the S-tier roster swap in slot 11.
 
+### Earlier alien side profiles
+
+All ten models preceding Lodestar were reviewed from the front and side. Humungousaur’s chest is 19% deeper at the ribs. Four Arms, Diamondhead, Heatblast and Swampfire also have deeper torsos. The [profile review](SIDE_PROFILE_REVIEW.md) links the matched renders and records the five source and export checks, Humungousaur’s reach tests and the Heatblast animation handoff.
+
+Next, test the revised GLBs at gameplay distance in Studio, starting with Humungousaur beside Rath. When combining the Heatblast model with [PR #20](https://github.com/iizaraki/XenoShift/pull/20), use its animated source and run the verified profile script.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.

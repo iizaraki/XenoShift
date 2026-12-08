@@ -4,6 +4,10 @@ The replacement character was built in an empty Blender scene from the original-
 
 ![Diamondhead in the reference stance](Diamondhead_Preview.png)
 
+## Side profile
+
+The crystal torso has more depth through the sternum and upper back. The shoulder and gauntlet panels retain their single planar faces. Chest depth at the review point went from 0.712 to 0.911 Blender units (+28%). [Profile comparison](Diamondhead_ProfileReview.png) · [Measurements and rig checks](../../../docs/SIDE_PROFILE_REVIEW.md)
+
 ## Assets
 
 | File | Use |
