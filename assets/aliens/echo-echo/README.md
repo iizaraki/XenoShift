@@ -19,6 +19,12 @@ The Blender rebuild reproduced the mesh coordinates, topology, palette UVs and m
 
 The reimported mouth passed neutral, 25%, 50%, 75% and fully open checks, then returned to its original neutral coordinates. Both the face and outline moved, and triangle areas stayed positive at every sampled mouth position. Matched renders also confirmed that toggling the outlines changed the visible contour at both endpoints.
 
+## Studio speaker pose
+
+Import [EchoEcho.glb](EchoEcho.glb) and the [open speaker head](EchoEcho_SonicHead.glb) at the same origin and scale. For the shout pose, hide the neutral head and display the open head at the neutral head’s transform. Keep the same receiver and body meshes. Both head surfaces and their outlines are included. The Blender mouth control provides the visual guide for future joint-driven animation. [Roblox facial animation support](https://create.roblox.com/docs/onboarding/artists#rigs-and-animation)
+
+The two reimported heads matched at full opening across all 5,106 painted triangles and 3,982 outline triangles, including their winding and palette UVs. Studio placement and visibility still need a test in the shared place.
+
 ## Handoff
 
 Review the likeness and proportions, then rig the body and pose-test the receiver cables, hand discs and shin panels. Studio import, an asset ID, and the gameplay sound wave and duplication effects are pending.
