@@ -18,7 +18,7 @@ The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a la
 
 ## Current state
 
-Eight aliens have Blender models and rigs. Big Chill has a model in likeness review. Select a character for source files, previews and verification.
+Nine aliens have Blender models and rigs. Select a character for source files, previews and verification.
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Eight aliens have Blender models and rigs. Big Chill has a model in likeness rev
 
 <a href="assets/aliens/swampfire/README.md"><img src="assets/aliens/swampfire/Swampfire_Preview.png" width="220" alt="Swampfire in his original Alien Force form"></a>
 
-[**Big Chill · model in review**](assets/aliens/big-chill/README.md)
+[**Big Chill**](assets/aliens/big-chill/README.md)
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
 
