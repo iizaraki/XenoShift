@@ -19,7 +19,7 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - XenoShift is a third-person Roblox game about transforming into aliens and responding to city crimes. Players can respond solo or cooperate against NPCs. PvP is deferred.
 - The long-term map is a single large city with buildings, skyscrapers, roads, zebra crossings, and mission locations. Start with one playable block.
 - Aliens are unlockable and need distinct models, rigs, animations, abilities, VFX, and sounds.
-- Leaving an alien early returns the player to human form for a shortened Omnitrix recharge. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
+- Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
 
 ## Next milestone after setup
 
