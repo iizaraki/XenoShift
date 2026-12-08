@@ -50,7 +50,7 @@ The numbers identify roster entries in proposed development order; they are not 
 | Order | Alien | Proposed first gameplay kit | Prototype acceptance check |
 | --- | --- | --- | --- |
 | 1 | Heatblast | Fireball, short flame burst, and a limited fire-propelled dash. | Transform from human, restore the third-person camera, fight robbery NPCs, and save the reward without damaging other players. |
-| 2 | Four Arms | Melee combo, ground slam, and heavy lifting for rescue interactions. | Leave Heatblast early, wait out the shortened recharge as a human, then select Four Arms. Preserve health percentage, validate space for his larger body, and check animations and hit detection. |
+| 2 | Four Arms | Melee combo, ground slam, and heavy lifting for rescue interactions. | Leave Heatblast early, wait out the shortened recharge as a human, then select Four Arms. Verify he starts at 100% Omnitrix charge with his full time limit. Preserve health percentage, validate space for his larger body, and check animations and hit detection. |
 | 3 | XLR8 | Sprint, short dash, and rapid strikes; fast response to incidents. | Handle high-speed collisions and camera movement safely, reach objectives, and keep rescue rewards valid without skipping mission stages. |
 
 The names and order are confirmed. The exact kits above are implementation proposals, with damage, cooldowns, durations, controls, and animation requirements still to be tuned. First-player ownership and exact unlock costs for these three are not yet decided.
