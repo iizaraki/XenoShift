@@ -79,6 +79,12 @@ Swampfire, roster entry eight, has an approved *Alien Force* look and a 41-bone 
 
 Next, import Swampfire beside Heatblast in Studio and record root contact, relative scale and outline visibility at gameplay distance. The Studio checkpoint, asset IDs and gameplay animations are pending.
 
+### Big Chill art handoff
+
+Big Chill’s approved *Alien Force* model has a 56-bone rig in both the spread and cloaked exports. The four wing roots and tips, hood, and two cloak panels and hems carry their outline meshes. See the [Blender source and rigged GLBs](../assets/aliens/big-chill/README.md) and [motion preview from both exports](../assets/aliens/big-chill/BigChill_Rig.gif).
+
+The source passed 28 independent joint checks. The reimported spread and cloaked GLBs passed 23 and 13 respectively. Next, import both GLBs into a Studio test place and check wing clearance and the cloak silhouette at gameplay distance. The place checkpoint, asset IDs and gameplay animations are pending.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
