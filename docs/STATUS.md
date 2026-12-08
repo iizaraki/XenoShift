@@ -87,9 +87,9 @@ The source passed 28 independent joint checks. The reimported spread and cloaked
 
 ### Echo Echo art handoff
 
-Roster entry ten is ready for likeness review. The [asset record](../assets/aliens/echo-echo/README.md) includes the Blender source, GLB, turnaround and reference links. The [speaker preview](../assets/aliens/echo-echo/EchoEcho_Speaker.gif) exercises the face and outline together on the imported GLB.
+Echo Echo’s approved *Alien Force* model has a 38-bone rig. Both shoulder cables flex with the head, clavicles and arms while their ends follow the ear receivers and backpack. The [asset handoff](../assets/aliens/echo-echo/README.md) includes the Blender source, neutral and open-mouth rigged GLBs, and a [front and rear motion preview](../assets/aliens/echo-echo/EchoEcho_Rig.gif).
 
-The [open speaker head](../assets/aliens/echo-echo/EchoEcho_SonicHead.glb) supplies the shout pose as a separate mesh for Studio. Next, review the neutral and open faces, then bind the body and cables. Studio validation and gameplay effects are pending.
+The source and both reimported GLBs each passed 38 independent joint checks and a 53-frame deformation test across all ten outlined regions. Next, import both forms into a Studio test place and check cable clearance and outline visibility at gameplay distance. The place checkpoint, asset IDs and gameplay effects are pending.
 
 ## First handoff check
 
