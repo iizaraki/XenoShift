@@ -19,6 +19,8 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 [Jetray model and rig](assets/aliens/jetray/README.md) · [See the wing spread and fold from front and back](assets/aliens/jetray/Jetray_Rig.gif).
 
+[Feedback model for likeness review](assets/aliens/feedback/README.md) · [View the outlined turnaround](assets/aliens/feedback/Feedback_Turnaround.png).
+
 ## Current state
 
 Thirteen aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).

@@ -28,6 +28,12 @@ Jetray’s approved *Alien Force* model has a 38-bone rig with 9 skinned outline
 
 Next, import the GLB beside Big Chill in a Studio test place. Spread and fold both wings, check the membrane-to-tail junction, and inspect the outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
 
+### Feedback model review
+
+The static *Omniverse* model for roster entry 15 is ready for owner review. The Blender source and reimported GLB passed geometry and outline checks. [Source, export and turnaround](../assets/aliens/feedback/README.md).
+
+Next, review the eye, four-fingered foreground hand and cable ends before rigging.
+
 ### Normal-form combat design — 2026-12-09
 
 The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his chargeable teleport special, and has Celestial Verdict in normal slot 5. All twenty forms have proposed [gameplay weights for impact damage](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage). The next combat task is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
