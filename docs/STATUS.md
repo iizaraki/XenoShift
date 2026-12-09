@@ -98,6 +98,12 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
+### Alien X model review
+
+Roster entry 20 has a static outlined *Alien Force* model. The source rebuild and GLB round trip passed. [Source, export and turnaround](../assets/aliens/alien-x/README.md).
+
+Check the crown, eyes, hands and suspended pose. Use the profile and rear views to judge the white outline around the limbs and crown. Rigging follows owner approval.
+
 ### Way Big rig handoff
 
 The approved model has a 42-bone rig and 50 skinned outline shells. Both elbows and both knees passed independent bends from 0° to 90° in Blender and the reimported GLB. [Motion preview and repeatable checks](../assets/aliens/way-big/README.md).

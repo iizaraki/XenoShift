@@ -35,6 +35,14 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
+### Alien X
+
+**Static model for likeness review.** The Alien Force model hovers with a starfield body and white outline.
+
+<a href="assets/aliens/alien-x/AlienX_Turnaround.png"><img src="assets/aliens/alien-x/AlienX_Preview.png" width="280" alt="Alien X model for review"></a>
+
+[Source, export and review views](assets/aliens/alien-x/README.md).
+
 ### Way Big
 
 **Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
