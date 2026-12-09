@@ -11,6 +11,8 @@ XenoShift is a planned third-person Roblox city adventure about unlocking unique
 - [Contributor instructions](AGENTS.md): checks before each task and the PR handoff format.
 - [Original production brief (PDF)](docs/reference/Alien_City_Game_Production_Plan.pdf): the unchanged nine-page version 0.1 source, dated 7 December 2026.
 
+[Clockwork model for likeness review](assets/aliens/clockwork/README.md) · [View the outlined turnaround](assets/aliens/clockwork/Clockwork_Turnaround.png).
+
 ## First playable target
 
 Build one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms second to verify switching through human form and Omnitrix recharge, then XLR8 third for fast traversal and rescue gameplay. Expand the district and roster after that loop works reliably.

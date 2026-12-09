@@ -50,6 +50,12 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,896 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
 
+### Clockwork model review
+
+Roster entry 17 has an outlined *Ultimate Alien* model ready for likeness review. The static GLB passed source rebuild, reimport and outline checks. [Source, export and previews](../assets/aliens/clockwork/README.md).
+
+Owner reviews the winding key, face, chest mechanism and proportions in the turnaround before rigging.
+
 ### Alien roster decision - 2026-12-07
 
 - The initial planned roster is **20 Ben 10 aliens**, documented with power tiers, strengths, and signature abilities in [ALIEN_ROSTER.md](ALIEN_ROSTER.md).
