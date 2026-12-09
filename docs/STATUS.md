@@ -22,11 +22,11 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
 - The [offline cooldown rule](PRODUCTION_PLAN.md#supported-transitions) is agreed. Time offline counts toward both the watch recharge and each alien’s cooldown. Persistence and rejoin playtesting are pending.
 
-### Jetray model review
+### Jetray rig handoff
 
-Roster entry 13 has a static *Alien Force* model for likeness review. Inspect the beak in profile, then follow the wing from the wrist to the flank in the flight view. The source and reimported GLB passed geometry and outline checks. [Source files, turnaround and detail](../assets/aliens/jetray/README.md).
+Jetray’s approved *Alien Force* model has a 38-bone rig with 9 skinned outline shells. The Blender source and reimported GLB passed individual bone and compound pose checks. [Source, skinned GLB and motion preview](../assets/aliens/jetray/README.md).
 
-Next, review the model before rigging. Studio scale and gameplay-distance outline checks follow the rig.
+Next, import the GLB beside Big Chill in a Studio test place. Spread and fold both wings, check the membrane-to-tail junction, and inspect the outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
 
 ### Normal-form combat design — 2026-12-09
 

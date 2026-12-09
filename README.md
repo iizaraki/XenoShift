@@ -17,7 +17,7 @@ Build one city block, Heatblast, one robbery, a transformation sequence, NPC com
 
 The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game unlock**. XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his teleport special and calls for Celestial Verdict with his fifth move. Gameplay implementation and Studio balance tests are pending.
 
-[Review Jetray’s revised face and wings](assets/aliens/jetray/README.md) in his *Alien Force* flight pose. Rigging follows likeness approval.
+[Jetray model and rig](assets/aliens/jetray/README.md) · [See the wing spread and fold from front and back](assets/aliens/jetray/Jetray_Rig.gif).
 
 ## Current state
 
