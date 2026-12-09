@@ -35,6 +35,8 @@ Thirteen aliens have Blender models and rigs. Select a character for source file
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
+[Way Big model for likeness review](assets/aliens/way-big/README.md) · [View the outlined turnaround](assets/aliens/way-big/WayBig_Turnaround.png).
+
 [**Swampfire**](assets/aliens/swampfire/README.md)
 
 <a href="assets/aliens/swampfire/README.md"><img src="assets/aliens/swampfire/Swampfire_Preview.png" width="220" alt="Swampfire in his original Alien Force form"></a>

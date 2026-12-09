@@ -86,6 +86,12 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
+### Way Big model review
+
+Roster entry 18 has an outlined *Secret of the Omnitrix* model ready for likeness review. The static GLB passed source rebuild, reimport and outline checks. [Source, export and previews](../assets/aliens/way-big/README.md).
+
+Owner reviews the crown, facial markings, forearms and silhouette in the turnaround before rigging. His in-game giant scale still needs a Studio test.
+
 ### Lodestar roster decision — 8 December 2026
 
 Lodestar replaces Upgrade at entry 11 of the [20-alien roster](ALIEN_ROSTER.md). His XenoShift power tier is S, with magnetism as his combat and rescue specialty.
