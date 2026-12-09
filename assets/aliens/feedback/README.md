@@ -1,23 +1,27 @@
 # Feedback · Omniverse
 
-Roster entry 15. The static model is ready for likeness review before rigging.
+Roster entry 15. Model and rig complete in Blender.
 
-![Feedback from the front, side and back, with a detail view](Feedback_Turnaround.png)
+![Feedback rig poses](Feedback_Rig.png)
 
-[Blender source](Feedback.blend) · [Static GLB](Feedback.glb) · [Portrait](Feedback_Preview.png) · [Detail](Feedback_Detail.png)
+[Blender source](Feedback.blend) · [Skinned GLB](Feedback.glb) · [Turnaround](Feedback_Turnaround.png) · [Portrait](Feedback_Preview.png) · [Detail](Feedback_Detail.png) · [Motion preview](Feedback_Rig.gif)
 
-Feedback uses sixteen-year-old Ben’s black-and-green *Omniverse* design. The outstretched hand carries four square-ended contacts. The other hand, both antennae and the tail have modeled terminals. The two-toed feet, single green eye, white grin and angled Omnitrix follow the flight drawing.
+## Design
 
-## Review the model
+The approved flight pose carries into a 53-joint rig. Each head cable and the tail has six joints leading to its plug. Each of the eight fingers has two joints. The square fingertip contacts, paired plug pins and all 78 outline shells follow their corresponding controls.
 
-Trace both head cables to their twin pins and compare the foreground sockets, eye and waist stripe. The side and rear views show the hand foreshortening and the back of the harness. I interpreted the forearm depth and the far side of the green harness from the front drawing. [Drawing](https://ben10hero.com/wp-content/uploads/2017/05/feedback_art_ov.png) · [Cartoon Network clip](https://www.youtube.com/watch?v=CnTS1_7VAbE) · [Design variants](https://ben10hero.com/additional-aliens/new-aliens-omniverse/feedback/).
+Raise the near hand, curl its fingers and sweep both antennae in opposite directions. Watch the terminal pins from behind as the tail and cables change direction. [Omniverse flight drawing](https://ben10hero.com/wp-content/uploads/2017/05/feedback_art_ov.png) · [Cartoon Network clip](https://www.youtube.com/watch?v=CnTS1_7VAbE).
 
-Open `Feedback.blend` in Blender 5.1. The character collection contains the mesh and ink shells, and F12 renders the portrait. In a working copy, run the embedded `feedback_rebuild.py` in the Scripting workspace to regenerate the character. To inspect the export, import the GLB in a fresh scene with **File → Import → glTF 2.0**.
+## Open and test
+
+Open the source in Blender 5.1 and select `Feedback_Rig` in Pose Mode. In the Scripting workspace, run `feedback_pose_examples.py`. Set `AMOUNT` to 1 for the extended pose, -1 for the brace, or 0 to return to rest. In a working copy, `feedback_rebuild.py` regenerates the character. To inspect the GLB independently, import it in an empty scene using **File → Import → glTF 2.0**.
 
 ## Verification
 
-The model has 41,588 triangles including 19,224 outline triangles. The largest individual mesh has 2,104 triangles. All 166 meshes matched the editable source after GLB reimport within 0.00005 Blender units. The source rebuild reproduced the geometry and the export had zero zero-area triangles. All 78 outline shells passed reversed-winding and thickness checks. Comparing renders with the shells enabled and hidden confirmed visible contours on the reimported GLB.
+The editable source and a fresh GLB import each have 53 joints, 166 skinned meshes and 78 outline shells. The model has 41,588 triangles including outlines. Every joint was exercised individually. Across 17 sampled poses, the tested anatomy edges stayed within the 0.45–1.8 rest-length range, and source and export positions agreed within 0.000018 Blender units. All vertices have normalized skin weights with at most four influences.
 
-The front silhouette of the character geometry overlaps 83.1% of the union with the drawing’s silhouette in the matched pose. The profile and rear views were reviewed separately.
+Studio import, gameplay-distance outline visibility, a place checkpoint and asset IDs are pending. The GLB contains the rig in its rest pose. The motion preview demonstrates hand-posed tests.
 
-The GLB contains only static geometry and materials. Rigging starts after the owner reviews the likeness. Studio import, an asset ID and gameplay-distance outline checks are pending.
+## Next step
+
+Import the skinned GLB in a Studio test place. Check the elbow, fingertip contacts and cable tips through a reach, then record the checkpoint and relative scale.

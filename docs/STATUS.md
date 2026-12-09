@@ -28,11 +28,11 @@ Jetray’s approved *Alien Force* model has a 38-bone rig with 9 skinned outline
 
 Next, import the GLB beside Big Chill in a Studio test place. Spread and fold both wings, check the membrane-to-tail junction, and inspect the outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
 
-### Feedback model review
+### Feedback rig handoff
 
-The static *Omniverse* model for roster entry 15 is ready for owner review. The Blender source and reimported GLB passed geometry and outline checks. [Source, export and turnaround](../assets/aliens/feedback/README.md).
+Roster entry 15 has a 53-joint Blender rig. The source and reimported GLB passed the individual joint and compound pose checks. [Source, export and previews](../assets/aliens/feedback/README.md).
 
-Next, review the eye, four-fingered foreground hand and cable ends before rigging.
+Import the skinned GLB in a Studio test place. Check the elbow, fingertip contacts and cable tips through a reach, then record the checkpoint and relative scale.
 
 ### Normal-form combat design — 2026-12-09
 
