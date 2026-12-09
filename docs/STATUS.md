@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Thirteen alien models and rigs are on the default branch. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. Seventeen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix and Alien X are the final two roster models scheduled for likeness review. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -38,7 +38,7 @@ Import the skinned GLB in a Studio test place. Check the elbow, fingertip contac
 
 The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his chargeable teleport special, and has Celestial Verdict in normal slot 5. All twenty forms have proposed [gameplay weights for impact damage](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage). The next combat task is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
 
-The separate art handoffs cover [Heatblast’s punch and guard clips](https://github.com/iizaraki/XenoShift/pull/20) and [Ghostfreak’s outlined model](https://github.com/iizaraki/XenoShift/pull/24). Ghostfreak’s rig is pending.
+The separate art handoffs cover [Heatblast’s punch and guard clips](https://github.com/iizaraki/XenoShift/pull/20) and [Ghostfreak’s outlined model](https://github.com/iizaraki/XenoShift/pull/24). Ghostfreak’s rig is available for review in that PR.
 
 ## Next milestone after setup
 
