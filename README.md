@@ -37,11 +37,11 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 ### Way Big
 
-**Revised for likeness review.** Compare the raised eye rims, shoulder fins and knee profile below. The turnaround also shows the wider chest and continuous hips.
+**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
 
-<a href="assets/aliens/way-big/WayBig_Revision.png"><img src="assets/aliens/way-big/WayBig_Revision.png" width="680" alt="Previous and revised face, shoulder and knee at matching camera angles"></a>
+<a href="assets/aliens/way-big/WayBig_Rig.gif"><img src="assets/aliens/way-big/WayBig_Rig.gif" width="820" alt="Way Big stepping with close-ups of the moving elbow and knee outlines on both sides"></a>
 
-[Source, export and verification](assets/aliens/way-big/README.md) · [Full turnaround](assets/aliens/way-big/WayBig_Turnaround.png).
+[Source, skinned GLB and verification](assets/aliens/way-big/README.md) · [Front and profile poses](assets/aliens/way-big/WayBig_Rig.png) · [Likeness comparison](assets/aliens/way-big/WayBig_Revision.png).
 
 [**Swampfire**](assets/aliens/swampfire/README.md)
 

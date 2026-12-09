@@ -86,11 +86,11 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
-### Way Big model review
+### Way Big rig handoff
 
-Way Big’s revised static model has raised eye rims, a broader ribcage, continuous hips and reshaped elbows and knees. The Blender rebuild, outline checks and GLB round trip passed. [Source, export and previews](../assets/aliens/way-big/README.md).
+The approved model has a 42-bone rig and 50 skinned outline shells. Both elbows and both knees passed independent bends from 0° to 90° in Blender and the reimported GLB. [Motion preview and repeatable checks](../assets/aliens/way-big/README.md).
 
-Review the revised face, elbows, knees and hip-to-torso silhouette in the comparison and turnaround. Rigging follows owner approval of this version.
+Import this GLB in a Studio test place, set Way Big beside a player avatar and repeat the elbow and knee bends at the intended giant scale. Record the checkpoint, scale and gameplay-camera result.
 
 ### Lodestar roster decision — 8 December 2026
 
