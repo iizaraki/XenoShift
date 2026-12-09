@@ -4,26 +4,27 @@ Roster entry 12 is Ben’s original-series Ghostfreak in his protective grey ski
 
 ![Original-series Ghostfreak in the reference pose](Ghostfreak_Preview.png)
 
-## Open and inspect
+## Open and pose
 
-- Open the [editable source](Ghostfreak.blend) in Blender 5.1. The **Ghostfreak | character** collection contains the model. Press **F12** for the reference-angle portrait. Run the embedded **gf_rebuild.py** in a copy to regenerate the geometry and materials.
-- Import the [static GLB](Ghostfreak.glb) into an empty scene. The dark fissures, eye and dial are fitted geometry. Five **Ghostfreak_Ink** meshes draw the exterior outline around the cowl, mantle, tail and arms. Select the five together to toggle the outline. In Blender’s solid viewport use material colors and enable backface culling.
-- The turnaround and close-ups below were rendered from a fresh GLB import. Compare the elbow tips, the bend in the tail and the gaps between the fingers from more than one angle.
+Open [Ghostfreak.blend](Ghostfreak.blend) in Blender 5.1. Select `Ghostfreak_Rig` in the character collection and enter Pose Mode. Rotate the cowl, either forearm, an individual finger or the ten-joint tail. The root moves the entire floating character. The embedded `gf_rebuild.py` rebuilds the mesh, armature and weights from the modeling stages.
 
-![Ghostfreak from the reference angle, three-quarter view, profile and rear](Ghostfreak_Turnaround.png)
+Import the [skinned GLB](Ghostfreak.glb) into an empty scene to try the same poses. The neutral pose is the approved drawing pose. The left forearm and the flank have independent surfaces so the arm can reach away from the torso. Each of the five ink shells shares its paired skin influences. The eye, markings and dial also follow the rig.
 
-![Ghostfreak’s eye slit, chest dial and four-digit hand](Ghostfreak_Details.png)
+![Ghostfreak in neutral front and profile views and two reaching poses, rendered from the GLB](Ghostfreak_Rig.png)
+
+The [turnaround](Ghostfreak_Turnaround.png) and [eye, dial and finger study](Ghostfreak_Details.png) record the approved static likeness.
 
 ## Verification
 
 | Check | Result |
 | --- | --- |
-| Shape | At the drawing’s angle, the exported silhouette and the reference occupied 94.8% common area divided by their combined area. The side and rear were reviewed separately. |
-| Surface | The five skin regions join into one closed exterior when their matching boundary vertices are welded. Every triangle had positive area in both files. |
-| Outlines | Each shell has the same connectivity as its skin region with reversed face winding. Outline offsets range from 0.01056 to 0.01467 Blender units. Toggling outlines changed 4,726 pixels by more than 30/255 in the 410 × 500 front render. |
-| Fingers | Rays hit all four near-hand digits and passed through all three intervening gaps on the outlined source and export. |
-| Rebuild and export | Rebuilding the saved Blender file reproduced vertex positions and triangle counts. The reimported GLB matched each mesh’s surface positions and counts. The model has 21,071 surface and detail triangles plus 15,398 outline triangles across 17 meshes. The largest individual mesh has 4,498 triangles. |
+| Skeleton and export | 47 bones, including 24 finger segments and ten tail segments. All 17 meshes are bound to one skin. Each vertex has one to four normalized influences. |
+| Neutral likeness | The new GLB and the approved static GLB overlap across 99.93% of their combined front silhouettes in the matched view. |
+| Deformation | All 47 controls moved the character when tested individually in the source and reimported GLB. The five shell-to-skin gaps stayed at or below 0.01467 Blender units. |
+| Combined reach | Of 24,820 skin edges tested, one far-arm edge crossed the 0.45–1.8 stretch range. The source and export produced the same count. Eye and dial clearance held, and the maximum increase in fissure-to-skin distance was 0.0032 Blender units. |
+| Rest pose and rebuild | The five skin regions passed the Blender Character rest and weight checks. Rebuilding the source reproduced mesh positions, connectivity counts and skin weights. |
+| Export contents | 38,469 triangles including 16,398 outline triangles. The largest individual mesh has 5,300 triangles. |
 
 ## Handoff
 
-Next, review the likeness against the drawing. After approval, rig the cowl, shoulders, elbows, fingers and tail. Bind each outline to the matching skin and test the near-hand openings while flexing the digits. Studio scale, asset IDs, phasing effects and gameplay animations are pending.
+Next, import the skinned GLB beside Lodestar in a Roblox Studio test place. Compare floating height and scale, flex both wrists and the tail, and inspect the contours at gameplay distance. The Studio checkpoint, asset IDs, gameplay animations and phasing effects are pending.

@@ -19,7 +19,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-Eleven aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+Twelve aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Eleven aliens have Blender models and rigs. Select a character for source files,
 
 <a href="assets/aliens/lodestar/README.md"><img src="assets/aliens/lodestar/Lodestar_Preview.png" width="220" alt="Alien Force Lodestar with a floating metal head and gold pincers"></a>
 
-[**Ghostfreak · model ready for likeness review**](assets/aliens/ghostfreak/README.md)
+[**Ghostfreak · model and rig**](assets/aliens/ghostfreak/README.md)
 
 <a href="assets/aliens/ghostfreak/README.md"><img src="assets/aliens/ghostfreak/Ghostfreak_Preview.png" width="220" alt="Original-series Ghostfreak in his grey shroud with a single pink eye and curled tail"></a>
 
