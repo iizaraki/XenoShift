@@ -21,7 +21,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-Eleven aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+Thirteen aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -52,6 +52,8 @@ Eleven aliens have Blender models and rigs. Select a character for source files,
 <a href="assets/aliens/lodestar/README.md"><img src="assets/aliens/lodestar/Lodestar_Preview.png" width="220" alt="Alien Force Lodestar with a floating metal head and gold pincers"></a>
 
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
+
+[Chromastone model and rig](assets/aliens/chromastone/README.md) · [See the reach and recoil from front and back](assets/aliens/chromastone/Chromastone_Rig.gif).
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
 yo wsp lol

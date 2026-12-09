@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Eleven alien models and rigs are on the default branch. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. Thirteen alien models and rigs are on the default branch. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -121,6 +121,12 @@ Next, import Lodestar beside Echo Echo in a Studio test place and check scale, h
 All ten models preceding Lodestar were reviewed from the front and side. Humungousaur’s chest is 19% deeper at the ribs. Four Arms, Diamondhead, Heatblast and Swampfire also have deeper torsos. The [profile review](SIDE_PROFILE_REVIEW.md) links the matched renders and records the five source and export checks, Humungousaur’s reach tests and the Heatblast animation handoff.
 
 Next, test the revised GLBs at gameplay distance in Studio, starting with Humungousaur beside Rath. When combining the Heatblast model with [PR #20](https://github.com/iizaraki/XenoShift/pull/20), use its animated source and run the verified profile script.
+
+### Chromastone rig handoff
+
+Chromastone’s approved *Alien Force* model has a 44-bone rig with 42 skinned outline shells. The Blender source and reimported GLB passed individual bone and compound pose checks. [Source, skinned GLB and motion preview](../assets/aliens/chromastone/README.md).
+
+Next, import the GLB beside Diamondhead in a Studio test place. Pose the hands away from the hips, turn the shoulders and inspect the rear crystals and outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
 
 ## First handoff check
 
