@@ -28,6 +28,12 @@ Jetray’s approved *Alien Force* model has a 38-bone rig with 9 skinned outline
 
 Next, import the GLB beside Big Chill in a Studio test place. Spread and fold both wings, check the membrane-to-tail junction, and inspect the outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
 
+### Feedback rig handoff
+
+Roster entry 15 has a 53-joint Blender rig. The source and reimported GLB passed the individual joint and compound pose checks. [Source, export and previews](../assets/aliens/feedback/README.md).
+
+Import the skinned GLB in a Studio test place. Check the elbow, fingertip contacts and cable tips through a reach, then record the checkpoint and relative scale.
+
 ### Normal-form combat design — 2026-12-09
 
 The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his chargeable teleport special, and has Celestial Verdict in normal slot 5. All twenty forms have proposed [gameplay weights for impact damage](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage). The next combat task is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
@@ -49,6 +55,12 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 ### Four Arms art handoff
 
 **Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,896 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
+
+### Clockwork rig handoff
+
+Clockwork’s approved model now has a 31-joint rig and 58 skinned outline shells. The winding key, both arms and all eight two-part fingers can be posed. The source and exported GLB passed the individual joint and two-hand guard checks. [Source, export and previews](../assets/aliens/clockwork/README.md).
+
+Import Clockwork beside an existing alien in a Roblox Studio test place. Check the key, hand clearance, scale and outlines from the gameplay camera, then record the place checkpoint and asset IDs.
 
 ### Alien roster decision - 2026-12-07
 
@@ -133,6 +145,12 @@ Next, test the revised GLBs at gameplay distance in Studio, starting with Humung
 Chromastone’s approved *Alien Force* model has a 44-bone rig with 42 skinned outline shells. The Blender source and reimported GLB passed individual bone and compound pose checks. [Source, skinned GLB and motion preview](../assets/aliens/chromastone/README.md).
 
 Next, import the GLB beside Diamondhead in a Studio test place. Pose the hands away from the hips, turn the shoulders and inspect the rear crystals and outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
+
+### Gravattack rig handoff
+
+Roster entry 16 has a 35-joint Blender rig. The source and reimported GLB passed the individual joint and compound pose checks. [Source, export and previews](../assets/aliens/gravattack/README.md).
+
+Import the skinned GLB in a Studio test place. Raise both arms and inspect the shoulder, elbow, wrist and outlines at gameplay distance. Record the checkpoint and scale.
 
 ## First handoff check
 
