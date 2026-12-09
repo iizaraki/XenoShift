@@ -50,11 +50,11 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,896 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
 
-### Clockwork model review
+### Clockwork rig handoff
 
-Roster entry 17 has an outlined *Ultimate Alien* model ready for likeness review. The static GLB passed source rebuild, reimport and outline checks. [Source, export and previews](../assets/aliens/clockwork/README.md).
+Clockwork’s approved model now has a 31-joint rig and 58 skinned outline shells. The winding key, both arms and all eight two-part fingers can be posed. The source and exported GLB passed the individual joint and two-hand guard checks. [Source, export and previews](../assets/aliens/clockwork/README.md).
 
-Owner reviews the winding key, face, chest mechanism and proportions in the turnaround before rigging.
+Import Clockwork beside an existing alien in a Roblox Studio test place. Check the key, hand clearance, scale and outlines from the gameplay camera, then record the place checkpoint and asset IDs.
 
 ### Alien roster decision - 2026-12-07
 
