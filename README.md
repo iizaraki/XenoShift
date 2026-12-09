@@ -51,5 +51,7 @@ Eleven aliens have Blender models and rigs. Select a character for source files,
 
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
+[Review the Chromastone model](assets/aliens/chromastone/README.md), including the face, chest and dorsal crystal arrangement. Rigging follows likeness approval.
+
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
 yo wsp lol

@@ -116,6 +116,12 @@ All ten models preceding Lodestar were reviewed from the front and side. Humungo
 
 Next, test the revised GLBs at gameplay distance in Studio, starting with Humungousaur beside Rath. When combining the Heatblast model with [PR #20](https://github.com/iizaraki/XenoShift/pull/20), use its animated source and run the verified profile script.
 
+### Chromastone model review
+
+Roster entry 14 has a static *Alien Force* model for likeness review. Inspect the face and chest, then rotate behind the shoulders to see the spacing of the six dorsal crystals. The source and reimported GLB passed geometry and outline checks. [Source files, turnaround and detail](../assets/aliens/chromastone/README.md).
+
+Next, review the model before rigging. Studio scale and gameplay-distance outline checks follow the rig.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
