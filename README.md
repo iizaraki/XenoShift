@@ -37,11 +37,11 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 ### Alien X
 
-**Static model for likeness review.** The Alien Force model hovers with a starfield body and white outline.
+**Normal and ultimate forms are ready for likeness review.** The normal form follows the lean UAF reference. XenoShift’s ultimate follows the broader OV reference. The comparison uses the same camera scale for both. Both wear a galaxy texture across the body and hands. Their white outlines are planned for Roblox Studio.
 
-<a href="assets/aliens/alien-x/AlienX_Turnaround.png"><img src="assets/aliens/alien-x/AlienX_Preview.png" width="280" alt="Alien X model for review"></a>
+<a href="assets/aliens/alien-x/AlienX_Forms.png"><img src="assets/aliens/alien-x/AlienX_Forms.png" width="550" alt="Normal Alien X on the left and the taller, broader ultimate on the right"></a>
 
-[Source, export and review views](assets/aliens/alien-x/README.md).
+[Compare both profiles and backs](assets/aliens/alien-x/AlienX_SideBack.png) · [Normal turnaround](assets/aliens/alien-x/AlienX_Turnaround.png) · [Ultimate turnaround](assets/aliens/alien-x/AlienXUltimate_Turnaround.png) · [Both Blender sources and static GLBs](assets/aliens/alien-x/README.md).
 
 ### Way Big
 

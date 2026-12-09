@@ -100,9 +100,9 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 ### Alien X model review
 
-Roster entry 20 has a static outlined *Alien Force* model. The source rebuild and GLB round trip passed. [Source, export and turnaround](../assets/aliens/alien-x/README.md).
+[Draft PR #33](https://github.com/iizaraki/XenoShift/pull/33) includes both static forms for roster entry 20. The owner selected the lean UAF reference for normal Alien X and the broader OV reference for XenoShift’s ultimate. Both Blender rebuilds and static GLB imports passed the geometry and galaxy texture checks. Both side profiles and the straight and three-quarter back views were checked from the reimported GLBs. [Compare the profiles and backs](../assets/aliens/alien-x/AlienX_SideBack.png). The meshes ship without white edge paint or outline shells. Add the white outlines later in Roblox Studio. [Same-scale comparison](../assets/aliens/alien-x/AlienX_Forms.png) · [Sources, exports and turnarounds](../assets/aliens/alien-x/README.md).
 
-Check the crown, eyes, hands and suspended pose. Use the profile and rear views to judge the white outline around the limbs and crown. Rigging follows owner approval.
+Next, the owner reviews both forms before rigging. The Studio outline and scale checks follow the owner’s import. Atomix has its own [review in PR #32](https://github.com/iizaraki/XenoShift/pull/32).
 
 ### Way Big rig handoff
 
