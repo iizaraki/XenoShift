@@ -22,6 +22,12 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
 - The [offline cooldown rule](PRODUCTION_PLAN.md#supported-transitions) is agreed. Time offline counts toward both the watch recharge and each alien’s cooldown. Persistence and rejoin playtesting are pending.
 
+### Jetray rig handoff
+
+Jetray’s approved *Alien Force* model has a 38-bone rig with 9 skinned outline shells. The Blender source and reimported GLB passed individual bone and compound pose checks. [Source, skinned GLB and motion preview](../assets/aliens/jetray/README.md).
+
+Next, import the GLB beside Big Chill in a Studio test place. Spread and fold both wings, check the membrane-to-tail junction, and inspect the outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
+
 ### Normal-form combat design — 2026-12-09
 
 The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his chargeable teleport special, and has Celestial Verdict in normal slot 5. All twenty forms have proposed [gameplay weights for impact damage](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage). The next combat task is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
