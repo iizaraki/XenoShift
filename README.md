@@ -19,8 +19,6 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 [Jetray model and rig](assets/aliens/jetray/README.md) · [See the wing spread and fold from front and back](assets/aliens/jetray/Jetray_Rig.gif).
 
-[Feedback model and rig](assets/aliens/feedback/README.md) · [See the motion preview](assets/aliens/feedback/Feedback_Rig.gif).
-
 ## Current state
 
 Select a character for its Blender source, export, previews and rig status. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
@@ -37,6 +35,14 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
+### Way Big
+
+**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
+
+<a href="assets/aliens/way-big/WayBig_Rig.gif"><img src="assets/aliens/way-big/WayBig_Rig.gif" width="820" alt="Way Big stepping with close-ups of the moving elbow and knee outlines on both sides"></a>
+
+[Source, skinned GLB and verification](assets/aliens/way-big/README.md) · [Front and profile poses](assets/aliens/way-big/WayBig_Rig.png) · [Likeness comparison](assets/aliens/way-big/WayBig_Revision.png).
+
 [**Swampfire**](assets/aliens/swampfire/README.md)
 
 <a href="assets/aliens/swampfire/README.md"><img src="assets/aliens/swampfire/Swampfire_Preview.png" width="220" alt="Swampfire in his original Alien Force form"></a>
@@ -45,6 +51,18 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
 
+### Feedback
+
+<a href="assets/aliens/feedback/README.md"><img src="assets/aliens/feedback/Feedback_Rig.png" width="520" alt="Feedback in rest and posed views"></a>
+
+[Feedback model and rig](assets/aliens/feedback/README.md) · [See the motion preview](assets/aliens/feedback/Feedback_Rig.gif).
+
+### Gravattack
+
+<a href="assets/aliens/gravattack/README.md"><img src="assets/aliens/gravattack/Gravattack_Rig.png" width="520" alt="Gravattack in rest and posed views"></a>
+
+[Gravattack model and rig](assets/aliens/gravattack/README.md) · [See the motion preview](assets/aliens/gravattack/Gravattack_Rig.gif).
+
 ### Clockwork
 
 **Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor and outlines attached.
@@ -52,8 +70,6 @@ Select a character for its Blender source, export, previews and rig status. [Com
 <a href="assets/aliens/clockwork/Clockwork_Rig.png"><img src="assets/aliens/clockwork/Clockwork_Rig.png" width="520" alt="Clockwork at rest, reaching, guarding and in profile"></a>
 
 [Source, export and verification](assets/aliens/clockwork/README.md) · [Motion preview](assets/aliens/clockwork/Clockwork_Rig.gif).
-
-The other two completed Blender rigs in this batch are [Feedback in PR #28](https://github.com/iizaraki/XenoShift/pull/28) and [Gravattack in PR #29](https://github.com/iizaraki/XenoShift/pull/29).
 
 [**Echo Echo**](assets/aliens/echo-echo/README.md)
 
@@ -66,8 +82,6 @@ The other two completed Blender rigs in this batch are [Feedback in PR #28](http
 The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
 
 [Chromastone model and rig](assets/aliens/chromastone/README.md) · [See the reach and recoil from front and back](assets/aliens/chromastone/Chromastone_Rig.gif).
-
-[Gravattack model and rig](assets/aliens/gravattack/README.md) · [See the motion preview](assets/aliens/gravattack/Gravattack_Rig.gif).
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
 yo wsp lol
