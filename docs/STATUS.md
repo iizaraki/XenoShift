@@ -56,6 +56,12 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,896 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
 
+### Atomix model review
+
+Roster entry 19 has a static outlined *Omniverse* model. The source rebuild and GLB round trip passed. [Source, export and turnaround](../assets/aliens/atomix/README.md).
+
+Check the helmet and jaw in the detail view, then compare the size of the hands, forearm canisters and flared boots against the reference. Rigging follows owner approval.
+
 ### Clockwork rig handoff
 
 Clockwork’s approved model now has a 31-joint rig and 58 skinned outline shells. The winding key, both arms and all eight two-part fingers can be posed. The source and exported GLB passed the individual joint and two-hand guard checks. [Source, export and previews](../assets/aliens/clockwork/README.md).

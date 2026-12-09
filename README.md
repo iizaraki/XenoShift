@@ -51,6 +51,14 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
 
+### Atomix
+
+**Static model for likeness review.** The helmet, chest reactor and forearm canisters follow the Omniverse design.
+
+<a href="assets/aliens/atomix/Atomix_Turnaround.png"><img src="assets/aliens/atomix/Atomix_Preview.png" width="280" alt="Atomix model for review"></a>
+
+[Source, export and review views](assets/aliens/atomix/README.md).
+
 ### Feedback
 
 <a href="assets/aliens/feedback/README.md"><img src="assets/aliens/feedback/Feedback_Rig.png" width="520" alt="Feedback in rest and posed views"></a>
