@@ -55,5 +55,7 @@ The next step is to compare them in Studio before implementing transformations. 
 
 [Chromastone model and rig](assets/aliens/chromastone/README.md) · [See the reach and recoil from front and back](assets/aliens/chromastone/Chromastone_Rig.gif).
 
+[Gravattack model for likeness review](assets/aliens/gravattack/README.md) · [View the outlined turnaround](assets/aliens/gravattack/Gravattack_Turnaround.png).
+
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
 yo wsp lol

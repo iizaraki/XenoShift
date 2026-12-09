@@ -128,6 +128,12 @@ Chromastone’s approved *Alien Force* model has a 44-bone rig with 42 skinned o
 
 Next, import the GLB beside Diamondhead in a Studio test place. Pose the hands away from the hips, turn the shoulders and inspect the rear crystals and outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
 
+### Gravattack model review
+
+The static *Omniverse* model for roster entry 16 is ready for owner review. The Blender source and reimported GLB passed geometry and outline checks. [Source, export and turnaround](../assets/aliens/gravattack/README.md).
+
+Next, review the face, layered rock silhouette and molten core before rigging.
+
 ## First handoff check
 
 1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
