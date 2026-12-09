@@ -116,11 +116,11 @@ All ten models preceding Lodestar were reviewed from the front and side. Humungo
 
 Next, test the revised GLBs at gameplay distance in Studio, starting with Humungousaur beside Rath. When combining the Heatblast model with [PR #20](https://github.com/iizaraki/XenoShift/pull/20), use its animated source and run the verified profile script.
 
-### Chromastone model review
+### Chromastone rig handoff
 
-Roster entry 14 has a static *Alien Force* model for likeness review. Inspect the face and chest, then rotate behind the shoulders to see the spacing of the six dorsal crystals. The source and reimported GLB passed geometry and outline checks. [Source files, turnaround and detail](../assets/aliens/chromastone/README.md).
+Chromastone’s approved *Alien Force* model has a 44-bone rig with 42 skinned outline shells. The Blender source and reimported GLB passed individual bone and compound pose checks. [Source, skinned GLB and motion preview](../assets/aliens/chromastone/README.md).
 
-Next, review the model before rigging. Studio scale and gameplay-distance outline checks follow the rig.
+Next, import the GLB beside Diamondhead in a Studio test place. Pose the hands away from the hips, turn the shoulders and inspect the rear crystals and outlines at gameplay camera distance. Studio asset IDs and a place checkpoint are pending.
 
 ## First handoff check
 
