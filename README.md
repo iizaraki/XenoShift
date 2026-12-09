@@ -23,7 +23,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-Thirteen aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+Select a character for its Blender source, export, previews and rig status. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -44,6 +44,16 @@ Thirteen aliens have Blender models and rigs. Select a character for source file
 [**Big Chill**](assets/aliens/big-chill/README.md)
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
+
+### Clockwork
+
+**Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor and outlines attached.
+
+<a href="assets/aliens/clockwork/Clockwork_Rig.png"><img src="assets/aliens/clockwork/Clockwork_Rig.png" width="520" alt="Clockwork at rest, reaching, guarding and in profile"></a>
+
+[Source, export and verification](assets/aliens/clockwork/README.md) · [Motion preview](assets/aliens/clockwork/Clockwork_Rig.gif).
+
+The other two completed Blender rigs in this batch are [Feedback in PR #28](https://github.com/iizaraki/XenoShift/pull/28) and [Gravattack in PR #29](https://github.com/iizaraki/XenoShift/pull/29).
 
 [**Echo Echo**](assets/aliens/echo-echo/README.md)
 
