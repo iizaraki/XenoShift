@@ -88,9 +88,9 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 ### Way Big model review
 
-Roster entry 18 has an outlined *Secret of the Omnitrix* model ready for likeness review. The static GLB passed source rebuild, reimport and outline checks. [Source, export and previews](../assets/aliens/way-big/README.md).
+Way Big’s revised static model has raised eye rims, a broader ribcage, continuous hips and reshaped elbows and knees. The Blender rebuild, outline checks and GLB round trip passed. [Source, export and previews](../assets/aliens/way-big/README.md).
 
-Owner reviews the crown, facial markings, forearms and silhouette in the turnaround before rigging. His in-game giant scale still needs a Studio test.
+Review the revised face, elbows, knees and hip-to-torso silhouette in the comparison and turnaround. Rigging follows owner approval of this version.
 
 ### Lodestar roster decision — 8 December 2026
 

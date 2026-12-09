@@ -1,27 +1,27 @@
 # Way Big · Secret of the Omnitrix
 
-Roster entry 18. Static model ready for owner review before rigging.
+Roster entry 18. Revised original-series model awaiting likeness review before rigging.
 
-![Way Big turnaround](WayBig_Turnaround.png)
+![Previous and revised face, shoulder and knee at matching camera angles](WayBig_Revision.png)
 
-[Blender source](WayBig.blend) · [Static GLB](WayBig.glb) · [Turnaround](WayBig_Turnaround.png) · [Portrait](WayBig_Preview.png) · [Detail](WayBig_Detail.png)
+[Turnaround](WayBig_Turnaround.png) · [Face close-up](WayBig_Detail.png) · [Portrait](WayBig_Preview.png) · [Blender source](WayBig.blend) · [Static GLB](WayBig.glb)
 
 ## Design
 
-The original-series model stands upright so the tall crown fin, paired cheek eyes and shoulder, forearm and hip fins can be read together. The red mantle tapers around the chest Omnitrix and down the torso. The arms carry striped guards, the wrists and ankles have studded bands, and the feet have split toes.
+The black eye sockets sit inside raised ivory rims. The gold eyes slope toward the temples, the cheek eyes have recessed collars, and the white lower face follows the surface down to a projecting chin. The dark shoulder fins extend across the chest. The chest Omnitrix follows the pectoral surface. The torso and both legs share a continuous mesh across the hips. The elbows flex forward and the knee silhouette has a projecting kneecap and a crease beneath it.
 
-Compare the taper of the torso and height of the crown fin from the front. Use the profile for the fin depth and the close-up for the primary and cheek eyes. The neutral pose keeps both feet on the same plane for later Studio scale checks. [Original-series design drawing](https://ben10hero.com/wp-content/uploads/2016/09/way_big_render.png) · [Secret of the Omnitrix still](https://ben10hero.com/wp-content/uploads/2016/09/waybig.jpg).
+[Original-series design drawing](https://ben10hero.com/wp-content/uploads/2016/09/way_big_render.png) · [Front view from Secret of the Omnitrix](https://ben10hero.com/wp-content/uploads/2016/09/waybig.jpg) · [Film close-up](https://ben10hero.com/wp-content/uploads/2016/09/hrvqc1.gif).
 
 ## Open and test
 
-Open the source in Blender 5.1. Use the portrait camera for F12 and orbit around the character to compare the profile and back. In a working copy, `waybig_rebuild.py` regenerates the character. To inspect the GLB independently, import it in an empty scene using **File → Import → glTF 2.0**.
+Open the source in Blender 5.1 and orbit from the face to the side of the torso and knees. F12 renders the portrait. In a working copy, run the embedded `waybig_rebuild.py` to reproduce the revised geometry. Import the GLB into an empty scene to inspect the static mesh.
 
 ## Verification
 
-The model has 145 meshes and 81,638 triangles, including 35,124 triangles in 53 outline shells. The largest mesh has 6,532 triangles. Rebuilding the source and reimporting the GLB reproduced the geometry within 0.00005 Blender units. The export has zero zero-area triangles. Shell winding and thickness passed, and rendering the reimport with outlines enabled and hidden confirmed visible contours.
+The chest measures 20% wider and 32% deeper across the same section as the previous model. The knee measures 15% wider. The hip join passed a closed-surface check. The source rebuild and fresh GLB import matched within 0.00005 Blender units. The export has 156 meshes and 84,804 triangles, including 35,370 triangles across 50 outline shells. The largest mesh has 9,342 triangles. The export passed zero-area, shell winding and shell thickness checks. The exported contours remained visible in an outlines-on/off render comparison.
 
-The export is static for likeness review. Rigging follows owner approval. Studio import, final game scale, performance at gameplay distance and asset IDs are pending.
+Studio import, giant scale and gameplay-distance performance checks are pending.
 
 ## Next step
 
-Owner reviews the crown, facial markings, forearms and silhouette in the turnaround before rigging. His in-game giant scale still needs a Studio test.
+Review the revised face, elbows, knees and hip-to-torso silhouette in the comparison and turnaround. Rigging follows owner approval of this version.

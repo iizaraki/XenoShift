@@ -21,7 +21,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-Thirteen aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+Select a character for its Blender source, export, previews and rig status. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -35,7 +35,13 @@ Thirteen aliens have Blender models and rigs. Select a character for source file
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
-[Way Big model for likeness review](assets/aliens/way-big/README.md) · [View the outlined turnaround](assets/aliens/way-big/WayBig_Turnaround.png).
+### Way Big
+
+**Revised for likeness review.** Compare the raised eye rims, shoulder fins and knee profile below. The turnaround also shows the wider chest and continuous hips.
+
+<a href="assets/aliens/way-big/WayBig_Revision.png"><img src="assets/aliens/way-big/WayBig_Revision.png" width="680" alt="Previous and revised face, shoulder and knee at matching camera angles"></a>
+
+[Source, export and verification](assets/aliens/way-big/README.md) · [Full turnaround](assets/aliens/way-big/WayBig_Turnaround.png).
 
 [**Swampfire**](assets/aliens/swampfire/README.md)
 
