@@ -6,7 +6,7 @@ Roster entry 16. The static model is ready for likeness review before rigging.
 
 [Blender source](Gravattack.blend) · [Static GLB](Gravattack.glb) · [Portrait](Gravattack_Preview.png) · [Detail](Gravattack_Detail.png)
 
-Gravattack uses the standard *Omniverse* design. His face spans the upper crust of the body. The teeth are individually modeled stone blocks under a heavy brow, with the Omnitrix inset in the forehead. The exposed red core has curling lava channels. The broad stone feet support layered forearms and four-digit hands.
+Gravattack uses the standard *Omniverse* design. His face spans the upper crust of the body. The teeth are individually modeled stone blocks under a heavy brow, with the Omnitrix inset in the forehead. The exposed red core has curling lava channels. The broad stone feet support layered forearms and four-digit hands. The rear outcrops are individually seated on the crown, shoulders, forearms and shins.
 
 ## Review the model
 
