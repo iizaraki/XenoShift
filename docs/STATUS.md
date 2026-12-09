@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Eleven alien models and rigs are on the default branch. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. Thirteen alien models and rigs are on the default branch. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
