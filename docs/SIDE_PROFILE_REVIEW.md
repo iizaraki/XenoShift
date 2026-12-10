@@ -30,7 +30,7 @@ The five revised GLBs retain their skeletons, bind matrices, weights, triangle i
 
 A 33-frame reach and turn exercised both sides in the previous and revised Blender files and in fresh GLB imports. Every vertex had normalized deform weights, rest drift was below 0.00001 Blender units and each skinned outline moved with its rig. For every mesh, the highest count of edges outside 45–180% of rest length stayed level or fell. Humungousaur still shows some localized stretch in the arm outlines at the deepest reach, as in the previous rig. His 17 isolated joint tests also passed in the source and the GLB. All eight of Diamondhead’s tagged arm panels retained their flat faces.
 
-All six combat clips from Heatblast’s animation PR played on the deeper mesh in a local copy of its source. When combining the two branches, start with the animated Blender file, run **Heatblast_Profile.py** in Blender’s Text Editor, then save it beside the revised GLB. The profile stage uses stored baseline depths, so rerunning it produces the same geometry. [Profile script](../assets/aliens/heatblast/Heatblast_Profile.py) · [Animation PR #20](https://github.com/iizaraki/XenoShift/pull/20)
+The [Heatblast Blender source](../assets/aliens/heatblast/Heatblast.blend) contains both the deeper chest and six combat actions. All 5,059 vertices match the reviewed rest mesh, and all 86 animation frames passed the source and FBX round-trip checks. Use the saved source for edits and the matching GLB and six FBXs for Studio import. [Profile script](../assets/aliens/heatblast/Heatblast_Profile.py) · [Combat preview and import steps](../assets/aliens/heatblast/animations/README.md).
 
 ## Next check
 

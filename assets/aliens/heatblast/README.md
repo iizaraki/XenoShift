@@ -27,6 +27,10 @@ The skull sits forward over a short basalt throat. The chin projects over a mode
 | Studio status | Local interchange export. Roblox asset ID, owner/group, and in-experience scale are pending. |
 | Design source | Ben 10's classic Heatblast. The mesh and maps were authored for XenoShift using visual reference, including [designer Dave Johnson's concept sheet](https://x.com/TheDevilpig/status/1007968869397483523). Character licensing for public distribution is unverified. |
 
+## Combat animations
+
+The [three punches and two-handed guard](animations/README.md) include a motion preview, six FBX clips, contact times and Studio test steps. The actions are also saved in the Blender source.
+
 ## Open and pose
 
 1. Open the Blender source. The mesh is saved in a relaxed A-pose. To see the skeleton, turn on **Viewport Overlays**, select **Heatblast_Rig** in the Outliner, and switch to **Pose Mode**.

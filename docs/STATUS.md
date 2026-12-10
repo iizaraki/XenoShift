@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. All 20 roster aliens now have Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. The reactor liquid animation is scheduled for Studio after the owner imports him. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
+All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. The reactor liquid animation is scheduled for Studio after the owner imports him. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -36,7 +36,7 @@ Import the skinned GLB in a Studio test place. Check the elbow, fingertip contac
 
 The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his chargeable teleport special, and has Celestial Verdict in normal slot 5. All twenty forms have proposed [gameplay weights for impact damage](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage). The next combat task is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
 
-[Heatblast’s punch and guard clips](https://github.com/iizaraki/XenoShift/pull/20) have a separate integration handoff. [Ghostfreak’s asset record](../assets/aliens/ghostfreak/README.md) covers his skinned export and Studio checks.
+[Heatblast’s six punch and guard clips](../assets/aliens/heatblast/animations/README.md) are ready for Studio import. [Ghostfreak’s asset record](../assets/aliens/ghostfreak/README.md) covers his skinned export and Studio checks.
 
 ## Next milestone after setup
 
@@ -47,6 +47,8 @@ XLR8, Four Arms and Heatblast have a second Blender art pass. Use the revised so
 ### Heatblast art handoff
 
 **Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 9,888 triangles and the rig has 31 bones. The [head and neck comparison](../assets/aliens/heatblast/Heatblast_Neck.png) shows the shorter throat, projecting chin and reshaped flame crown. The jaw and chest joins passed head-turn and nod checks in the source and GLB. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.
+
+Heatblast has [three normal punches and a two-handed guard](../assets/aliens/heatblast/animations/README.md). The six FBX clips passed Blender round-trip and transition checks on the wider model. Its editable source matches the approved rest mesh exactly. Next, load them on the Heatblast rig in Studio, check them over locomotion, and record the place checkpoint and animation IDs.
 
 Prototype third-person movement on one city block with **Heatblast** as the first alien, one robbery, and a saved reward. Add **Four Arms** second to test early switching and both cooldowns and **XLR8** third for traversal and rescue gameplay before expanding the map and roster.
 
@@ -150,7 +152,7 @@ Next, import Lodestar beside Echo Echo in a Studio test place and check scale, h
 
 All ten models preceding Lodestar were reviewed from the front and side. Humungousaur’s chest is 19% deeper at the ribs. Four Arms, Diamondhead, Heatblast and Swampfire also have deeper torsos. The [profile review](SIDE_PROFILE_REVIEW.md) links the matched renders and records the five source and export checks, Humungousaur’s reach tests and the Heatblast animation handoff.
 
-Next, test the revised GLBs at gameplay distance in Studio, starting with Humungousaur beside Rath. When combining the Heatblast model with [PR #20](https://github.com/iizaraki/XenoShift/pull/20), use its animated source and run the verified profile script.
+Next, test the revised GLBs at gameplay distance in Studio, starting with Humungousaur beside Rath. The [Heatblast Blender source](../assets/aliens/heatblast/Heatblast.blend) already combines the approved profile with the six combat actions.
 
 ### Chromastone rig handoff
 

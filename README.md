@@ -27,6 +27,8 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 | --- | --- | --- |
 | [![Heatblast](assets/aliens/heatblast/Heatblast_Preview.png)](assets/aliens/heatblast/README.md) | [![Four Arms](assets/aliens/four-arms/FourArms_Preview.png)](assets/aliens/four-arms/README.md) | [![XLR8](assets/aliens/xlr8/XLR8_Stride.png)](assets/aliens/xlr8/README.md) |
 
+[See Heatblast’s three punches and two-handed guard](assets/aliens/heatblast/animations/Heatblast_Combat.gif) · [Six FBX clips and Studio import steps](assets/aliens/heatblast/animations/README.md).
+
 | [Diamondhead](assets/aliens/diamondhead/README.md) | [Cannonbolt](assets/aliens/cannonbolt/README.md) | [Rath](assets/aliens/rath/README.md) |
 | --- | --- | --- |
 | [![Diamondhead](assets/aliens/diamondhead/Diamondhead_Preview.png)](assets/aliens/diamondhead/README.md) | [![Cannonbolt](assets/aliens/cannonbolt/Cannonbolt_Preview.png)](assets/aliens/cannonbolt/README.md) | [![Rath](assets/aliens/rath/Rath_Preview.png)](assets/aliens/rath/README.md) |
