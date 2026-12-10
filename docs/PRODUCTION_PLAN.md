@@ -63,7 +63,7 @@ Use a consistent record for model references, animation IDs, movement settings, 
 
 ## 3. Transformations and camera
 
-The cinematic must preserve movement, combat, and other players' views.
+The cinematic must preserve movement, combat, and other players' views. At reveal, play the incoming species’ owner-supplied cue once at the transforming character. Use the green watch flash and readable third-person silhouette in the supplied GALVAN footage as art direction. [Presentation and Studio integration](TRANSFORMATION_PRESENTATION.md).
 
 | Step | Required behavior |
 | --- | --- |

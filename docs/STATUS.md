@@ -100,9 +100,11 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 ### Alien X rig handoff
 
-Normal and ultimate Alien X have separate 30-bone rigs in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). The revised ultimate has a deeper chest, fuller pelvis, wider quadriceps and stronger calves. Both exact side views and the front and rear turnarounds were checked from a fresh skinned GLB import. Chest depth increased 46% and hip depth increased 85% from the previous ultimate. All 30 controls and 17 hover poses were checked again after rebuilding. [Exact side comparison](../assets/aliens/alien-x/AlienXUltimate_ProfileComparison.png) · [Normal rig preview](../assets/aliens/alien-x/AlienX_Rig.gif) · [Revised ultimate rig preview](../assets/aliens/alien-x/AlienXUltimate_Rig.gif).
+[PR #33](https://github.com/iizaraki/XenoShift/pull/33) contains the new ultimate mesh and both skinned Alien X exports in their fixed GALVAN-style glide stance. Both 30-bone rigs passed individual joint and root-only glide checks. The ultimate is ready for owner review from the [four-view turnaround](../assets/aliens/alien-x/AlienXUltimate_Turnaround.png) and [glide preview](../assets/aliens/alien-x/AlienXUltimate_Rig.gif).
 
-Next, review the new ultimate physique. After the owner imports the GLBs, check scale and shoulder deformation at gameplay distance, add the white outlines in Studio and record the checkpoint and asset IDs.
+Every alien now has a species-specific reveal sound in the design. The server audio hook and the fixed-hover visual mount passed local checks with Studio API doubles. The owner will provide the audio. No Studio session or gameplay controller was available for live integration. [Integration and playtest steps](TRANSFORMATION_PRESENTATION.md).
+
+Next, review the ultimate silhouette and import the two GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Add the white outlines in Studio and record the checkpoint and asset IDs.
 
 ### Way Big rig handoff
 

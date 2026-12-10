@@ -37,15 +37,15 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 ### Alien X
 
-**Normal and ultimate Alien X are rigged in Blender.** The normal form follows the lean UAF reference. XenoShift’s ultimate follows the broader OV reference, with a deeper chest, fuller hips and heavier legs. The comparison uses the same camera scale for both. Both wear a galaxy texture across the body and hands. Their white outlines are planned for Roblox Studio.
+**Ultimate Alien X has been rebuilt from scratch.** Both forms float in a fixed pose with relaxed hands and pointed feet. The previews show the imported rigs gliding over a stationary floor. The normal design follows the lean UAF reference and the ultimate follows the broader OV drawing. Both have a packed galaxy texture.
 
-<a href="assets/aliens/alien-x/AlienX_Forms.png"><img src="assets/aliens/alien-x/AlienX_Forms.png" width="550" alt="Normal Alien X on the left and the taller, broader ultimate on the right"></a>
+<a href="assets/aliens/alien-x/AlienX_Forms.png"><img src="assets/aliens/alien-x/AlienX_Forms.png" width="550" alt="Normal and rebuilt ultimate Alien X at matching scale"></a>
 
-| Normal rig preview | Ultimate rig preview |
+| Normal glide | Ultimate glide |
 | --- | --- |
-| [![Normal Alien X rig in motion](assets/aliens/alien-x/AlienX_Rig.gif)](assets/aliens/alien-x/AlienX_Rig.gif) | [![Ultimate Alien X rig in motion](assets/aliens/alien-x/AlienXUltimate_Rig.gif)](assets/aliens/alien-x/AlienXUltimate_Rig.gif) |
+| [![Normal Alien X gliding](assets/aliens/alien-x/AlienX_Rig.gif)](assets/aliens/alien-x/AlienX_Rig.gif) | [![Ultimate Alien X gliding](assets/aliens/alien-x/AlienXUltimate_Rig.gif)](assets/aliens/alien-x/AlienXUltimate_Rig.gif) |
 
-[See the ultimate physique revision at exactly 90°](assets/aliens/alien-x/AlienXUltimate_ProfileComparison.png) · [Compare both profiles and backs](assets/aliens/alien-x/AlienX_SideBack.png) · [Normal turnaround](assets/aliens/alien-x/AlienX_Turnaround.png) · [Ultimate turnaround](assets/aliens/alien-x/AlienXUltimate_Turnaround.png) · [Both Blender sources and skinned GLBs](assets/aliens/alien-x/README.md).
+[Ultimate turnaround](assets/aliens/alien-x/AlienXUltimate_Turnaround.png) · [Compare the profiles and backs](assets/aliens/alien-x/AlienX_SideBack.png) · [Sources, exports and rig checks](assets/aliens/alien-x/README.md) · [Transformation sound and fixed-hover setup](docs/TRANSFORMATION_PRESENTATION.md).
 
 ### Way Big
 
