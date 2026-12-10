@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Eighteen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix is awaiting likeness review in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. Eighteen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). The approved Atomix model is rigged in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -56,11 +56,11 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 **Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,896 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
 
-### Atomix model review
+### Atomix rig handoff
 
-Roster entry 19 has a static outlined *Omniverse* model. The source rebuild and GLB round trip passed. [Source, export and turnaround](../assets/aliens/atomix/README.md).
+The approved Omniverse Atomix has a 40-bone rig in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). The source and skinned GLB passed all individual joint checks. The 97 outline shells followed their meshes through the sampled poses and separate 90° elbow and knee bends. [Front and profile rig preview](../assets/aliens/atomix/Atomix_Rig.gif).
 
-Check the helmet and jaw in the detail view, then compare the size of the hands, forearm canisters and flared boots against the reference. Rigging follows owner approval.
+Next, import the skinned GLB into the test place and animate the green reactor liquid in Studio. The handoff identifies the six surfaces and includes the tile embedded in the export. Check the loop and cylinder seam while posing the arms. Studio scale, checkpoint, live effects and asset IDs are pending. [Studio liquid handoff](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).
 
 ### Clockwork rig handoff
 
@@ -110,7 +110,7 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 Every alien now has a species-specific reveal sound in the design. The server audio hook and the fixed-hover visual mount passed local checks with Studio API doubles. The owner will provide the audio. No Studio session or gameplay controller was available for live integration. [Integration and playtest steps](TRANSFORMATION_PRESENTATION.md).
 
-Next, review the [Atomix turnaround in PR #32](https://github.com/iizaraki/XenoShift/blob/codex/atomix-model/assets/aliens/atomix/Atomix_Turnaround.png) before rigging. For the Alien X Studio pass, import both GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Add the white outlines in Studio and record the checkpoint and asset IDs.
+For the Alien X Studio pass, import both GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Add the white outlines in Studio and record the checkpoint and asset IDs.
 
 ### Way Big rig handoff
 

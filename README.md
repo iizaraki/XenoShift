@@ -65,11 +65,11 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 ### Atomix
 
-**Static model for likeness review.** The helmet, chest reactor and forearm canisters follow the Omniverse design.
+**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. The owner approved animating the green reactor liquid in Studio after import.
 
-<a href="assets/aliens/atomix/Atomix_Turnaround.png"><img src="assets/aliens/atomix/Atomix_Preview.png" width="280" alt="Atomix model for review"></a>
+<a href="assets/aliens/atomix/Atomix_Rig.gif"><img src="assets/aliens/atomix/Atomix_Rig.gif" width="692" alt="Atomix moving his arms, wrists, fingers and knees in front and profile views"></a>
 
-[Source, export and review views](assets/aliens/atomix/README.md).
+[Blender source, skinned GLB and Studio liquid handoff](assets/aliens/atomix/README.md) · [Model turnaround](assets/aliens/atomix/Atomix_Turnaround.png).
 
 ### Feedback
 
