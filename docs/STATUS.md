@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Seventeen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix is awaiting likeness review in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). Both Alien X forms are rigged in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. Eighteen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix is awaiting likeness review in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -100,11 +100,11 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 ### Alien X rig handoff
 
-[PR #33](https://github.com/iizaraki/XenoShift/pull/33) contains the new ultimate mesh and both skinned Alien X exports in their fixed GALVAN-style glide stance. Both 30-bone rigs passed individual joint and root-only glide checks. The ultimate is ready for owner review from the [four-view turnaround](../assets/aliens/alien-x/AlienXUltimate_Turnaround.png) and [glide preview](../assets/aliens/alien-x/AlienXUltimate_Rig.gif).
+[PR #33](https://github.com/iizaraki/XenoShift/pull/33) contains the new ultimate mesh and both skinned Alien X exports in their fixed GALVAN-style glide stance. Both 30-bone rigs passed individual joint and root-only glide checks. The owner approved the rebuilt ultimate shown in the [four-view turnaround](../assets/aliens/alien-x/AlienXUltimate_Turnaround.png) and [glide preview](../assets/aliens/alien-x/AlienXUltimate_Rig.gif).
 
 Every alien now has a species-specific reveal sound in the design. The server audio hook and the fixed-hover visual mount passed local checks with Studio API doubles. The owner will provide the audio. No Studio session or gameplay controller was available for live integration. [Integration and playtest steps](TRANSFORMATION_PRESENTATION.md).
 
-Next, review the ultimate silhouette and import the two GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Add the white outlines in Studio and record the checkpoint and asset IDs.
+Next, review the [Atomix turnaround in PR #32](https://github.com/iizaraki/XenoShift/blob/codex/atomix-model/assets/aliens/atomix/Atomix_Turnaround.png) before rigging. For the Alien X Studio pass, import both GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Add the white outlines in Studio and record the checkpoint and asset IDs.
 
 ### Way Big rig handoff
 
