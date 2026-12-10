@@ -1,6 +1,6 @@
 # XenoShift
 
-Read [project status](docs/STATUS.md) before working. This repository is the shared record for the Business and Personal Codex chats.
+Read [project status](docs/STATUS.md) before working. This repository is the shared project record across Codex chats.
 
 ## Before changing anything
 

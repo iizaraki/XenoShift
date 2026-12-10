@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Nineteen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. The reactor liquid animation is scheduled for Studio after the owner imports him. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. All 20 roster aliens now have Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. The reactor liquid animation is scheduled for Studio after the owner imports him. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -11,8 +11,6 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 - Connected this workspace to `https://github.com/iizaraki/XenoShift` and verified read and push permissions for the current GitHub sign-in.
 - Reviewed `main` at `028a552` (initial README commit). No open pull requests or issues existed before this setup change, and there were no existing repository instruction files to merge.
 - Added the supplied `AGENTS.md` and this status document on `codex/xenoshift-workflow-setup`, preserving the README and the supplied workflow instructions.
-- The user requested merging the documentation into `main` before the second-account check. That check remains unfinished and will be tracked in a separate draft handoff PR; it does not block this documentation merge.
-- Next: from the other account, inspect the documentation on `main` and the draft handoff PR read-only, then complete the default-branch and test-PR check below.
 
 ## Agreed game direction
 
@@ -38,7 +36,7 @@ Import the skinned GLB in a Studio test place. Check the elbow, fingertip contac
 
 The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, the two unblockable attacks per kit, the separate specials, and each alien’s boss role and PvP counters. It uses the selected S-tier Lodestar from [PR #15](https://github.com/iizaraki/XenoShift/pull/15). XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his chargeable teleport special, and has Celestial Verdict in normal slot 5. All twenty forms have proposed [gameplay weights for impact damage](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage). The next combat task is to test Heatblast in the one-block robbery and check his guard interactions against a training dummy. Damage, timing and multiplayer feel still need Studio playtests.
 
-The separate art handoffs cover [Heatblast’s punch and guard clips](https://github.com/iizaraki/XenoShift/pull/20) and [Ghostfreak’s outlined model](https://github.com/iizaraki/XenoShift/pull/24). Ghostfreak’s rig is available for review in that PR.
+[Heatblast’s punch and guard clips](https://github.com/iizaraki/XenoShift/pull/20) have a separate integration handoff. [Ghostfreak’s asset record](../assets/aliens/ghostfreak/README.md) covers his skinned export and Studio checks.
 
 ## Next milestone after setup
 
@@ -54,7 +52,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 ### Four Arms art handoff
 
-**Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The saved source and re-imported GLB each passed the four-hand movement test with 14,896 triangles and 60 bones. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
+**Blender model and rig complete.** Reuse the [Four Arms source, GLB and previews](../assets/aliens/four-arms/README.md) for the second alien. The original-series model has four independent arm chains. The four-hand rig has 60 bones. The character and contour total 20,152 triangles, including 14,896 on the character surface. Next, import it beside Heatblast in a Studio test place, compare scale, and check shoulder deformation. The Studio checkpoint and asset IDs are pending. XLR8 art is available in the handoff below.
 
 ### Atomix rig handoff
 
@@ -74,7 +72,7 @@ Import Clockwork beside an existing alien in a Roblox Studio test place. Check t
 - Confirmed first-three build order: **Heatblast -> Four Arms -> XLR8**. **Alien X is a late-game unlock.** This settles the previous open question of which alien to build first.
 - The 7 December list included Upgrade. On 8 December, S-tier Lodestar took slot 11.
 - Power tiers are XenoShift design rankings, not official canon rankings. The current [combat design](NORMAL_FORM_MOVESETS.md) records the kits. Later build order, unlock costs and balance values remain open.
-- The Heatblast, Four Arms, XLR8 and Diamondhead models and rigs are available in the art handoffs on this page. Gameplay implementation is pending for all twenty aliens. The second-account access check is tracked in [draft PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+- The [main README](../README.md#current-state) links the 20 model and rig handoffs. Playable transformations and combat still need Studio integration.
 
 ### XLR8 art handoff
 
@@ -82,7 +80,7 @@ Import Clockwork beside an existing alien in a Roblox Studio test place. Check t
 
 ### Diamondhead art handoff
 
-**Replacement model and rig merged in [PR #8](https://github.com/iizaraki/XenoShift/pull/8).** The new character was built from an empty Blender scene using the confirmed original-series illustration. The [asset record](../assets/aliens/diamondhead/README.md) includes the reference, four previews, Blender source and GLB. The 4,126-triangle mesh has 34 bones. Eight broad arm panels are single planar polygons in the source. Ten isolated pose tests passed in both the saved source and the re-imported export. Next, review the likeness, then check scale and shoulder clearance beside Four Arms in Studio. Place checkpoint and asset IDs are pending.
+**Replacement model and rig merged in [PR #8](https://github.com/iizaraki/XenoShift/pull/8).** The new character was built from an empty Blender scene using the confirmed original-series illustration. The [asset record](../assets/aliens/diamondhead/README.md) includes the reference, four previews, Blender source and GLB. The character and contour total 6,844 triangles, including 4,126 on the character surface, on one 34-bone rig. Eight broad arm panels are single planar polygons in the source. Ten isolated pose tests passed in both the saved source and the re-imported export. Next, check scale and shoulder clearance beside Four Arms in Studio. Place checkpoint and asset IDs are pending.
 
 ### Cannonbolt art handoff
 
@@ -90,7 +88,7 @@ Import Clockwork beside an existing alien in a Roblox Studio test place. Check t
 
 ### Rath art handoff
 
-**Rath is modeled and rigged in Blender and ready for likeness review.** For roster entry six, reuse the [editable source, rigged GLB, face close-up and pose sheet](../assets/aliens/rath/README.md). The face has an articulated muzzle and jaw. The rebuilt shoulders and forearms have skinned ink contours. Fourteen joint checks passed in the source and re-imported GLB. Next, compare the face and shoulders with the linked Alien Force drawing, then check scale, outlines and claw clearance beside Cannonbolt in Studio. The place checkpoint and asset IDs are pending.
+**Rath’s approved Blender model is rigged.** For roster entry six, reuse the [editable source, rigged GLB, face close-up and pose sheet](../assets/aliens/rath/README.md). The face has an articulated muzzle and jaw. The rebuilt shoulders and forearms have skinned ink contours. Fourteen joint checks passed in the source and re-imported GLB. Next, check scale, outlines and claw clearance beside Cannonbolt in Studio. The place checkpoint and asset IDs are pending.
 
 ### Outline review after Rath
 
@@ -100,7 +98,7 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 ### Humungousaur art handoff
 
-**The standard Alien Force Humungousaur model and rig are ready for likeness review.** Reuse the existing [Blender source, GLB and reference](../assets/aliens/humungousaur/README.md) for roster entry seven. The [outline comparison](../assets/aliens/humungousaur/Humungousaur_Outlines.png) uses a fresh import of the GLB. All 17 joint checks passed on both the source and the export, including motion of the outline with the jaw, fingers, toes and tail.
+**The standard Alien Force Humungousaur model and rig are approved.** Reuse the existing [Blender source, GLB and reference](../assets/aliens/humungousaur/README.md) for roster entry seven. The [outline comparison](../assets/aliens/humungousaur/Humungousaur_Outlines.png) uses a fresh import of the GLB. All 17 joint checks passed on both the source and the export, including motion of the outline with the jaw, fingers, toes and tail.
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
@@ -166,8 +164,6 @@ Roster entry 16 has a 35-joint Blender rig. The source and reimported GLB passed
 
 Import the skinned GLB in a Studio test place. Raise both arms and inspect the shoulder, elbow, wrist and outlines at gameplay distance. Record the checkpoint and scale.
 
-## First handoff check
+### Ghostfreak art handoff
 
-1. With one account, add or merge the shared workflow files and create a small draft PR with a test handoff.
-2. From a new chat on the other account, open the same repository and ask for a read-only progress check. Confirm it can see the default branch status and identify the draft PR and its next step.
-3. Close the test PR after verification. Use the same workflow for the first gameplay task.
+Ghostfreak’s approved original-series model has a 47-bone rig, individual finger controls, a ten-joint tail and five weighted outline shells. The [asset record](../assets/aliens/ghostfreak/README.md) links the editable source, skinned GLB and pose sheet. Source and export passed all 47 individual movement checks. Next, compare scale, hover height and outline visibility with Lodestar in Studio.

@@ -30,4 +30,4 @@ Select `Diamondhead_Rig` in Pose Mode to bend `Forearm.L`, curl `Digit2.R` or ro
 
 ## Studio handoff
 
-Review the likeness against the reference first. Then import the GLB beside Four Arms, check scale, raise both arms and inspect shoulder clearance and material response in the test place. Four contour checks on the head, upper arm, forearm and spire passed in the saved source and a fresh GLB import. In Studio, inspect the crystal edges with backface culling enabled on the ink mesh. Studio verification, asset IDs, the place checkpoint and gameplay abilities are pending.
+Import the GLB beside Four Arms, check scale, raise both arms and inspect shoulder clearance and material response in the test place. Four contour checks on the head, upper arm, forearm and spire passed in the saved source and a fresh GLB import. In Studio, inspect the crystal edges with backface culling enabled on the ink mesh. Studio verification, asset IDs, the place checkpoint and gameplay abilities are pending.

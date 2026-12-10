@@ -158,7 +158,7 @@ The source plan proposes the following toolset. An installed app, an exposed Cod
 | --- | --- | --- |
 | Roblox Studio - essential | Build map/UI, script gameplay, import assets, playtest, publish; built-in animation tools suffice initially. [1, 2] | Studio tools were exposed in the source chat; a live Studio session was not tested for the brief. |
 | Blender - core art tool | Alien meshes, rigs, UVs, props, animation sources, and compatible exports to Studio. [1, 3] | No Blender tool was exposed in the source chat and its directory search found no matching plugin. Plan file exports and Blender Python scripts in an installed setup. This does not establish current availability. |
-| Git and GitHub - repository workflow | Version scripts/docs, track tasks and releases, and use LFS selectively for large binaries. [5] | Deferred in the PDF; now connected with read/push access verified for the current sign-in. Second-account access is pending. |
+| Git and GitHub - repository workflow | Version scripts/docs, track tasks and releases, and use LFS selectively for large binaries. [5] | Deferred in the PDF; now connected with read/push access verified for the current sign-in. |
 | Rojo - recommended for code | Map local source files to Roblox objects and sync code into Studio. [4] | Codex edits local files; Rojo carries mapped changes into Studio. Define synced-folder ownership. No project configuration has been added yet. |
 | Figma - optional UI tool | Watch selector, HUD, unlock screens, icons, and layouts. | Tools were exposed in the source chat, but no project file was selected. Designs still need Roblox UI implementation. |
 | VS Code - optional editor | Edit the same source files; add Luau language support and formatting as needed. [4] | A separate editor connection is unnecessary for file-based collaboration. |
@@ -191,7 +191,7 @@ Repository files should be the source of truth for Rojo-managed scripts. Studio-
 
 Keep an asset register linking editable sources to published Roblox IDs. GitHub stores source and history; asset upload and publishing the playable experience remain separate Roblox steps. Avoid conflicting edits to the same binary art file and use LFS selectively. [5]
 
-The PDF's setup checklist was to verify account access, choose a repository name and visibility, then establish the project and first commit. The repository now exists and the current account's access has been verified; second-account access, gameplay structure, and reproducible Studio setup remain pending. See [STATUS.md](STATUS.md).
+The PDF's setup checklist was to verify account access, choose a repository name and visibility, then establish the project and first commit. The repository is active. Gameplay integration and a reproducible Studio setup remain pending. See [STATUS.md](STATUS.md).
 
 ## 8. Build order and quality gates
 
