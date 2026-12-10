@@ -35,6 +35,18 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
+### Alien X
+
+**Ultimate Alien X has been rebuilt from scratch.** Both forms float in a fixed pose with relaxed hands and pointed feet. The previews show the imported rigs gliding over a stationary floor. The normal design follows the lean UAF reference and the ultimate follows the broader OV drawing. Both have a packed galaxy texture.
+
+<a href="assets/aliens/alien-x/AlienX_Forms.png"><img src="assets/aliens/alien-x/AlienX_Forms.png" width="550" alt="Normal and rebuilt ultimate Alien X at matching scale"></a>
+
+| Normal glide | Ultimate glide |
+| --- | --- |
+| [![Normal Alien X gliding](assets/aliens/alien-x/AlienX_Rig.gif)](assets/aliens/alien-x/AlienX_Rig.gif) | [![Ultimate Alien X gliding](assets/aliens/alien-x/AlienXUltimate_Rig.gif)](assets/aliens/alien-x/AlienXUltimate_Rig.gif) |
+
+[Ultimate turnaround](assets/aliens/alien-x/AlienXUltimate_Turnaround.png) · [Compare the profiles and backs](assets/aliens/alien-x/AlienX_SideBack.png) · [Sources, exports and rig checks](assets/aliens/alien-x/README.md) · [Transformation sound and fixed-hover setup](docs/TRANSFORMATION_PRESENTATION.md).
+
 ### Way Big
 
 **Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
