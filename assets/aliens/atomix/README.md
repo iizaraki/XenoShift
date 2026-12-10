@@ -28,7 +28,9 @@ The full-body check sampled 17 poses plus independent 90° bends of both elbows 
 
 ## Animated liquid in Roblox Studio
 
-The owner wants the green liquid animated **in Studio after import**. The rest asset carries the UVs and the packed bubble pattern. The [512 × 512 reactor tile](Atomix_ReactorCells.png) is the same PNG embedded in the GLB. It is available separately for Studio setup.
+The six green chambers animate in XenoShift place `111745467845008`, saved version **9**. In Studio press **Play** and look toward `Workspace.Atomix`, 17 studs from spawn on the negative Z side. His visible height is 7.02 studs. The display root is anchored.
+
+[Watch the liquid circulate during the bent-arm playtest](Atomix_Studio_Liquid.mp4) · [Client script](../../../src/client/AtomixLiquid.client.luau) · [Original reactor tile](Atomix_ReactorCells.png).
 
 | Exported surface | Follows |
 | --- | --- |
@@ -37,4 +39,8 @@ The owner wants the green liquid animated **in Studio after import**. The rest a
 | `Atomix_ShoulderCell.L`, `Atomix_ShoulderCell.R` | Corresponding upper arm |
 | `Atomix_ForearmCell.L`, `Atomix_ForearmCell.R` | Corresponding forearm |
 
-After the owner imports the skinned GLB, locate the six surfaces using the `Atomix | energy chambers` material. Animate the bubble pattern within each surface while the casings, Omnitrix, optics and outline shells retain their own materials. Preview from the front and side while bending each arm. Check that the bubbles loop inside the lenses and around the cylinder seam at gameplay distance. Record the Studio place checkpoint, import scale and asset IDs after the in-game check.
+The Edit model carries the `AtomixReactorLiquid` tag on each of the six MeshParts above. The LocalScript named `AtomixLiquid` in `StarterPlayer.StarterPlayerScripts` adds local Texture projections to the chamber geometry in Play. Each chamber scrolls the imported tile (`rbxassetid://139048433205746`) with its own phase and period. The original SurfaceAppearance remains on the part for the Edit view. The script updates nearby chambers at up to 24 Hz. It works with the place’s current experience settings.
+
+For a fresh GLB import, tag the six named MeshParts and install the linked LocalScript in StarterPlayerScripts. Clones of the prepared Studio model inherit the tags. Use an unanchored root when building a playable character.
+
+In a Studio client, all 36 projections changed offset, both forearm canisters kept the moving pattern through elbow bends, and the client clone created one set of projections. Removing and restoring a chamber tag removed and restored its projections. The saved rig is in its rest pose. Atomix’s imported armor and outlines currently display in gray and still need their Blender colors restored. [Roster rig and scale measurements](../../../docs/STUDIO_IMPORT_CHECK.md).

@@ -67,7 +67,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Atomix
 
-**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. The owner approved animating the green reactor liquid in Studio after import.
+**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. All six reactor chambers now circulate in Roblox Studio. [Watch the Studio playtest](assets/aliens/atomix/Atomix_Studio_Liquid.mp4).
 
 <a href="assets/aliens/atomix/Atomix_Rig.gif"><img src="assets/aliens/atomix/Atomix_Rig.gif" width="692" alt="Atomix moving his arms, wrists, fingers and knees in front and profile views"></a>
 

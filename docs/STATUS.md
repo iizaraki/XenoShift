@@ -2,9 +2,9 @@
 
 ## Current milestone
 
-All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. The reactor liquid animation is scheduled for Studio after the owner imports him. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
+All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. All 20 normal forms are imported in Studio checkpoint 9. Atomix’s six reactor chambers animate in Play. The [Studio import check](STUDIO_IMPORT_CHECK.md) records each height, the skinned rig checks and the scale decisions still open. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
 
-The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
+The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. The first gameplay encounter still needs implementation and a Studio playtest.
 
 ### Setup progress — 2026-12-07
 
@@ -60,7 +60,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 The approved Omniverse Atomix has a 40-bone rig in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). The source and skinned GLB passed all individual joint checks. The 97 outline shells followed their meshes through the sampled poses and separate 90° elbow and knee bends. [Front and profile rig preview](../assets/aliens/atomix/Atomix_Rig.gif).
 
-Next, import the skinned GLB into the test place and animate the green reactor liquid in Studio. The handoff identifies the six surfaces and includes the tile embedded in the export. Check the loop and cylinder seam while posing the arms. Studio scale, checkpoint, live effects and asset IDs are pending. [Studio liquid handoff](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).
+Studio checkpoint 9 has the animated reactor liquid and an anchored Atomix beside spawn. Both forearm canisters held the moving pattern through elbow bends. The import is 7.02 studs tall. His non-reactor meshes need their Blender material colors restored. [Studio liquid handoff](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).
 
 ### Clockwork rig handoff
 
