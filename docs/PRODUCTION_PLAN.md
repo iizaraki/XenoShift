@@ -129,6 +129,8 @@ Start with a finished district that supports missions and alien movement, then g
 
 ### Environment production
 
+Use about 100 studs as the typical building height and 70 studs as Way Big’s standing height. Compare rooflines and street sightlines against the [normal-form Studio lineup](STUDIO_ROSTER_LINEUP.md).
+
 Create a modular kit of roads, intersections, zebra crossings, pavements, building shells, roof pieces, alley details, streetlights, signs, benches, and bins. Add headquarters/spawn, mission storefronts, rescue points, and navigable NPC routes; add a bank interior later. Most buildings can remain exterior-only.
 
 Include lighting, ambient audio, collision checks, boundaries, fall recovery, and visibility across streets. Test doorways and alleys with the largest initial alien. Add distance-based detail and streaming as needed after measuring performance.

@@ -49,6 +49,6 @@ The open-wing Big Chill check does not cover the separate cloaked export. Recrea
 
 ## Checkpoint 9 scene
 
-Checkpoint 9 placed Atomix at approximately `(0, 0, -17)` and left the other imports stacked under models named `Scene`. [Checkpoint 14](STUDIO_ROSTER_LINEUP.md) uses the replacement set in a scaled and colored lineup across from spawn.
+Checkpoint 9 placed Atomix at approximately `(0, 0, -17)` and left the other imports stacked under models named `Scene`. [The current lineup](STUDIO_ROSTER_LINEUP.md) uses the replacement set in a scaled and colored lineup across from spawn.
 
 [See the Atomix setup and playtest recording](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).

@@ -30,7 +30,7 @@ The full-body check sampled 17 poses plus independent 90° bends of both elbows 
 
 ## Animated liquid in Roblox Studio
 
-The six green chambers animate in XenoShift place `111745467845008`. At checkpoint **14**, the replacement `Workspace.Atomix` stands between Way Big and Alien X, near `(95.5, 0, -28)`. His visible height is 9 studs. Press **Play** and walk along the lineup to see the bubbles move. The display root is anchored.
+The six green chambers animate in XenoShift place `111745467845008`. At checkpoint **15**, the replacement `Workspace.Atomix` stands between Way Big and Alien X, near `(106.8, 0, -28)`. His visible height is 11 studs. Press **Play** and walk along the lineup to see the bubbles move. The display root is anchored.
 
 [Watch the liquid circulate during the bent-arm playtest](Atomix_Studio_Liquid.mp4) · [Client script](../../../src/client/AtomixLiquid.client.luau) · [Original reactor tile](Atomix_ReactorCells.png).
 

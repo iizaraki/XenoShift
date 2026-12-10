@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. All 20 normal forms have outline-free Blender sources and GLBs. Studio checkpoint 10 removes 487 outline MeshParts. [Geometry and performance check](OUTLINE_REMOVAL.md). Atomix’s six reactor chambers animate in Play. Studio checkpoint 14 uses the owner's replacement models in roster order across from spawn. [Current heights, materials and Play verification](STUDIO_ROSTER_LINEUP.md). The [original import check](STUDIO_IMPORT_CHECK.md) records the baseline rigs and sizes. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
+All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. All 20 normal forms have outline-free Blender sources and GLBs. Studio checkpoint 10 removes 487 outline MeshParts. [Geometry and performance check](OUTLINE_REMOVAL.md). Atomix’s six reactor chambers animate in Play. Studio checkpoint 15 scales the replacement roster for a city with roughly 100-stud buildings. Way Big stands 70 studs tall, Humungousaur 18 and Gravattack 15. [Current heights, materials and Play verification](STUDIO_ROSTER_LINEUP.md). The [original import check](STUDIO_IMPORT_CHECK.md) records the baseline rigs and sizes. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. The first gameplay encounter still needs implementation and a Studio playtest.
 
@@ -62,7 +62,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 The approved Omniverse Atomix has a 40-bone rig in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). The source and skinned GLB passed all individual joint checks. The 97 outline shells followed their meshes through the sampled poses and separate 90° elbow and knee bends. [Front and profile rig preview](../assets/aliens/atomix/Atomix_Rig.gif).
 
-Studio checkpoint 9 has the animated reactor liquid and an anchored Atomix beside spawn. Both forearm canisters held the moving pattern through elbow bends. At checkpoint 14 the replacement Atomix stands 9 studs tall and carries the source material colors on all 107 non-reactor meshes. [Studio liquid handoff](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).
+Studio checkpoint 9 has the animated reactor liquid and an anchored Atomix beside spawn. Both forearm canisters held the moving pattern through elbow bends. At checkpoint 15 the replacement Atomix stands 11 studs tall and carries the source material colors on all 107 non-reactor meshes. [Studio liquid handoff](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).
 
 ### Clockwork rig handoff
 
