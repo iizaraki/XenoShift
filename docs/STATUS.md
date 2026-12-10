@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Seventeen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix is awaiting likeness review in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). Both approved Alien X forms are rigged in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. Seventeen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix is awaiting likeness review in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). Both Alien X forms are rigged in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -100,9 +100,9 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 ### Alien X rig handoff
 
-The approved normal and ultimate forms each have a 30-bone Blender rig, a skinned GLB and a hover motion preview in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). Independent controls, normalized weights, rigid face and badge attachments, source rebuilds and 17 poses were checked in Blender and after GLB import. [Normal rig preview](../assets/aliens/alien-x/AlienX_Rig.gif) · [Ultimate rig preview](../assets/aliens/alien-x/AlienXUltimate_Rig.gif) · [Sources, exports and test steps](../assets/aliens/alien-x/README.md).
+Normal and ultimate Alien X have separate 30-bone rigs in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). The revised ultimate has a deeper chest, fuller pelvis, wider quadriceps and stronger calves. Both exact side views and the front and rear turnarounds were checked from a fresh skinned GLB import. Chest depth increased 46% and hip depth increased 85% from the previous ultimate. All 30 controls and 17 hover poses were checked again after rebuilding. [Exact side comparison](../assets/aliens/alien-x/AlienXUltimate_ProfileComparison.png) · [Normal rig preview](../assets/aliens/alien-x/AlienX_Rig.gif) · [Revised ultimate rig preview](../assets/aliens/alien-x/AlienXUltimate_Rig.gif).
 
-The owner will import both GLBs. Next, verify hover scale and joint deformation in Studio, add the white outlines there and record the checkpoint and asset IDs.
+Next, review the new ultimate physique. After the owner imports the GLBs, check scale and shoulder deformation at gameplay distance, add the white outlines in Studio and record the checkpoint and asset IDs.
 
 ### Way Big rig handoff
 
