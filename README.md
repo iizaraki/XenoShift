@@ -21,7 +21,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-All 20 roster aliens have Blender sources and skinned exports. Select a character to see its rig and previews. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+All 20 roster aliens have Blender sources and skinned exports. The current models use their original surfaces without outline shells. [See fresh Blender renders, triangle counts and the Studio performance check](docs/OUTLINE_REMOVAL.md). The earlier gallery images show rig and art milestones. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Way Big
 
-**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
+**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The rig passed independent 90° bends on all four joints.
 
 <a href="assets/aliens/way-big/WayBig_Rig.gif"><img src="assets/aliens/way-big/WayBig_Rig.gif" width="820" alt="Way Big stepping with close-ups of the moving elbow and knee outlines on both sides"></a>
 
@@ -67,7 +67,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Atomix
 
-**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. All six reactor chambers now circulate in Roblox Studio. [Watch the Studio playtest](assets/aliens/atomix/Atomix_Studio_Liquid.mp4).
+**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the reactor surfaces follow the armor. All six reactor chambers now circulate in Roblox Studio. [Watch the Studio playtest](assets/aliens/atomix/Atomix_Studio_Liquid.mp4).
 
 <a href="assets/aliens/atomix/Atomix_Rig.gif"><img src="assets/aliens/atomix/Atomix_Rig.gif" width="692" alt="Atomix moving his arms, wrists, fingers and knees in front and profile views"></a>
 
@@ -87,7 +87,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Clockwork
 
-**Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor and outlines attached.
+**Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor attached.
 
 <a href="assets/aliens/clockwork/Clockwork_Rig.png"><img src="assets/aliens/clockwork/Clockwork_Rig.png" width="520" alt="Clockwork at rest, reaching, guarding and in profile"></a>
 
@@ -103,7 +103,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Ghostfreak
 
-Ghostfreak’s 47-bone rig controls his cowl, fingers and ten tail segments. Five skinned outlines follow the shroud.
+Ghostfreak’s 47-bone rig controls his cowl, fingers and ten tail segments.
 
 <a href="assets/aliens/ghostfreak/Ghostfreak_Rig.png"><img src="assets/aliens/ghostfreak/Ghostfreak_Rig.png" width="680" alt="Ghostfreak's neutral and reaching poses with his curled tail and shroud outlines"></a>
 

@@ -1,5 +1,7 @@
 # Feedback · Omniverse
 
+**Current game asset.** The outline-free normal form has 22,364 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 15. Model and rig complete in Blender.
 
 ![Feedback rig poses](Feedback_Rig.png)

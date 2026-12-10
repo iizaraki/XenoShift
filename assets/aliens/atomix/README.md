@@ -1,5 +1,7 @@
 # Atomix · Omniverse
 
+**Current game asset.** The outline-free normal form has 36,198 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 19. The owner approved the Omniverse likeness. The Blender source and GLB now contain the 40-bone rig.
 
 ![Atomix from the front, side and back with a face detail](Atomix_Turnaround.png)

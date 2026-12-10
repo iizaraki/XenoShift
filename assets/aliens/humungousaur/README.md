@@ -1,5 +1,7 @@
 # Humungousaur
 
+**Current game asset.** The outline-free normal form has 32,404 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 7 is Humungousaur in his standard *Alien Force* form. The reference shows the neck leaning into a blunt muzzle, a broad tan chest tapering into belly plates, heavy four-digit hands and a low, hooked tail. The brow, jaw, muzzle and chest dial are modeled. The transverse folds across the hide are painted. The back and the depth of the skull are interpretations of the three-quarter drawing. [Character illustration](https://ben10hero.com/wp-content/uploads/2016/10/humungousaur_uaf_render.png) · [Reference page](https://ben10hero.com/additional-aliens/humungousaur/)
 
 ![Humungousaur in a three-quarter view](Humungousaur_Preview.png)

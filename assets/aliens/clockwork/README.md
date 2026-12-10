@@ -1,5 +1,7 @@
 # Clockwork · Ultimate Alien
 
+**Current game asset.** The outline-free normal form has 18,090 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 17. The approved model has a 31-joint mechanical rig.
 
 ![Clockwork at rest, reaching, guarding and in profile](Clockwork_Rig.png)

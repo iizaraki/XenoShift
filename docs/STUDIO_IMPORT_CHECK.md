@@ -1,6 +1,6 @@
 # Studio import check
 
-XenoShift place `111745467845008`, saved version **9**. The snapshot covers the 20 normal-form GLBs on `main`. Alternate exports, including Ultimate Alien X and cloaked Big Chill, were absent from this place.
+XenoShift place `111745467845008`, saved version **9**. This is the original import baseline. [Checkpoint 10 outline removal and current geometry](OUTLINE_REMOVAL.md). The snapshot covers the 20 normal-form GLBs on `main`. Alternate exports, including Ultimate Alien X and cloaked Big Chill, were absent from this place.
 
 ## Size at import
 

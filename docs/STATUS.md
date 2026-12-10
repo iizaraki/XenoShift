@@ -2,9 +2,11 @@
 
 ## Current milestone
 
-All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. All 20 normal forms are imported in Studio checkpoint 9. Atomix’s six reactor chambers animate in Play. The [Studio import check](STUDIO_IMPORT_CHECK.md) records each height, the skinned rig checks and the scale decisions still open. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
+All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. All 20 normal forms have outline-free Blender sources and GLBs. Studio checkpoint 10 removes 487 outline MeshParts. [Geometry and performance check](OUTLINE_REMOVAL.md). Atomix’s six reactor chambers animate in Play. The [Studio import check](STUDIO_IMPORT_CHECK.md) records each height, the skinned rig checks and the scale decisions still open. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. The first gameplay encounter still needs implementation and a Studio playtest.
+
+The detailed modeling entries below record earlier milestones. Use the current geometry table above for import counts and rendering requirements.
 
 ### Setup progress — 2026-12-07
 
@@ -110,7 +112,7 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 Every alien now has a species-specific reveal sound in the design. The server audio hook and the fixed-hover visual mount passed local checks with Studio API doubles. The owner will provide the audio. No Studio session or gameplay controller was available for live integration. [Integration and playtest steps](TRANSFORMATION_PRESENTATION.md).
 
-For the Alien X Studio pass, import both GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Add the white outlines in Studio and record the checkpoint and asset IDs.
+For the Alien X Studio pass, import both GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Use the galaxy surface alone and record the checkpoint and asset IDs.
 
 ### Way Big rig handoff
 
