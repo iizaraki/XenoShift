@@ -21,7 +21,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-All 20 roster aliens have Blender sources and skinned exports. The current models use their original surfaces without outline shells. [See fresh Blender renders, triangle counts and the Studio performance check](docs/OUTLINE_REMOVAL.md). The earlier gallery images show rig and art milestones. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+All 20 roster aliens have Blender sources and skinned exports. The [Studio lineup](docs/STUDIO_ROSTER_LINEUP.md) shows where to find the replacement imports and lists their current sizes and materials. The current models use their original surfaces without outline shells. [See fresh Blender renders, triangle counts and the Studio performance check](docs/OUTLINE_REMOVAL.md). The earlier gallery images show rig and art milestones. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
