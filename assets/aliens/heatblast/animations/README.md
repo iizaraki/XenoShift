@@ -29,8 +29,8 @@ Two text blocks in the source reproduce these assets in Blender 5.1. Run **heatb
 
 ## Verification
 
-All 86 authored frames were checked after saving and reopening the source. The three punches share their ready pose, the guard transitions match, and both ends of the hold loop coincide. Rebuilding the actions reproduced every sampled pose.
+The combined Blender source preserves the wider chest and all six actions. All 5,059 rest vertices match the approved profile, with identical mesh topology, weights and bind matrices. All 86 authored frames were checked after saving and reopening the source. The three punches share their ready pose, the guard transitions match, and both ends of the hold loop coincide. Rebuilding the actions reproduced every sampled pose.
 
-Each FBX was imported into an empty Blender scene. All 31 bones were present and only the 20 intended upper-body bones had animation tracks. The root, pelvis, legs and effect sockets have no tracks. Bone positions matched the source within 0.000003 Blender units, and each skin-transform matrix element matched within 0.000007. The mesh had zero unweighted vertices and zero measured drift at rest. The uppercut had the largest deformation count, with 37 of 9,708 edges outside the 0.45×–1.8× rest-length range on its worst frame.
+Each FBX was imported into an empty Blender scene. All 31 bones were present and only the 20 intended upper-body bones had animation tracks. The root, pelvis, legs and effect sockets have no tracks. Bone positions matched the source within 0.000003 Blender units, and each skin-transform matrix element matched within 0.000007. The mesh had zero unweighted vertices and zero measured drift at rest. The uppercut had the largest deformation count, with 36 of 9,708 edges outside the 0.45×–1.8× rest-length range on its worst frame.
 
 In-game playback, animation priorities, hit events, interrupt timing and published IDs are pending a connected Studio place.

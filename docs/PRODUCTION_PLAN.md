@@ -10,7 +10,7 @@ This is a build plan, not a claim that the described features exist. Proposed ec
 
 ## 1. Game blueprint
 
-XenoShift is a third-person, cooperative city adventure inspired by Ben 10 transformations. Players unlock aliens, respond to crimes, fight enemy NPCs, and rescue civilians. Player-versus-player combat is outside the current scope.
+XenoShift is a third-person, cooperative city adventure inspired by Ben 10 transformations. Players unlock aliens, respond to crimes, fight enemy NPCs, and rescue civilians. The first playable release focuses on cooperative PvE. Boss encounters and PvP are planned for later.
 
 ### Confirmed direction
 
@@ -39,7 +39,7 @@ Use Luau for gameplay. Separate reusable systems from alien-specific settings so
 | --- | --- |
 | Player and camera | Third-person movement, camera collision, zoom limits, per-alien camera height and distance, aiming, interaction, and clean respawn. Keep the view outside the character during normal play. |
 | Transformations | Owned-alien checks, human/alien states, switching cooldowns, safe model replacement, health percentage, ability replacement, cinematic timing, and rollback on failure. |
-| Combat and abilities | Basic attacks, projectiles, cooldowns, hit detection, damage, knockback, stun, targeting, and enemy defeat. Prevent damage to other players. |
+| Combat and abilities | Basic attacks, projectiles, cooldowns, hit detection, damage, knockback, stun, targeting, and enemy defeat. Prevent player attacks from damaging teammates in cooperative PvE. |
 | Crime director | Valid locations, incident spawning, objective stages, challenge scaling, joins, completion, failure, abandonment, and cleanup. |
 | NPC behavior | Criminal detection, navigation, attacks, fleeing, and recovery when stuck; civilian rescue states and movement to safety. |
 | Progression and data | Credits, owned aliens, rank, settings, and optional mastery. Validate purchases, prevent repeated payouts, and handle save failures without silently overwriting data. |
@@ -53,15 +53,17 @@ The **server** validates actions and owns damage, unlocks, rewards, mission stat
 
 A successful block stops all damage from a normal punch. A blockable ability deals 10% of its usual damage through guard. An unblockable move deals its usual damage through guard. For example, a punch, a blockable ability and an unblockable ability that each ordinarily deal 100 damage deal 0, 10 and 100 respectively against a successful block.
 
-A standard alien has five base moves and a separate special ability. Two of the five bypass guard. Ultimate form has four stronger moves, two of them unblockable, and boosts the special ability. Normal punches are separate from those moves. Each alien that can punch has three punch animations, an alien-specific attack speed and a short recovery after four punches. Way Big has no normal punches.
+A standard alien has five base moves and a separate special ability. Two of the five bypass guard. Ultimate form has four stronger moves, two of them unblockable, and boosts the special ability. Normal punches are separate from those moves. Each alien that can punch has three punch animations, an alien-specific attack speed and a short recovery after four punches. Most aliens guard with both hands in front and have their own guard animation. Way Big has three base moves, one special, no normal punches and no guard.
+
+The [normal-form moveset table](NORMAL_FORM_MOVESETS.md) records every kit, its impact weight and counterplay for boss fights and future PvP.
 
 ### Per-alien configuration
 
-Use a consistent record for model references, animation IDs, movement settings, camera offset, health rules, abilities, cooldowns, effect references, sounds, and unlock requirements. Keep abilities reusable where possible.
+Use a consistent record for model references, animation IDs, movement settings, [impact weight](NORMAL_FORM_MOVESETS.md#weight-and-impact-damage), camera offset, health rules, abilities, cooldowns, effect references, sounds, and unlock requirements. Keep abilities reusable where possible.
 
 ## 3. Transformations and camera
 
-The cinematic must preserve movement, combat, and other players' views.
+The cinematic must preserve movement, combat, and other players' views. At reveal, play the incoming species’ owner-supplied cue once at the transforming character. Use the green watch flash and readable third-person silhouette in the supplied GALVAN footage as art direction. [Presentation and Studio integration](TRANSFORMATION_PRESENTATION.md).
 
 | Step | Required behavior |
 | --- | --- |
@@ -77,6 +79,8 @@ The cinematic must preserve movement, combat, and other players' views.
 - **Human to alien:** watch activation, energy buildup, model change, and alien reveal.
 - **Early switch.** The player reverts to their human avatar. The previous alien’s individual cooldown starts immediately and scales with the fraction of its active time used. At 50% charge remaining, it takes half its normal cooldown. The Omnitrix recharge in human form equals the full watch recharge duration multiplied by the fraction of charge used. For example, using 25% of a form with a 90-second full watch recharge gives a 22.5-second wait. While it recharges, every alien is unavailable. Once it is ready, the next eligible alien selected starts at 100% Omnitrix charge and receives its full per-alien time limit. The previous alien also needs its individual cooldown to expire.
 - **Full timeout.** Each alien has an active time limit. At expiry, the player returns to human form for the full Omnitrix recharge. The previous alien also has its normal individual cooldown.
+- **Timing proposals for playtests.** Try a 10-minute active window for a longer-lasting alien and under one minute for Way Big. A full watch recharge of one to two minutes was proposed. The exact values and whether to randomize the watch duration within that range remain open.
+- **Offline cooldowns.** Time spent offline counts toward the Omnitrix recharge and each alien’s individual cooldown. The server saves a separate expiry time for each active timer. When the player rejoins any server, only the remaining time applies. An alien is available once both its own cooldown and the watch recharge have expired, provided it is otherwise eligible.
 - **Alien to human:** a short reverse transition restores the player's appearance and normal movement.
 
 ### Recommended cinematic rules
@@ -87,18 +91,22 @@ Preserve health percentage when switching. Define brief transition protection an
 
 **Acceptance check:** two players can transform simultaneously; both see the correct forms and effects; each camera returns to its own character; switching preserves health percentage. For a playtest with a 90-second full watch recharge, leave Heatblast after using 50% of his charge. Verify the player becomes human, Heatblast starts half his individual cooldown, and Four Arms becomes selectable after 45 seconds if he is otherwise eligible. Select that alien and verify it starts at 100% Omnitrix charge with its full time limit.
 
+**Rejoin playtest.** Leave with 30 seconds left on the watch and 90 seconds left on Heatblast. Rejoin another server 45 seconds later. The watch should be ready, Four Arms should be selectable if otherwise eligible, and Heatblast should have 45 seconds left. Repeat from the same starting state with 90 seconds offline and verify Heatblast is ready on return.
+
 ## 4. Alien art and animation
 
 Each alien needs a complete, tested gameplay package.
 
 ### Modeling and rigging
 
+Use the series design for an Ultimate form where one exists. When the series has no Ultimate design for an alien, create a visibly enhanced XenoShift version. Changes to the silhouette or rig belong in Blender. Auras, trails and other gameplay effects belong in Studio. A larger Ultimate Way Big remains a proposal.
+
 Prepare front/side reference drawings, a clear silhouette, finished mesh, UV layout, textures/materials, and a rig with clean skin weights. Include named effect attachments, a root, and suitable collision/hitbox shapes. Reuse a common rig where practical; unusual bodies may need custom rigs and dedicated animations.
 
 | Animation set | Clips to prepare |
 | --- | --- |
 | Movement | Idle, walk, run, jump, fall, landing, and turning or special locomotion as needed. |
-| Combat | Basic attack chain, ability windup/action/recovery, hit reaction, stun, and defeat. |
+| Combat | Three basic punch variants for aliens that punch, an alien-specific guard for forms that block, ability windup/action/recovery, hit reaction, stun and defeat. |
 | Transformation | Human watch activation, alien switching pose, target reveal, and return to human. |
 | Mission interaction | Rescue, carrying, lifting, or interaction when required by the alien's gameplay. |
 | Special movement | Flight, hover, boost, or speed start/stop only for aliens that use them. |
@@ -134,7 +142,7 @@ Include lighting, ambient audio, collision checks, boundaries, fall recovery, an
 
 ### UI and player guidance
 
-The third-person HUD needs health, abilities and cooldowns, watch/alien selection, crime alerts, distance markers, objectives, credits, and reward results. Include locked-alien previews, requirements, settings, and a short first-play tutorial.
+The third-person HUD needs health, abilities and cooldowns, watch/alien selection, crime alerts, distance markers, objectives, credits, and reward results. Show the remaining Omnitrix charge and the separate Ultimate meter so players can read their transformation time and Ultimate progress independently. Include locked-alien previews, requirements, settings, and a short first-play tutorial.
 
 Explain unavailable actions: alien locked, cooldown active, blocked space, or mission unavailable. Keep important information readable on small screens and provide suitable buttons and bindings for the chosen input devices.
 
@@ -150,7 +158,7 @@ The source plan proposes the following toolset. An installed app, an exposed Cod
 | --- | --- | --- |
 | Roblox Studio - essential | Build map/UI, script gameplay, import assets, playtest, publish; built-in animation tools suffice initially. [1, 2] | Studio tools were exposed in the source chat; a live Studio session was not tested for the brief. |
 | Blender - core art tool | Alien meshes, rigs, UVs, props, animation sources, and compatible exports to Studio. [1, 3] | No Blender tool was exposed in the source chat and its directory search found no matching plugin. Plan file exports and Blender Python scripts in an installed setup. This does not establish current availability. |
-| Git and GitHub - repository workflow | Version scripts/docs, track tasks and releases, and use LFS selectively for large binaries. [5] | Deferred in the PDF; now connected with read/push access verified for the current sign-in. Second-account access is pending. |
+| Git and GitHub - repository workflow | Version scripts/docs, track tasks and releases, and use LFS selectively for large binaries. [5] | Deferred in the PDF; now connected with read/push access verified for the current sign-in. |
 | Rojo - recommended for code | Map local source files to Roblox objects and sync code into Studio. [4] | Codex edits local files; Rojo carries mapped changes into Studio. Define synced-folder ownership. No project configuration has been added yet. |
 | Figma - optional UI tool | Watch selector, HUD, unlock screens, icons, and layouts. | Tools were exposed in the source chat, but no project file was selected. Designs still need Roblox UI implementation. |
 | VS Code - optional editor | Edit the same source files; add Luau language support and formatting as needed. [4] | A separate editor connection is unnecessary for file-based collaboration. |
@@ -183,7 +191,7 @@ Repository files should be the source of truth for Rojo-managed scripts. Studio-
 
 Keep an asset register linking editable sources to published Roblox IDs. GitHub stores source and history; asset upload and publishing the playable experience remain separate Roblox steps. Avoid conflicting edits to the same binary art file and use LFS selectively. [5]
 
-The PDF's setup checklist was to verify account access, choose a repository name and visibility, then establish the project and first commit. The repository now exists and the current account's access has been verified; second-account access, gameplay structure, and reproducible Studio setup remain pending. See [STATUS.md](STATUS.md).
+The PDF's setup checklist was to verify account access, choose a repository name and visibility, then establish the project and first commit. The repository is active. Gameplay integration and a reproducible Studio setup remain pending. See [STATUS.md](STATUS.md).
 
 ## 8. Build order and quality gates
 
@@ -208,7 +216,7 @@ Complete a playable loop before expanding the roster or filling the entire city.
 
 ### Decisions before full production
 
-- Exact kits and balance for the selected first three: Heatblast (ranged fire), Four Arms (melee and lifting), and XLR8 (speed and rescue).
+- Tune the documented starter kits in Studio, beginning with Heatblast’s guard interactions in the one-block robbery.
 - Visual style, target devices, and server size.
 - Per-alien time limits and full cooldowns, the full Omnitrix recharge duration, and transition protection.
 - Exact unlock economy and which crimes can be completed solo.

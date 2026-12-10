@@ -4,6 +4,10 @@ Second alien in the XenoShift build order. This is the editable original-series 
 
 ![Four Arms in a relaxed three-quarter stance](FourArms_Preview.png)
 
+## Side profile
+
+The rib cage is deeper between the upper and lower shoulder pairs. The contour tapers at the lower arm sockets to leave room for the four arms to swing. Chest depth at the review point went from 0.914 to 1.175 Blender units (+29%). [Profile comparison](FourArms_ProfileReview.png) · [Measurements and rig checks](../../../docs/SIDE_PROFILE_REVIEW.md)
+
 ## Files
 
 - [Blender source](FourArms.blend) opens in a neutral pose with the color texture packed. The Presentation collection contains the camera, lights and floor.

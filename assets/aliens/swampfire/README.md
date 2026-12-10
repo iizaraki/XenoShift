@@ -4,6 +4,10 @@ Roster entry eight is Swampfire in his standard *Ben 10: Alien Force* form. The 
 
 ![Rigged Swampfire in three-quarter view](Swampfire_Preview.png)
 
+## Side profile
+
+The chest bark and shoulders now project farther in profile, tapering into the long neck stem and the narrow waist. Chest depth at the review point went from 0.496 to 0.635 Blender units (+28%). [Profile comparison](Swampfire_ProfileReview.png) · [Measurements and rig checks](../../../docs/SIDE_PROFILE_REVIEW.md)
+
 ## Open the model
 
 - Open [Swampfire.blend](Swampfire.blend) in Blender 5.1. Press **F12** for the portrait. The source contains the packed color palette, camera, lights and editable character meshes.

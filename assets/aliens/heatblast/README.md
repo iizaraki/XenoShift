@@ -4,6 +4,12 @@ The second art pass adds raised basalt plates across the chest and both arms, wi
 
 ![Heatblast in a relaxed standing pose](Heatblast_Preview.png)
 
+## Side profile
+
+The chest plates and molten seams now follow a deeper rib cage. The added depth tapers out below the throat. Chest depth at the review point went from 0.488 to 0.598 Blender units (+23%). [Profile comparison](Heatblast_ProfileReview.png) · [Measurements and rig checks](../../../docs/SIDE_PROFILE_REVIEW.md)
+
+The [Blender profile script](Heatblast_Profile.py) also applies the same change to the animated source in [PR #20](https://github.com/iizaraki/XenoShift/pull/20).
+
 The skull sits forward over a short basalt throat. The chin projects over a modeled underside, and the collar widens into the shoulders. The brow and cheekbones carry the red skull markings. Four curved flame tips grow from the same mesh as the forehead.
 
 [Compare the previous and revised models at the same angle, then inspect the revised profile](Heatblast_Neck.png).

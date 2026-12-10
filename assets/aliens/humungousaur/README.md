@@ -4,6 +4,10 @@ Roster entry 7 is Humungousaur in his standard *Alien Force* form. The reference
 
 ![Humungousaur in a three-quarter view](Humungousaur_Preview.png)
 
+## Side profile
+
+The rib cage projects farther beneath the tan chest plates and the upper back has a fuller slope into the neck. The shoulder sockets taper into the existing upper arms. Chest depth at the review point went from 2.213 to 2.624 Blender units (+19%). [Profile comparison](Humungousaur_ProfileReview.png) · [Measurements and rig checks](../../../docs/SIDE_PROFILE_REVIEW.md)
+
 ## Files
 
 | File | Use |

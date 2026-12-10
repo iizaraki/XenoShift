@@ -1,11 +1,12 @@
 # XenoShift
 
-XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. Players can respond solo or cooperate; PvP is outside the current scope.
+XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. The first playable release supports solo and cooperative PvE. Boss encounters and PvP are planned for later.
 
 ## Project documentation
 
 - [Production plan](docs/PRODUCTION_PLAN.md): game direction, scripting systems, transformations, art pipeline, city content, tools, milestones, and playtest requirements.
-- [20-alien roster](docs/ALIEN_ROSTER.md): power tiers, strengths, special abilities, build order, and proposed unlock stages.
+- [20-alien roster](docs/ALIEN_ROSTER.md) with power tiers, strengths, build order and proposed unlock stages.
+- [Normal-form movesets for all 20 aliens](docs/NORMAL_FORM_MOVESETS.md) with special abilities, unblockables, impact weights, boss roles and PvP counters.
 - [Project status](docs/STATUS.md): current milestone, setup progress, and next shared priority.
 - [Contributor instructions](AGENTS.md): checks before each task and the PR handoff format.
 - [Original production brief (PDF)](docs/reference/Alien_City_Game_Production_Plan.pdf): the unchanged nine-page version 0.1 source, dated 7 December 2026.
@@ -14,15 +15,19 @@ XenoShift is a planned third-person Roblox city adventure about unlocking unique
 
 Build one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms second to verify switching through human form and Omnitrix recharge, then XLR8 third for fast traversal and rescue gameplay. Expand the district and roster after that loop works reliably.
 
-The initial planned roster contains **20 Ben 10 aliens**, with **Alien X as a late-game unlock**. The [roster document](docs/ALIEN_ROSTER.md) separates proposed game power tiers from implementation order; these are planned features, not playable content yet.
+The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game unlock**. XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his teleport special and calls for Celestial Verdict with his fifth move. Gameplay implementation and Studio balance tests are pending.
+
+[Jetray model and rig](assets/aliens/jetray/README.md) · [See the wing spread and fold from front and back](assets/aliens/jetray/Jetray_Rig.gif).
 
 ## Current state
 
-Nine aliens have Blender models and rigs. Select a character for source files, previews and verification.
+All 20 roster aliens have Blender sources and skinned exports. Select a character to see its rig and previews. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
 | [![Heatblast](assets/aliens/heatblast/Heatblast_Preview.png)](assets/aliens/heatblast/README.md) | [![Four Arms](assets/aliens/four-arms/FourArms_Preview.png)](assets/aliens/four-arms/README.md) | [![XLR8](assets/aliens/xlr8/XLR8_Stride.png)](assets/aliens/xlr8/README.md) |
+
+[See Heatblast’s three punches and two-handed guard](assets/aliens/heatblast/animations/Heatblast_Combat.gif) · [Six FBX clips and Studio import steps](assets/aliens/heatblast/animations/README.md).
 
 | [Diamondhead](assets/aliens/diamondhead/README.md) | [Cannonbolt](assets/aliens/cannonbolt/README.md) | [Rath](assets/aliens/rath/README.md) |
 | --- | --- | --- |
@@ -32,6 +37,26 @@ Nine aliens have Blender models and rigs. Select a character for source files, p
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
+### Alien X
+
+**Ultimate Alien X has been rebuilt from scratch.** Both forms float in a fixed pose with relaxed hands and pointed feet. The previews show the imported rigs gliding over a stationary floor. The normal design follows the lean UAF reference and the ultimate follows the broader OV drawing. Both have a packed galaxy texture.
+
+<a href="assets/aliens/alien-x/AlienX_Forms.png"><img src="assets/aliens/alien-x/AlienX_Forms.png" width="550" alt="Normal and rebuilt ultimate Alien X at matching scale"></a>
+
+| Normal glide | Ultimate glide |
+| --- | --- |
+| [![Normal Alien X gliding](assets/aliens/alien-x/AlienX_Rig.gif)](assets/aliens/alien-x/AlienX_Rig.gif) | [![Ultimate Alien X gliding](assets/aliens/alien-x/AlienXUltimate_Rig.gif)](assets/aliens/alien-x/AlienXUltimate_Rig.gif) |
+
+[Ultimate turnaround](assets/aliens/alien-x/AlienXUltimate_Turnaround.png) · [Compare the profiles and backs](assets/aliens/alien-x/AlienX_SideBack.png) · [Sources, exports and rig checks](assets/aliens/alien-x/README.md) · [Transformation sound and fixed-hover setup](docs/TRANSFORMATION_PRESENTATION.md).
+
+### Way Big
+
+**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
+
+<a href="assets/aliens/way-big/WayBig_Rig.gif"><img src="assets/aliens/way-big/WayBig_Rig.gif" width="820" alt="Way Big stepping with close-ups of the moving elbow and knee outlines on both sides"></a>
+
+[Source, skinned GLB and verification](assets/aliens/way-big/README.md) · [Front and profile poses](assets/aliens/way-big/WayBig_Rig.png) · [Likeness comparison](assets/aliens/way-big/WayBig_Revision.png).
+
 [**Swampfire**](assets/aliens/swampfire/README.md)
 
 <a href="assets/aliens/swampfire/README.md"><img src="assets/aliens/swampfire/Swampfire_Preview.png" width="220" alt="Swampfire in his original Alien Force form"></a>
@@ -40,7 +65,50 @@ Nine aliens have Blender models and rigs. Select a character for source files, p
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
 
-The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
+### Atomix
+
+**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. The owner approved animating the green reactor liquid in Studio after import.
+
+<a href="assets/aliens/atomix/Atomix_Rig.gif"><img src="assets/aliens/atomix/Atomix_Rig.gif" width="692" alt="Atomix moving his arms, wrists, fingers and knees in front and profile views"></a>
+
+[Blender source, skinned GLB and Studio liquid handoff](assets/aliens/atomix/README.md) · [Model turnaround](assets/aliens/atomix/Atomix_Turnaround.png).
+
+### Feedback
+
+<a href="assets/aliens/feedback/README.md"><img src="assets/aliens/feedback/Feedback_Rig.png" width="520" alt="Feedback in rest and posed views"></a>
+
+[Feedback model and rig](assets/aliens/feedback/README.md) · [See the motion preview](assets/aliens/feedback/Feedback_Rig.gif).
+
+### Gravattack
+
+<a href="assets/aliens/gravattack/README.md"><img src="assets/aliens/gravattack/Gravattack_Rig.png" width="520" alt="Gravattack in rest and posed views"></a>
+
+[Gravattack model and rig](assets/aliens/gravattack/README.md) · [See the motion preview](assets/aliens/gravattack/Gravattack_Rig.gif).
+
+### Clockwork
+
+**Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor and outlines attached.
+
+<a href="assets/aliens/clockwork/Clockwork_Rig.png"><img src="assets/aliens/clockwork/Clockwork_Rig.png" width="520" alt="Clockwork at rest, reaching, guarding and in profile"></a>
+
+[Source, export and verification](assets/aliens/clockwork/README.md) · [Motion preview](assets/aliens/clockwork/Clockwork_Rig.gif).
+
+[**Echo Echo**](assets/aliens/echo-echo/README.md)
+
+<a href="assets/aliens/echo-echo/README.md"><img src="assets/aliens/echo-echo/EchoEcho_Preview.png" width="220" alt="Echo Echo in his Alien Force suit"></a>
+
+[**Lodestar**](assets/aliens/lodestar/README.md)
+
+<a href="assets/aliens/lodestar/README.md"><img src="assets/aliens/lodestar/Lodestar_Preview.png" width="220" alt="Alien Force Lodestar with a floating metal head and gold pincers"></a>
+
+### Ghostfreak
+
+Ghostfreak’s 47-bone rig controls his cowl, fingers and ten tail segments. Five skinned outlines follow the shroud.
+
+<a href="assets/aliens/ghostfreak/Ghostfreak_Rig.png"><img src="assets/aliens/ghostfreak/Ghostfreak_Rig.png" width="680" alt="Ghostfreak's neutral and reaching poses with his curled tail and shroud outlines"></a>
+
+[Blender source, skinned GLB and Studio handoff](assets/aliens/ghostfreak/README.md).
+
+[Chromastone model and rig](assets/aliens/chromastone/README.md) · [See the reach and recoil from front and back](assets/aliens/chromastone/Chromastone_Rig.gif).
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
-yo wsp lol
