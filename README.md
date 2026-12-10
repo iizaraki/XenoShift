@@ -63,6 +63,14 @@ Select a character for its Blender source, export, previews and rig status. [Com
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
 
+### Atomix
+
+**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. The owner approved animating the green reactor liquid in Studio after import.
+
+<a href="assets/aliens/atomix/Atomix_Rig.gif"><img src="assets/aliens/atomix/Atomix_Rig.gif" width="692" alt="Atomix moving his arms, wrists, fingers and knees in front and profile views"></a>
+
+[Blender source, skinned GLB and Studio liquid handoff](assets/aliens/atomix/README.md) · [Model turnaround](assets/aliens/atomix/Atomix_Turnaround.png).
+
 ### Feedback
 
 <a href="assets/aliens/feedback/README.md"><img src="assets/aliens/feedback/Feedback_Rig.png" width="520" alt="Feedback in rest and posed views"></a>
