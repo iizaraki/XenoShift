@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The combat design covers all 20 roster entries. Seventeen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix and Alien X are the final two roster models scheduled for likeness review. The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
+The combat design covers all 20 roster entries. Seventeen roster entries have Blender models and rigs on the default branch. Ghostfreak’s rig is in [PR #24](https://github.com/iizaraki/XenoShift/pull/24). Atomix is awaiting likeness review in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). Both approved Alien X forms are rigged in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). The next gameplay milestone is the one-block Heatblast robbery and guard test. The cross-account access check remains open in [PR #2](https://github.com/iizaraki/XenoShift/pull/2).
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
 
@@ -98,11 +98,11 @@ Next, check the three outlined exports at normal gameplay camera distance in a S
 
 Next, compare Humungousaur with Rath in a Studio test place and record the checkpoint, scale, tail clearance and gameplay-distance outline result. Studio asset IDs and the growth mechanic are pending. Swampfire is roster entry eight.
 
-### Alien X model review
+### Alien X rig handoff
 
-[Draft PR #33](https://github.com/iizaraki/XenoShift/pull/33) includes both static forms for roster entry 20. The owner selected the lean UAF reference for normal Alien X and the broader OV reference for XenoShift’s ultimate. Both Blender rebuilds and static GLB imports passed the geometry and galaxy texture checks. Both side profiles and the straight and three-quarter back views were checked from the reimported GLBs. [Compare the profiles and backs](../assets/aliens/alien-x/AlienX_SideBack.png). The meshes ship without white edge paint or outline shells. Add the white outlines later in Roblox Studio. [Same-scale comparison](../assets/aliens/alien-x/AlienX_Forms.png) · [Sources, exports and turnarounds](../assets/aliens/alien-x/README.md).
+The approved normal and ultimate forms each have a 30-bone Blender rig, a skinned GLB and a hover motion preview in [PR #33](https://github.com/iizaraki/XenoShift/pull/33). Independent controls, normalized weights, rigid face and badge attachments, source rebuilds and 17 poses were checked in Blender and after GLB import. [Normal rig preview](../assets/aliens/alien-x/AlienX_Rig.gif) · [Ultimate rig preview](../assets/aliens/alien-x/AlienXUltimate_Rig.gif) · [Sources, exports and test steps](../assets/aliens/alien-x/README.md).
 
-Next, the owner reviews both forms before rigging. The Studio outline and scale checks follow the owner’s import. Atomix has its own [review in PR #32](https://github.com/iizaraki/XenoShift/pull/32).
+The owner will import both GLBs. Next, verify hover scale and joint deformation in Studio, add the white outlines there and record the checkpoint and asset IDs.
 
 ### Way Big rig handoff
 
