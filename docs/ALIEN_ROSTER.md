@@ -4,7 +4,7 @@ Decision recorded: 7 December 2026. Initial roster target: **20 Ben 10 aliens** 
 
 The first three to build are **Heatblast, Four Arms, and XLR8, in that order**. **Alien X is a late-game unlock.** On 8 December 2026, Lodestar replaced Upgrade in slot 11 at XenoShift tier S.
 
-Twenty is the initial planned roster. The first playable loop starts with Heatblast. The models and rigs for [Heatblast](../assets/aliens/heatblast/README.md), [Four Arms](../assets/aliens/four-arms/README.md), [XLR8](../assets/aliens/xlr8/README.md), [Diamondhead](../assets/aliens/diamondhead/README.md) and [Cannonbolt](../assets/aliens/cannonbolt/README.md) are complete in Blender. The [Rath](../assets/aliens/rath/README.md) and [Humungousaur](../assets/aliens/humungousaur/README.md) models and rigs are ready for likeness review. The [Swampfire model and rig](../assets/aliens/swampfire/README.md) passed Blender and GLB deformation checks. [Big Chill](../assets/aliens/big-chill/README.md) has rigged spread and cloaked models with tested wing, hood and hem outlines. The approved [Echo Echo model and rig](../assets/aliens/echo-echo/README.md) have 38 bones, including independent shoulder cable controls. Both the neutral and sonic exports passed cable and outline pose checks. [Lodestar’s model and 29-bone rig](../assets/aliens/lodestar/README.md) bring the total to eleven rigged aliens. Gameplay implementation is pending. The original [production brief](reference/Alien_City_Game_Production_Plan.pdf) records the earlier scope.
+All 20 roster aliens have Blender models and skinned exports, including both forms of Alien X. The [model gallery](../README.md#current-state) links their sources and previews. The first playable loop starts with Heatblast. Studio import, gameplay integration and balance checks are tracked in [project status](STATUS.md).
 
 ## How to read the ranking
 
@@ -93,4 +93,4 @@ These are game adaptations. They do not claim that canon Alien X is restricted t
 - **Gravattack and Clockwork:** limit affected targets, radius, and duration; preserve authoritative mission state and boss rules.
 - **Way Big and Atomix:** reserve large effects for appropriate outdoor encounters; validate space, camera framing, and performance before enabling them in crowded districts.
 
-All twenty are planned content. Each needs the model, rig, animations, abilities, VFX, sound, asset record, and multiplayer checks described in the [production plan](PRODUCTION_PLAN.md). Track current readiness and next steps in [project status](STATUS.md).
+The models and rigs cover the full roster. Gameplay animations, ability implementation, visual effects, sound, published asset IDs and multiplayer checks are tracked separately. See the [production plan](PRODUCTION_PLAN.md) and [project status](STATUS.md).

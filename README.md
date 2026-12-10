@@ -17,9 +17,11 @@ Build one city block, Heatblast, one robbery, a transformation sequence, NPC com
 
 The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game unlock**. XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his teleport special and calls for Celestial Verdict with his fifth move. Gameplay implementation and Studio balance tests are pending.
 
+[Jetray model and rig](assets/aliens/jetray/README.md) · [See the wing spread and fold from front and back](assets/aliens/jetray/Jetray_Rig.gif).
+
 ## Current state
 
-Twelve aliens have Blender models and rigs. Select a character for source files, previews and verification. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+All 20 roster aliens have Blender sources and skinned exports. Select a character to see its rig and previews. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -33,6 +35,26 @@ Twelve aliens have Blender models and rigs. Select a character for source files,
 
 <a href="assets/aliens/humungousaur/README.md"><img src="assets/aliens/humungousaur/Humungousaur_Preview.png" width="220" alt="Humungousaur in his standard Alien Force form"></a>
 
+### Alien X
+
+**Ultimate Alien X has been rebuilt from scratch.** Both forms float in a fixed pose with relaxed hands and pointed feet. The previews show the imported rigs gliding over a stationary floor. The normal design follows the lean UAF reference and the ultimate follows the broader OV drawing. Both have a packed galaxy texture.
+
+<a href="assets/aliens/alien-x/AlienX_Forms.png"><img src="assets/aliens/alien-x/AlienX_Forms.png" width="550" alt="Normal and rebuilt ultimate Alien X at matching scale"></a>
+
+| Normal glide | Ultimate glide |
+| --- | --- |
+| [![Normal Alien X gliding](assets/aliens/alien-x/AlienX_Rig.gif)](assets/aliens/alien-x/AlienX_Rig.gif) | [![Ultimate Alien X gliding](assets/aliens/alien-x/AlienXUltimate_Rig.gif)](assets/aliens/alien-x/AlienXUltimate_Rig.gif) |
+
+[Ultimate turnaround](assets/aliens/alien-x/AlienXUltimate_Turnaround.png) · [Compare the profiles and backs](assets/aliens/alien-x/AlienX_SideBack.png) · [Sources, exports and rig checks](assets/aliens/alien-x/README.md) · [Transformation sound and fixed-hover setup](docs/TRANSFORMATION_PRESENTATION.md).
+
+### Way Big
+
+**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
+
+<a href="assets/aliens/way-big/WayBig_Rig.gif"><img src="assets/aliens/way-big/WayBig_Rig.gif" width="820" alt="Way Big stepping with close-ups of the moving elbow and knee outlines on both sides"></a>
+
+[Source, skinned GLB and verification](assets/aliens/way-big/README.md) · [Front and profile poses](assets/aliens/way-big/WayBig_Rig.png) · [Likeness comparison](assets/aliens/way-big/WayBig_Revision.png).
+
 [**Swampfire**](assets/aliens/swampfire/README.md)
 
 <a href="assets/aliens/swampfire/README.md"><img src="assets/aliens/swampfire/Swampfire_Preview.png" width="220" alt="Swampfire in his original Alien Force form"></a>
@@ -40,6 +62,34 @@ Twelve aliens have Blender models and rigs. Select a character for source files,
 [**Big Chill**](assets/aliens/big-chill/README.md)
 
 <a href="assets/aliens/big-chill/README.md"><img src="assets/aliens/big-chill/BigChill_Preview.png" width="220" alt="Alien Force Big Chill with four spread wings"></a>
+
+### Atomix
+
+**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. The owner approved animating the green reactor liquid in Studio after import.
+
+<a href="assets/aliens/atomix/Atomix_Rig.gif"><img src="assets/aliens/atomix/Atomix_Rig.gif" width="692" alt="Atomix moving his arms, wrists, fingers and knees in front and profile views"></a>
+
+[Blender source, skinned GLB and Studio liquid handoff](assets/aliens/atomix/README.md) · [Model turnaround](assets/aliens/atomix/Atomix_Turnaround.png).
+
+### Feedback
+
+<a href="assets/aliens/feedback/README.md"><img src="assets/aliens/feedback/Feedback_Rig.png" width="520" alt="Feedback in rest and posed views"></a>
+
+[Feedback model and rig](assets/aliens/feedback/README.md) · [See the motion preview](assets/aliens/feedback/Feedback_Rig.gif).
+
+### Gravattack
+
+<a href="assets/aliens/gravattack/README.md"><img src="assets/aliens/gravattack/Gravattack_Rig.png" width="520" alt="Gravattack in rest and posed views"></a>
+
+[Gravattack model and rig](assets/aliens/gravattack/README.md) · [See the motion preview](assets/aliens/gravattack/Gravattack_Rig.gif).
+
+### Clockwork
+
+**Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor and outlines attached.
+
+<a href="assets/aliens/clockwork/Clockwork_Rig.png"><img src="assets/aliens/clockwork/Clockwork_Rig.png" width="520" alt="Clockwork at rest, reaching, guarding and in profile"></a>
+
+[Source, export and verification](assets/aliens/clockwork/README.md) · [Motion preview](assets/aliens/clockwork/Clockwork_Rig.gif).
 
 [**Echo Echo**](assets/aliens/echo-echo/README.md)
 
@@ -49,11 +99,14 @@ Twelve aliens have Blender models and rigs. Select a character for source files,
 
 <a href="assets/aliens/lodestar/README.md"><img src="assets/aliens/lodestar/Lodestar_Preview.png" width="220" alt="Alien Force Lodestar with a floating metal head and gold pincers"></a>
 
-[**Ghostfreak · model and rig**](assets/aliens/ghostfreak/README.md)
+### Ghostfreak
 
-<a href="assets/aliens/ghostfreak/README.md"><img src="assets/aliens/ghostfreak/Ghostfreak_Preview.png" width="220" alt="Original-series Ghostfreak in his grey shroud with a single pink eye and curled tail"></a>
+Ghostfreak’s 47-bone rig controls his cowl, fingers and ten tail segments. Five skinned outlines follow the shroud.
 
-The next step is to compare them in Studio before implementing transformations. The second-account handoff remains pending.
+<a href="assets/aliens/ghostfreak/Ghostfreak_Rig.png"><img src="assets/aliens/ghostfreak/Ghostfreak_Rig.png" width="680" alt="Ghostfreak's neutral and reaching poses with his curled tail and shroud outlines"></a>
+
+[Blender source, skinned GLB and Studio handoff](assets/aliens/ghostfreak/README.md).
+
+[Chromastone model and rig](assets/aliens/chromastone/README.md) · [See the reach and recoil from front and back](assets/aliens/chromastone/Chromastone_Rig.gif).
 
 Before starting work, read the status and contributor instructions, fetch recent changes, and check open PRs for overlapping work. Record what changed, verification, blockers, and the next step in each PR; keep unfinished work in draft.
-yo wsp lol

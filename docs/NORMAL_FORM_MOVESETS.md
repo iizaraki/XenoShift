@@ -54,7 +54,7 @@ For a hard landing directly on a hostile target, start with 20 base damage at a 
 
 ### Space Fold and permanent hover
 
-Alien X always floats in normal and Ultimate form, including at rest, while moving, guarding, charging and recovering. His feet stay clear of the floor. He can arrive at a clear point in midair and hold that altitude.
+Alien X always floats in normal and Ultimate form, including at rest, while moving, guarding, charging and recovering. His feet stay clear of the floor. Idle and travel share one fixed pose with arms down, legs close and toes angled down. Only the movement root translates and turns. Omit walking cycles, footsteps and idle bob. [Fixed hover setup](TRANSFORMATION_PRESENTATION.md#fixed-alien-x-hover). He can arrive at a clear point in midair and hold that altitude.
 
 Hold the special input (R on keyboard) to preview a destination along the current camera aim. Release to teleport there instantly. A tap gives a short blink. Range grows every completed 0.25 seconds, up to 24 steps. At 6 seconds the teleport fires automatically. Releasing afterward cannot fire it again. Ultimate uses the same input, timing and targeting with faster range growth.
 
