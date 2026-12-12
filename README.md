@@ -4,7 +4,7 @@ XenoShift is a planned third-person Roblox city adventure about unlocking unique
 
 ## Visual direction
 
-XenoShift has a **slightly realistic** look. City streets, lighting and surface materials give the world a sense of scale. The watch and combat controls use dark panels, subtle depth and restrained highlights. Green identifies watch charge, and each alien’s accent color identifies their moves and ultimate meter. See the [art and UI guide](docs/PRODUCTION_PLAN.md#visual-direction).
+XenoShift has a **slightly realistic** look. City streets, lighting and surface materials give the world a sense of scale. The HUD uses square graphite controls, recessed displays and brushed metal edges. Watch charge, move indicators and the touch controls keep their green accents across the entire roster. **Only the ultimate meter changes color with the alien.** See the [art and UI guide](docs/PRODUCTION_PLAN.md#visual-direction).
 
 ## City in Studio
 

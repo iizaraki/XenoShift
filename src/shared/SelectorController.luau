@@ -26,9 +26,9 @@ return function(hud, kits, currentName, onVisibility)
 	local last = {1, 11}
 	for name, kit in kits do names[kit.index] = name end
 	local touchWasEnabled
-	local green = Color3.fromHex("B1FF36")
+	local green = Color3.fromHex("ADF84B")
 	local white = Color3.fromHex("F3FFF9")
-	local dim = Color3.fromHex("597975")
+	local dim = Color3.fromHex("405059")
 	local context = Instance.new("InputContext")
 	context.Name = "SelectorInput"
 	context.Enabled = false
@@ -48,10 +48,10 @@ return function(hud, kits, currentName, onVisibility)
 			local slot = wheel["Slot" .. i]
 			local chosen = i == selected
 			slot.Visible = math.ceil(i / 10) == page
-			slot.Outline.Color = chosen and green or dim
-			slot.Outline.Thickness = chosen and 6 or 2
+			slot.Focus.Visible = chosen
+			animate(slot.Outline, 0.1, {Color = chosen and green or dim, Thickness = chosen and 4 or 1.25})
 			slot.Caption.NameLabel.TextColor3 = chosen and green or white
-			animate(slot.Pop, 0.15, {Scale = chosen and 1.055 or 1})
+			animate(slot.Pop, 0.15, {Scale = chosen and 1.035 or 1})
 		end
 		panel.Channel.Text = string.format("DNA    %02d / 20", index)
 		panel.AlienName.Text = string.upper(name)
@@ -97,6 +97,10 @@ return function(hud, kits, currentName, onVisibility)
 			animate(menu, 0.19, {BackgroundTransparency = 0.22})
 			wheel.Dial.Rotation = -9
 			animate(wheel.Dial, 0.32, {Rotation = 0})
+			local beam = panel.Select.Glint
+			beam.BackgroundTransparency = 0.56
+			beam.Sweep.Offset = Vector2.new(-1, 0)
+			animate(beam.Sweep, 0.73, {Offset = Vector2.new(1, 0)})
 		end
 	end
 
@@ -117,6 +121,13 @@ return function(hud, kits, currentName, onVisibility)
 	end
 
 	local function bind(button, key, callback)
+		local normal = button.Outline.Color
+		button.MouseEnter:Connect(function()
+			animate(button.Outline, 0.1, {Color = green})
+		end)
+		button.MouseLeave:Connect(function()
+			animate(button.Outline, 0.12, {Color = normal})
+		end)
 		button.Activated:Connect(callback)
 		local action = Instance.new("InputAction")
 		action.Name = button.Name

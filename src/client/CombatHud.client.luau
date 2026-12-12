@@ -135,10 +135,6 @@ local function updateForm()
 	local c = kit.color
 	ult.Track.Fill.BackgroundColor3 = c
 	ult.Aura.Outline.Color = c
-	touchButton.Outline.Color = c
-	for _, item in touchButton:GetChildren() do
-		if item.Name == "Chevron" then item.BackgroundColor3 = c end
-	end
 	for _, light in ult.Track.Tip:GetChildren() do
 		if light:IsA("Frame") then light.BackgroundColor3 = c end
 	end
@@ -149,11 +145,9 @@ local function updateForm()
 		if name then
 			b.Position = UDim2.fromOffset(240 + (i - (#kit.moves + 1) / 2) * 98, b.Position.Y.Offset)
 			b.MoveName.Text = string.upper(name)
-			b.Channel.BackgroundColor3 = c
 			for j = 0, 1 do
 				local mark = b["Bypass" .. j]
 				mark.Visible = i > #kit.moves - 2
-				mark.BackgroundColor3 = c
 			end
 			sweep(b.Glint, 0.34, (i - 1) * 0.055)
 		end
@@ -184,18 +178,20 @@ end
 local keys = {Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five}
 for i, key in keys do
 	local b = deck["Move" .. i]
+	local restingEdge, restingCrown = b.Outline.Color, b.Crown.BackgroundColor3
+	local accent = b.Channel.BackgroundColor3
 	b.MouseEnter:Connect(function()
-		ease(b.Outline, 0.1, {Color = kit.color})
+		ease(b.Outline, 0.1, {Color = accent})
 	end)
 	b.MouseLeave:Connect(function()
-		ease(b.Outline, 0.14, {Color = Color3.fromHex("4F6267")})
+		ease(b.Outline, 0.14, {Color = restingEdge})
 	end)
 	connectButton(b, key, function()
 		if selecting or not kit.moves[i] then return end
 		pop(b.Press, 0.89)
 		sweep(b.Glint, 0.29)
-		b.Crown.BackgroundColor3 = kit.color
-		ease(b.Crown, 0.5, {BackgroundColor3 = Color3.fromHex("819B9F")})
+		b.Crown.BackgroundColor3 = accent
+		ease(b.Crown, 0.5, {BackgroundColor3 = restingCrown})
 		hud.MoveRequested:Fire(i, kit.moves[i])
 	end)
 end
