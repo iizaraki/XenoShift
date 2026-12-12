@@ -51,6 +51,9 @@
       },
       "XLR8Effects": {
         "$path": "../../src/client/XLR8Effects.client.luau"
+      },
+      "HeatblastMotion": {
+        "$path": "../../src/client/HeatblastMotion.client.luau"
       }
     },
     "ReplicatedStorage": {
@@ -69,6 +72,9 @@
       },
       "VFXEmit": {
         "$path": "../../src/shared/VFXEmit.luau"
+      },
+      "HeatblastClips": {
+        "$path": "../../src/shared/HeatblastClips.luau"
       }
     }
   }

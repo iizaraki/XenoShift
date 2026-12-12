@@ -31,12 +31,13 @@ function Combat.canStart(c)
 end
 local punches = {7, 8, 10}
 local contacts = {7/60, 9/60, 11/60}
+local heatContacts = {6/24, 8/24, 9/24}
 local active = {}
 local flat = Vector3.new(1, 0, 1)
 
-local function valid(p, c)
+local function valid(p, c, form)
 	return p.Character == c and c:IsDescendantOf(workspace) and c:FindFirstChild("AlienBody")
-		and p:GetAttribute("ActiveAlien") == "XLR8" and c:FindFirstChild("HumanoidRootPart")
+		and p:GetAttribute("ActiveAlien") == (form or "XLR8") and c:FindFirstChild("HumanoidRootPart")
 		and c:FindFirstChildOfClass("Humanoid") and c.Humanoid.Health > 0 and not c.Humanoid.Sit
 end
 
@@ -200,14 +201,17 @@ end
 
 function Combat.punch(player, variant, onHit)
 	local c = player.Character
-	if not c or not valid(player, c) then return end
+	local form = player:GetAttribute("ActiveAlien")
+	if form ~= "Heatblast" and form ~= "XLR8" then return end
+	if not c or not valid(player, c, form) then return end
 	local body = c.AlienBody
 	local function stillValid()
-		return valid(player, c) and c.AlienBody == body
+		return valid(player, c, form) and c.AlienBody == body
 	end
 	local ultimate = player:GetAttribute("UltimateActive") == true
-	FX:FireAllClients("Punch", c.HumanoidRootPart, variant)
-	task.delay(contacts[variant], function()
+	if form == "XLR8" then FX:FireAllClients("Punch", c.HumanoidRootPart, variant) end
+	local timing = form == "Heatblast" and heatContacts or contacts
+	task.delay(timing[variant], function()
 		if not stillValid() then return end
 		local cf = c.HumanoidRootPart.CFrame
 		local overlap, ray = filters(c)

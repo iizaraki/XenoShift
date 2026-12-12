@@ -16,6 +16,7 @@ The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildi
 
 ## Project documentation
 
+- [Watch Heatblast’s 15-clip Studio preview](assets/aliens/heatblast/animations/Heatblast_Studio.mp4) or [open his animation library](assets/aliens/heatblast/animations/README.md). At checkpoint **68**, select Heatblast, move to run, hold **Shift** to sprint, click to punch and hold **F** to guard. **1–5** and **R** preview the casts and Fire Surf. Punches deal practice damage. The cast effects are visual only.
 - [Play XLR8's combat kit](docs/XLR8_COMBAT.md) in Studio checkpoint **67**. Select the third symbol, face Civic Exchange and use **1–4** on the practice targets. Land four punches to knock a target back and briefly stagger it. **R** beside the watch launches Ultra Speed at 224 studs/s. After dealing 500 damage, press **G** or tap **Activate** for a 45-second Ultimate with a 600 studs/s boost.
 - [XLR8’s animation library](assets/aliens/xlr8/animations/README.md) contains 17 clips. The current kit uses 16 clips and four additional Ultimate animation layers. See [Passing Strike and all four Ultimate attacks in Studio](assets/aliens/xlr8/animations/XLR8_Ultimate_Studio.mp4), [guard](docs/images/xlr8-guard-in-play.jpg) and the [touch controls](docs/XLR8_COMBAT.md#controls).
 - [Selector transformations](docs/TRANSFORMATIONS.md) with server-side rig selection, return to human and watch recharge. Studio checkpoint **57** locks zoom per body and changes field of view with speed. See Way Big at [300 studs](docs/images/way-big-normal-in-play.jpg) and [500 studs](docs/images/way-big-in-play.jpg).
@@ -44,7 +45,7 @@ All 20 roster aliens have Blender sources and skinned exports. The twenty displa
 | --- | --- | --- |
 | [![Heatblast](assets/aliens/heatblast/Heatblast_Preview.png)](assets/aliens/heatblast/README.md) | [![Four Arms](assets/aliens/four-arms/FourArms_Preview.png)](assets/aliens/four-arms/README.md) | [![XLR8](assets/aliens/xlr8/XLR8_Stride.png)](assets/aliens/xlr8/README.md) |
 
-[See Heatblast’s three punches and two-handed guard](assets/aliens/heatblast/animations/Heatblast_Combat.gif) · [Six FBX clips and Studio import steps](assets/aliens/heatblast/animations/README.md).
+[See Heatblast’s three punches and two-handed guard](assets/aliens/heatblast/animations/Heatblast_Combat.gif) · [Studio controls, editable actions and six source FBXs](assets/aliens/heatblast/animations/README.md).
 
 | [Diamondhead](assets/aliens/diamondhead/README.md) | [Cannonbolt](assets/aliens/cannonbolt/README.md) | [Rath](assets/aliens/rath/README.md) |
 | --- | --- | --- |
