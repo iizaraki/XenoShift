@@ -30,14 +30,16 @@ The source is a copy of the project's outline-free [32-bone XLR8](../XLR8.blend)
 
 Use **Run** whenever XLR8 travels normally. **Sprint** is faster and **UltraSpeed** uses its own entry, loop and exit. XLR8 has no walking clip. The [movement rule](../../../../docs/PRODUCTION_PLAN.md) applies across the roster. Hovering characters retain their own movement style.
 
-The table lists source clip lengths. In Play, [XLR8Motion](../../../../src/client/XLR8Motion.client.luau) retimes these in-place poses across the [four numbered attacks](../../../../docs/NORMAL_FORM_MOVESETS.md). The original review video and source library retain Quick Step for reference. Sixteen of the 17 clips are used in Play.
+The table above lists source clip lengths. In Play, [XLR8Motion](../../../../src/client/XLR8Motion.client.luau) retimes these in-place poses across the [four numbered attacks](../../../../docs/NORMAL_FORM_MOVESETS.md). Each Ultimate attack adds a distinct layer of joint animation over the packed clips at runtime. The four layers require no additional FBX files. The original review video and source library retain Quick Step for reference. Sixteen of the 17 clips are used in Play.
 
 | Slot | Action time | Normal path | Ultimate path |
 | --- | ---: | --- | --- |
-| 1 | 3.6 s | Passing Strike · 7 crossings | Arc Relay · 9 crossings |
-| 2 | 6 s | Vortex Run · 12 widening laps | Ion Cyclone · 16 widening laps |
-| 3 | 4 s | Redline Rush · 18 crossings | Thunder Run · 18 crossings |
-| 4 | 4.5 s | Skid Sweep · 9 alternating hooks | Volt Break · 11 alternating hooks |
+| 1 | 2.88 s | Passing Strike · 11 crossings | Arc Relay · 13 crossings |
+| 2 | 4.8 s | Vortex Run · 12 widening laps | Ion Cyclone · 16 widening laps |
+| 3 | 3.2 s | Redline Rush · 18 crossings | Thunder Run · 18 crossings |
+| 4 | 3.6 s | Skid Sweep · 9 alternating hooks | Volt Break · 11 alternating hooks |
+
+For slot 1, compare the crossings with actual hits in the practice lane. If every pass connects with one unguarded target, Passing Strike deals 72 damage and Arc Relay deals 108.
 
 In slot 3, XLR8 alternates direction on every crossing. Each of the six combos has three legs. The first goes out, back and out. The next goes back, out and back.
 
@@ -54,7 +56,7 @@ In slot 3, XLR8 alternates direction on every crossing. Each of the six combos h
 | Hold F | Guard enter, hold and release |
 | 1–4 | Passing Strike, Vortex Run, Redline Rush and Skid Sweep |
 | R | Ultra Speed launches forward. Steer at up to 224 studs/s, or 600 in Ultimate. The 15-second boost is followed by a 25-second recharge. |
-| G at full charge | Deal 300 HP of actual damage to fill the meter. Activation gives the same rig an electric aura and the four Ultimate attacks for 45 seconds. |
+| G at full charge | Deal 500 HP of actual damage to fill the meter. Activation gives the same rig an electric aura and the four Ultimate attacks for 45 seconds. |
 
 [Guard in Play](../../../../docs/images/xlr8-guard-in-play.jpg) · [Touch controls](../../../../docs/images/xlr8-mobile-controls.jpg). Guard, Sprint, Punch and Ultra Speed have separate touch targets. Speeds and timing are provisional. The [combat playtest](../../../../docs/XLR8_COMBAT.md) adds server movement, punch contacts, guard checks, practice enemies and local effects.
 

@@ -38,7 +38,7 @@ Provisional normal speeds in studs per second come from [TransformationRules](..
 
 Press **R** or tap **Ultra Speed** to launch forward. Steer during the 15-second boost. The 25-second recharge starts when the boost ends. Speeds above are in studs per second.
 
-Deal 300 points of actual damage as XLR8 to fill the lower meter. After the current move ends, press **G** or tap **Activate**. For 45 seconds the mounted rig carries an electric aura and the four attacks become Arc Relay, Ion Cyclone, Thunder Run and Volt Break. Slot cooldowns carry over. The watch keeps draining independently. See the [XLR8 combat playtest](XLR8_COMBAT.md) for the practice lane and timing checks.
+Deal 500 points of actual damage as XLR8 to fill the lower meter. After the current move ends, press **G** or tap **Activate**. For 45 seconds the mounted rig carries an electric aura and the four attacks become Arc Relay, Ion Cyclone, Thunder Run and Volt Break. Each adds its own joint motion over the [existing clips](../assets/aliens/xlr8/animations/README.md#playback). Slot cooldowns carry over. The watch keeps draining independently. See the [XLR8 combat playtest](XLR8_COMBAT.md) for the practice lane and timing checks.
 
 ### Reveal
 

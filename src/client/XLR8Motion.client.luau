@@ -3,7 +3,8 @@ local Players = game:GetService("Players")
 local Replicated = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local tracks = require(Replicated:WaitForChild("XLR8Clips"))
-local times = require(Replicated:WaitForChild("HudKits")).XLR8.actionTimes
+local kit = require(Replicated:WaitForChild("HudKits")).XLR8
+local times = kit.actionTimes
 local Paths = require(Replicated:WaitForChild("XLR8Paths"))
 local data = tracks.data
 local stride = 6 + #tracks.names * 8
@@ -106,14 +107,100 @@ local function actionFrame(key, age, boosted)
 	end
 end
 
+-- Upper-body keys in the packed rig's rest axes. The original foot, hip
+-- and roller tracks keep their contact points. Compile both hands once.
+local slots = {PassingStrike=1, VortexRun=2, RedlineRush=3, SkidSweep=4}
+local function pose(keys)
+	local direct, reflected = {}, {}
+	for name, xyz in keys do
+		local i = assert(table.find(tracks.names,name),name)
+		local x,y,z = math.rad(xyz[1]), math.rad(xyz[2]), math.rad(xyz[3])
+		direct[i] = CFrame.Angles(x,y,z)
+		reflected[opposite[i]] = CFrame.Angles(x,-y,-z)
+	end
+	return {direct,reflected}
+end
+
+-- Fold the lead elbow across the chest, then rake out and up through contact.
+local relayLoad = pose({
+	Spine={-4,5,0}, Chest={0,9,4}, Neck={3,-8,-3},
+	["UpperArm.L"]={-18,5,12}, ["Forearm.L"]={26,0,6},
+	["UpperArm.R"]={9,0,16}, ["Tail.01"]={-4,-9,0},
+})
+local relayCut = pose({
+	Chest={5,-10,-6}, Neck={-3,7,4}, ["UpperArm.L"]={14,0,-28},
+	["Forearm.L"]={-9,-6,0}, ["Hand.L"]={6,0,23}, ["UpperArm.R"]={-28,0,9},
+	["Forearm.R"]={12,0,0}, ["Tail.01"]={-5,14,0}, ["Tail.02"]={0,6,0},
+})
+-- Ride the inside edge with one arm low and the outside arm spread for balance.
+local cycloneDip = pose({
+	Spine={-4,0,6}, Chest={-3,-6,2}, Neck={5,5,-5},
+	["UpperArm.L"]={-16,0,-9}, ["Forearm.L"]={-12,0,-8},
+	["UpperArm.R"]={-13,0,42}, ["Forearm.R"]={-9,6,9},
+	["Tail.01"]={-7,-14,0}, ["Tail.02"]={1,-5,0},
+})
+local cycloneLift = pose({
+	Chest={4,7,-3}, Neck={-3,-4,2}, ["UpperArm.L"]={14,0,-32},
+	["UpperArm.R"]={10,0,56}, ["Forearm.R"]={-14,0,3},
+	["Tail.01"]={-3,-6,0}, ["Tail.02"]={-3,-4,0},
+})
+-- Streamlined tuck into a two-arm drive on the last leg of each combo.
+local thunderTuck = pose({
+	Spine={-6,0,0}, Chest={-3,0,0}, Neck={6,0,0},
+	["UpperArm.L"]={-25,0,-8}, ["UpperArm.R"]={-25,0,8},
+	["Forearm.L"]={-16,0,0}, ["Forearm.R"]={-16,0,0}, ["Tail.01"]={-6,0,0},
+})
+local thunderDrive = pose({
+	Chest={6,0,0}, Neck={-4,0,0}, ["UpperArm.L"]={35,0,8}, ["UpperArm.R"]={35,0,-8},
+	["Forearm.L"]={18,0,0}, ["Forearm.R"]={18,0,0}, ["Tail.01"]={-11,0,0},
+})
+-- Counterwind into a low, open sweep and catch the turn with the trailing arm.
+local voltWind = pose({
+	Spine={-6,5,0}, Chest={0,6,5}, Neck={4,-7,-3},
+	["UpperArm.L"]={18,0,8}, ["Forearm.L"]={32,0,4}, ["UpperArm.R"]={-12,0,18},
+	["Tail.01"]={-3,9,0},
+})
+local voltHook = pose({
+	Spine={5,0,3}, Chest={3,-8,-6}, Neck={-5,5,2}, ["UpperArm.L"]={-16,0,-36},
+	["Forearm.L"]={-10,-5,-6}, ["Hand.L"]={0,-8,19}, ["UpperArm.R"]={28,4,11},
+	["Forearm.R"]={19,0,0}, ["Tail.01"]={-8,-15,0}, ["Tail.02"]={0,-7,0},
+})
+
+local function smooth(v)
+	v = math.clamp(v,0,1)
+	return v*v*(3-2*v)
+end
+
+-- Sample once per rendered rig. Mirrored strikes fade to neutral at each
+-- reversal. Continuous banking and combo keys persist across the short legs.
+local function upperBody(slot, age)
+	local pass, phase = Paths.phase(slot,age,true)
+	local fade = smooth(age/.075) * smooth((times[slot]-age)/.09)
+	local hand = pass%2 == 0 and 2 or 1
+	if slot == 1 or slot == 4 then
+		local mix = smooth((phase-.18)/.35)
+		local weight = fade * smooth(phase/.19) * smooth((1-phase)/.28)
+		if slot == 1 then return relayLoad[hand],relayCut[hand],mix,weight end
+		return voltWind[hand],voltHook[hand],mix,weight
+	elseif slot == 2 then
+		return cycloneDip[1],cycloneLift[1],.5-.5*math.cos(phase*2*math.pi),fade
+	end
+	local leg = (pass-1)%Paths.legs + phase
+	local push = smooth((leg-1.7)/.7)*smooth((3-leg)/.6)
+	return thunderTuck[1],thunderDrive[1],push,fade
+end
+
 local function selectClip(p, root, now)
 	local action = p:GetAttribute("XLR8Action")
 	if action then
 		local key, stamp = action:match("^(%w+)@([%d%.]+)$")
 		if key and tonumber(stamp) then
-			local clip, frame, mirror, seam, setup = actionFrame(key, math.max(0, now - tonumber(stamp)),
-				p:GetAttribute("XLR8CastUltimate") == true)
-			if clip then return clip, frame, action, mirror, seam, setup end
+			local age = math.max(0, now - tonumber(stamp))
+			local boosted = p:GetAttribute("XLR8CastUltimate") == true
+			local clip, frame, mirror, seam, setup = actionFrame(key, age, boosted)
+			if clip then
+				return clip, frame, action, mirror, seam, setup, boosted and slots[key], age
+			end
 		end
 	end
 	if p:GetAttribute("Blocking") then return "GuardHold" end
@@ -125,12 +212,14 @@ local function selectClip(p, root, now)
 end
 
 local function step(p, root, state, now, dt)
-	local key, sourceFrame, token, mirror, seam, setup = selectClip(p, root, now)
+	local key, sourceFrame, token, mirror, seam, setup, slot, age = selectClip(p, root, now)
 	local clip = tracks.clips[key]
+	local from,to,mix,weight
+	if slot then from,to,mix,weight = upperBody(slot,age) end
 	if state.key ~= key or state.token ~= token then
 		state.key, state.token, state.elapsed, state.cycle = key, token, 0, 0
 		for _, joint in state.joints do joint.start = joint.bone.Transform end
-		state.body:SetAttribute("PlayingClip", key)
+		state.body:SetAttribute("PlayingClip", slot and kit.ultimateMoves[slot] or key)
 	end
 	state.elapsed += dt
 	local rate = 1
@@ -158,6 +247,10 @@ local function step(p, root, state, now, dt)
 			local c = a - 17 * stride
 			local nextStride = sample(c, i, state.scale):Lerp(sample(c + stride, i, state.scale), frame - index)
 			rotation = rotation:Lerp(nextStride, seam)
+		end
+		if slot and (from[i] or to[i]) then
+			local offset = (from[i] or CFrame.identity):Lerp(to[i] or CFrame.identity,mix)
+			rotation = CFrame.identity:Lerp(offset,weight) * rotation
 		end
 		local target = joint.inverse * rotation * joint.basis
 		joint.bone.Transform = blend < 1 and joint.start:Lerp(target, blend) or target

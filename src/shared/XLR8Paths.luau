@@ -2,20 +2,22 @@
 -- Units are studs and seconds. Forward is -Z. Slot 0 is a punch, -1 the launch.
 local Paths = {}
 Paths.radius = {4, 2.5, 4.25, 5}
+-- Only the four numbered windows are compressed. The launch keeps its timing.
+Paths.driveLimit = 620
 Paths.windows = {
 	[-1] = {0, .36},
-	{0, 3.48},
-	{0, 5.8},
-	{.36, 3.84},
-	{.14, 4.36},
+	{0, 2.784},
+	{0, 4.64},
+	{.288, 3.072},
+	{.112, 3.488},
 }
 
 -- Six three-leg combinations on the same lane. Each one starts exactly
 -- where the last one finished, so every turn is physical and continuous.
 Paths.combos = 6
 Paths.legs = 3
-local normal = {7, 12, Paths.combos*Paths.legs, 9}
-local boosted = {9, 16, Paths.combos*Paths.legs, 11}
+local normal = {11, 12, Paths.combos*Paths.legs, 9}
+local boosted = {13, 16, Paths.combos*Paths.legs, 11}
 local totals = {72, 72, 90, 72}
 
 function Paths.count(slot, ultimate)

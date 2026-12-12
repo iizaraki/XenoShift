@@ -11,11 +11,13 @@ local function point(slot,t,x,z,range,ultimate)
 end
 
 for _,ult in {false,true} do
-	local counts = ult and {9,16,18,11} or {7,12,18,9}
+	local counts = ult and {13,16,18,11} or {11,12,18,9}
 	for slot,n in counts do
 		assert(paths.count(slot,ult)==n)
 		local w=paths.windows[slot]
+		assert(w[2] < ({2.88,4.8,3.2,3.6})[slot])
 		local beat=(w[2]-w[1])/n
+		if slot == 1 then assert(beat < (ult and .215 or .254)) end
 		local sum=0
 		for i=1,n do
 			local t=w[1]+beat*(i-.5)
@@ -50,7 +52,7 @@ for _,ult in {false,true} do
 			local x,z=paths.offset(slot,t,d,ult)
 			local speed=math.sqrt((x-prevX)^2+(z-prevZ)^2)*240
 			peak=math.max(peak,speed)
-			assert(speed <= (slot==-1 and 720 or 490),"Drive limit, slot "..slot)
+			assert(speed <= (slot==-1 and 720 or paths.driveLimit),"Drive limit, slot "..slot)
 			if slot==2 then
 				local r=math.sqrt(x*x+(z+6)^2)
 				assert(r+.001>=math.sqrt(prevX^2+(prevZ+6)^2))
@@ -63,7 +65,7 @@ for _,ult in {false,true} do
 		print(ult and "Ultimate" or "Base",slot,"peak studs/s",math.round(peak))
 	end
 	point(-1,.4,0,ult and -176 or -66,nil,ult)
-	point(1,3.6,0,-8,12,ult)
+	point(1,2.88,0,-8,12,ult)
 end
 for slot=0,4 do
 	assert(paths.damage(30,false,slot)==30)

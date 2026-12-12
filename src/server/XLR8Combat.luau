@@ -246,7 +246,7 @@ local function step(s, dt, now)
 	track(s, horizon)
 	local a, b = Paths.offset(s.slot, age + horizon, s.range, s.ultimate)
 	local point = s.frame:PointToWorldSpace(Vector3.new(a,0,b)) + s.shift
-	local straighten = s.ends - now < .17
+	local straighten = s.ends - now < (s.slot == 1 and .09 or .135)
 	if straighten then s.turn.CFrame = s.frame.Rotation end
 	local displacement = (point - root.Position) * flat
 	local distance = displacement.Magnitude
@@ -256,7 +256,7 @@ local function step(s, dt, now)
 		return
 	end
 	local heading = displacement.Unit
-	local travel = math.min(distance, (s.slot == -1 and 720 or 490) * horizon)
+	local travel = math.min(distance, (s.slot == -1 and 720 or Paths.driveLimit) * horizon)
 	s.travel = travel
 	local barrier = workspace:Blockcast(CFrame.new(root.Position), Vector3.new(2.4,3.8,2.4),
 		heading * (travel + 0.35), s.ray)

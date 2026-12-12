@@ -276,10 +276,10 @@ local function cast(root, slot, frame, started, ends, ultimate, range)
 			local mark = frame*CFrame.new(0,0,-range)
 			ring(mark*CFrame.new(0,-2.5,0)*CFrame.Angles(math.pi/2,0,0),3,4,color,.2,.5)
 			for i=0,count-1 do
-				at(i*beat+.07,function() ring(root.CFrame,1.1,3.8,color,.2,.24) end)
+				at((i+.13)*beat,function() ring(root.CFrame,1.1,3.8,color,.2,beat*.85) end)
 				at((i+.5)*beat,function()
 					local slash = root.CFrame*CFrame.Angles(0,0,(i%2==0 and 1 or -1)*.7)
-					spiral(slash,i == count-1 and 4.6 or 3,.45,ice,.22,i)
+					spiral(slash,i == count-1 and 4.6 or 3,.45,ice,beat*.82,i)
 					bolt(slash:PointToWorldSpace(Vector3.new(-4,0,0)),slash:PointToWorldSpace(Vector3.new(4,0,0)),color,1)
 				end)
 			end
