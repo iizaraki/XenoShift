@@ -1,7 +1,7 @@
 -- Build the east-side theater district in Studio Edit mode after dress-city.luau.
 assert(not game:GetService("RunService"):IsRunning(),"Use Edit mode")
 local city=assert(workspace:FindFirstChild("XenoShiftCity"))
-local previous=city:FindFirstChild("Times Square")
+local previous=city:FindFirstChild("Xeno Square") or city:FindFirstChild("Times Square")
 local rev=city:GetAttribute("BuildRevision")
 assert((rev==5 and not previous) or (rev==6 and previous and previous:GetAttribute("BillboardCount")==28),"Expected the landscaped city or its first plaza")
 assert(not city:FindFirstChild("City billboards") and city:GetAttribute("BuildingCount")==2614)
@@ -15,7 +15,7 @@ for _,name in {"544 Station Boulevard","545 Station Boulevard","547 Market Boule
 	remove[m]=true
 end
 local square=Instance.new("Model")
-square.Name="Times Square"
+square.Name="Xeno Square"
 local function group(name)
 	local m=Instance.new("Model")
 	m.Name=name
@@ -292,9 +292,9 @@ end
 blockPart(steps,"Stair back",C(277,8.07,-94.1),68.65,14.1,1.12,"261833",metal,true)
 blockPart(steps,"Top rail",C(277,15.32,-94.1),69,.42,.81,pink,neon)
 local stairFace=billboard(steps,C(277,8.4,-95.3),61,8.55,pink,true)
-word(stairFace,"TIMES   SQUARE",.5,.5,.91,.82,white)
+word(stairFace,"XENO   SQUARE",.5,.5,.91,.82,white)
 
-local stage=group("One Times Square")
+local stage=group("One Xeno Square")
 local front=CFrame.lookAt(V(341,0,0),V(340,0,0))
 blockPart(stage,"Landmark core",front*C(0,78.5,14),43,155,28,"20223A",metal,true)
 for _,k in {-1,1} do
@@ -310,7 +310,7 @@ for _,k in {-1,1} do
 end
 local title=billboard(stage,front*C(0,25,-1.8),47,34,"FF3456",true)
 gradient(title,"DC0738","870A3E",95)
-word(title,"TIMES",.5,.30,.91,.43,white)
+word(title,"XENO",.5,.30,.91,.43,white)
 word(title,"SQUARE",.5,.714,.93,.378,white)
 logo(billboard(stage,front*C(0,86,-1.6),43,81,"AEFF3C",true))
 local tap=billboard(stage,front*C(0,141,-1.45),42,23,aqua,false)

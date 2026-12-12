@@ -4,7 +4,7 @@ Studio place `111745467845008`, checkpoint **32**. The baseline is checkpoint 31
 
 ## What the profiler showed
 
-At dusk the original client updated 1,786 local window parts and about 200 lights every tenth of a second near Times Square. A MicroProfiler snapshot highlighted property writes in CityLights and work preparing instanced geometry. The client now retains the same seeded layout on each wall and creates strips for the sides that can be seen. Opaque rectangular facades hide their reverse sides. A margin reveals each side before the camera reaches its plane and keeps it active through small movements at a corner. No distance cutoff is applied.
+At dusk the original client updated 1,786 local window parts and about 200 lights every tenth of a second near Xeno Square. A MicroProfiler snapshot highlighted property writes in CityLights and work preparing instanced geometry. The client now retains the same seeded layout on each wall and creates strips for the sides that can be seen. Opaque rectangular facades hide their reverse sides. A margin reveals each side before the camera reaches its plane and keeps it active through small movements at a corner. No distance cutoff is applied.
 
 The client tracks lamps as they stream, reuses up to 96 window parts during travel, and releases the pool and active windows in daylight. Unchanged material and switch settings skip repeated writes. The original fade curve, update interval, window colors, dimensions and positions are preserved.
 
@@ -18,12 +18,12 @@ For each scene the table reports the median of three mean frame times and the me
 
 | Profile | View | Before ms | After ms | Before p95 ms | After p95 ms |
 | --- | --- | ---: | ---: | ---: | ---: |
-| PC | Times Square at dusk | 34.96 | 20.07 | 69.76 | 30.33 |
-| PC | Times Square at night | 18.66 | 17.38 | 31.38 | 25.18 |
+| PC | Xeno Square at dusk | 34.96 | 20.07 | 69.76 | 30.33 |
+| PC | Xeno Square at night | 18.66 | 17.38 | 31.38 | 25.18 |
 | PC | Civic Commons at noon | 16.67 | 16.93 | 19.28 | 20.63 |
 | PC | Skyline by day | 17.66 | 16.89 | 22.99 | 20.54 |
-| Galaxy viewport | Times Square at dusk | 23.85 | 19.42 | 38.64 | 29.27 |
-| Galaxy viewport | Times Square at night | 17.17 | 18.05 | 21.04 | 28.25 |
+| Galaxy viewport | Xeno Square at dusk | 23.85 | 19.42 | 38.64 | 29.27 |
+| Galaxy viewport | Xeno Square at night | 17.17 | 18.05 | 21.04 | 28.25 |
 | Galaxy viewport | Civic Commons at noon | 17.74 | 17.34 | 24.81 | 26.96 |
 | Galaxy viewport | Skyline by day | 17.24 | 16.94 | 21.19 | 20.25 |
 
@@ -39,7 +39,7 @@ The simulator's RAM control affects streaming. It does not reproduce a phone's m
 
 ## Quality checks and limits
 
-- The same five camera positions, followed by a repeat of the first, produced identical checksums for the facing windows before and after. This checks positions, widths, heights and colors. In the fixed Times Square view the active part count fell from 1,786 to 898. The first camera position reached from the other side of a corner can retain one additional strip inside the exit margin.
+- The same five camera positions, followed by a repeat of the first, produced identical checksums for the facing windows before and after. This checks positions, widths, heights and colors. In the fixed Xeno Square view the active part count fell from 1,786 to 898. The first camera position reached from the other side of a corner can retain one additional strip inside the exit margin.
 - In a same-session Windows comparison, three eight-second nighttime camera orbits had median mean times of 17.56 ms before and 17.10 ms after. Median p95 changed from 21.54 to 20.45 ms. The original and candidate scripts ran one at a time. A fresh Play session tested the installed LocalScript separately.
 - A round trip from the plaza to Z 4,439 and back verified streamed lighting on arrival. The client correctly tracked 136 window walls on the distant block. After sunrise there were no remaining window folders or strips. No map asset was changed. Studio logged an existing asset-type mismatch for ID `203785492` before editing. No matching reference was found in the city's mesh or surface maps.
 - Timings vary with the host and streamed regions. Daytime and fully lit night results were mixed. The most consistent improvement was during the fade. These are short Play samples, with Studio and the server sharing the PC. They cannot establish sustained mobile FPS, GPU temperature or device memory use.
