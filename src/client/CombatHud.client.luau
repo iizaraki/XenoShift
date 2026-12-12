@@ -37,7 +37,7 @@ local reduced = GuiService.ReducedMotionEnabled
 
 -- One desktop readout beside the watch. Each supported form owns its R action
 -- and drives Channel and Cooldown from its own replicated timestamps.
-local supportedSpecials = { XLR8 = true }
+local supportedSpecials = { XLR8 = true, Heatblast = true }
 local function makeSpecial()
 	local tile = deck.Move1
 	local button = Instance.new("TextButton")
@@ -236,7 +236,7 @@ local function updateCharge(animate)
 	end
 	local value = math.clamp(player:GetAttribute("UltimateCharge") or 0, 0, 1)
 	paint(ult, value, animate)
-	setReady(value == 1 and not player:GetAttribute("UltimateActive"))
+	setReady(value == 1 and (kit == kits.XLR8 or kit == kits["Way Big"]) and not player:GetAttribute("UltimateActive"))
 end
 
 -- Only the server starts timers. The masks keep counting down behind the

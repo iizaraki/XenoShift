@@ -1,13 +1,14 @@
--- XLR8 action intent. Numbered moves continue through CombatHud and MoveCooldowns.
+-- Shared basic inputs for XLR8 and Heatblast. Numbered moves continue through CombatHud and MoveCooldowns.
 local p = game:GetService("Players").LocalPlayer
 local Input = game:GetService("UserInputService")
 local Tweens = game:GetService("TweenService")
-local kit = require(game:GetService("ReplicatedStorage"):WaitForChild("HudKits")).XLR8
+local kits = require(game:GetService("ReplicatedStorage"):WaitForChild("HudKits"))
 local remote = game:GetService("ReplicatedStorage"):WaitForChild("XLR8Input")
 local hud = p:WaitForChild("PlayerGui"):WaitForChild("CombatHUD")
 local menu = hud:WaitForChild("Selector")
 local function enabled()
-	return p:GetAttribute("ActiveAlien") == "XLR8" and not menu.Visible
+	local form = p:GetAttribute("ActiveAlien")
+	return (form == "XLR8" or form == "Heatblast") and not menu.Visible
 end
 
 local held = {}
@@ -90,7 +91,7 @@ hud.CombatDeck.Move1.Cooldown:Clone().Parent = touch
 local lime = special.Channel.BackgroundColor3
 local white = special.Key.TextColor3
 local animation
-local function showSpeed()
+local function showSpecial()
 	if animation then animation:Cancel() animation = nil end
 	if not enabled() then return end
 	local button = pad.Visible and touch or special
@@ -98,19 +99,23 @@ local function showSpeed()
 	local width = pad.Visible and 36 or desktopWidth
 	local channel, shade = button.Channel, button.Cooldown
 	local now = workspace:GetServerTimeNow()
-	local activeLeft = (p:GetAttribute("XLR8UltraAt") or 0) + kit.ultraDuration - now
-	local rechargeLeft = (p:GetAttribute("XLR8UltraReady") or 0) - now
+	local fire = p:GetAttribute("ActiveAlien") == "Heatblast"
+	local prefix = fire and "HeatblastSurf" or "XLR8Ultra"
+	local length = fire and kits.Heatblast.surfDuration or kits.XLR8.ultraDuration
+	local cooldown = fire and kits.Heatblast.surfRecharge or kits.XLR8.ultraRecharge
+	local activeLeft = (p:GetAttribute(prefix .. "At") or 0) + length - now
+	local rechargeLeft = (p:GetAttribute(prefix .. "Ready") or 0) - now
 	key.TextColor3 = activeLeft > 0 and lime or white
 	shade.Visible = activeLeft <= 0 and rechargeLeft > 0
 	channel.Size = UDim2.fromOffset(width, 3)
 	if activeLeft > 0 then
 		-- Drain the green strip first. Only the subsequent recharge shades the tile.
-		channel.Size = UDim2.fromOffset(width * math.min(activeLeft / kit.ultraDuration, 1), 3)
+		channel.Size = UDim2.fromOffset(width * math.min(activeLeft / length, 1), 3)
 		animation = Tweens:Create(channel, TweenInfo.new(activeLeft, Enum.EasingStyle.Linear),
 			{Size = UDim2.fromOffset(0, 3)})
 	elseif rechargeLeft > 0 then
-		local duration = math.min(rechargeLeft, kit.ultraRecharge)
-		shade.Size = UDim2.fromScale(1, duration / kit.ultraRecharge)
+		local duration = math.min(rechargeLeft, cooldown)
+		shade.Size = UDim2.fromScale(1, duration / cooldown)
 		local info = TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.Out,
 			0, false, rechargeLeft - duration)
 		animation = Tweens:Create(shade, info, {Size = UDim2.fromScale(1, 0)})
@@ -118,17 +123,21 @@ local function showSpeed()
 		return
 	end
 	animation.Completed:Once(function(status)
-		if status == Enum.PlaybackState.Completed then showSpeed() end
+		if status == Enum.PlaybackState.Completed then showSpecial() end
 	end)
 	animation:Play()
 end
 local function update()
-	if not enabled() then release() table.clear(active) end
+	release()
+	table.clear(active)
+	touch.Text = p:GetAttribute("ActiveAlien") == "Heatblast" and "FIRE\nSURF" or "ULTRA\nSPEED"
 	pad.Visible = enabled() and Input.PreferredInput == Enum.PreferredInput.Touch
-	showSpeed()
+	showSpecial()
 end
-p:GetAttributeChangedSignal("XLR8UltraAt"):Connect(showSpeed)
-p:GetAttributeChangedSignal("XLR8UltraReady"):Connect(showSpeed)
+p:GetAttributeChangedSignal("HeatblastSurfAt"):Connect(showSpecial)
+p:GetAttributeChangedSignal("HeatblastSurfReady"):Connect(showSpecial)
+p:GetAttributeChangedSignal("XLR8UltraAt"):Connect(showSpecial)
+p:GetAttributeChangedSignal("XLR8UltraReady"):Connect(showSpecial)
 p:GetAttributeChangedSignal("ActiveAlien"):Connect(update)
 menu:GetPropertyChangedSignal("Visible"):Connect(update)
 Input:GetPropertyChangedSignal("PreferredInput"):Connect(update)
