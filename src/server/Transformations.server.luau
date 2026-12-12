@@ -64,6 +64,7 @@ local function revert(player, state, now, silent)
 	state.restore = nil
 	meter.setForm(player, nil)
 	player:SetAttribute("UltimateActive", nil)
+	player:SetAttribute("XLR8UltimateEndsAt", nil)
 	player:SetAttribute("FormHeight", nil)
 	meter.setWatch(player, Rules.charge(state, now))
 	if root and not silent then effect(state, root, nil) end
@@ -164,8 +165,26 @@ remote.OnServerEvent:Connect(function(player, name, expected, action)
 		return
 	end
 	if action == "Ultimate" then
-		if name ~= state.name or not Rules.forms[name].ultimateHeight
-			or player:GetAttribute("UltimateActive") or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
+		if name ~= state.name or player:GetAttribute("UltimateActive") or player:GetAttribute("Blocking")
+			or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
+		if name == "XLR8" then
+			if not character:FindFirstChild("AlienBody") or not meter.spendUltimate(player) then return end
+			-- Use the existing rig and watch budget. A stale expiry cannot
+			-- cancel a later activation or a different alien.
+			local duration = kits.XLR8.ultimateDuration
+			local expiry = now + duration
+			player:SetAttribute("XLR8UltimateEndsAt", expiry)
+			player:SetAttribute("UltimateActive", true)
+			effect(state, root, nil)
+			task.delay(duration, function()
+				if sessions[player] == state and player:GetAttribute("XLR8UltimateEndsAt") == expiry then
+					player:SetAttribute("UltimateActive", nil)
+					player:SetAttribute("XLR8UltimateEndsAt", nil)
+				end
+			end)
+			return
+		end
+		if not Rules.forms[name].ultimateHeight then return end
 		local info, pivot = resolve(name, humanoid, root, true)
 		if not info then message(player, pivot) return end
 		local ok, body = pcall(Rig.prepare, info, root, pivot)

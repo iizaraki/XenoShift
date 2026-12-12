@@ -24,6 +24,15 @@
       },
       "XLR8Actions": {
         "$path": "../../src/server/XLR8Actions.server.luau"
+      },
+      "XLR8Combat": {
+        "$path": "../../src/server/XLR8Combat.luau"
+      },
+      "XLR8Practice": {
+        "$path": "../../src/server/XLR8Practice.server.luau"
+      },
+      "FinisherRagdoll": {
+        "$path": "../../src/server/FinisherRagdoll.luau"
       }
     },
     "StarterPlayerScripts": {
@@ -39,6 +48,9 @@
       },
       "XLR8Input": {
         "$path": "../../src/client/XLR8Input.client.luau"
+      },
+      "XLR8Effects": {
+        "$path": "../../src/client/XLR8Effects.client.luau"
       }
     },
     "ReplicatedStorage": {
@@ -51,6 +63,12 @@
       },
       "XLR8Clips": {
         "$path": "../../src/shared/XLR8Clips.luau"
+      },
+      "XLR8Paths": {
+        "$path": "../../src/shared/XLR8Paths.luau"
+      },
+      "VFXEmit": {
+        "$path": "../../src/shared/VFXEmit.luau"
       }
     }
   }

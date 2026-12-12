@@ -4,7 +4,7 @@
 
 ## Combat rules
 
-- Read the standard moves left to right as slots 1–3 and the two guard-bypassing attacks as slots 4–5. Each alien has one separately activated special. Way Big gets three slots in total, one standard move and two unblockables, plus his special. His outdoor giant kit has no normal punch or guard.
+- Read each kit left to right. The final two numbered moves bypass guard. Most aliens use slots 4–5 for these attacks, XLR8 uses 3–4 and Way Big uses 2–3. Each alien has a separate special. Way Big has no normal punch or guard.
 - A successful guard stops all normal punch damage. It takes 10% of the usual damage from a standard ability and 100% from an unblockable. Guard also stops the push, pull, slow or hold from a standard attack. Mobility and utility moves with no hit deal no chip damage. Damaging specials and objects thrown by a special respect guard.
 - Basic punches use three alien-specific animations, the alien’s own attack speed and a short recovery after punch four. Four Arms’ Four-Hit Rush uses an ability slot and cooldown. It does not reset punch recovery. The watch, alien cooldown and Ultimate meter keep their existing rules. [Production combat rules](PRODUCTION_PLAN.md#blocking-and-movesets) · [Transformation rules](PRODUCTION_PLAN.md#supported-transitions)
 - Every unblockable has a visible windup and a way to evade it after the warning starts. A move can bypass ordinary guard while encounter shields, invulnerable phases, solid cover and movement boundaries still apply. The server resolves hits and each target's eligibility.
@@ -12,7 +12,9 @@
 
 ## Normal move cooldowns
 
-Only one numbered move can start at a time. Each accepted move locks the next action for its own windup and recovery. The lock ranges from 0.25 seconds for Quick Step to 1.6 seconds for Titan Toss and Celestial Verdict. Once it ends, another ready move can start while the first slot recharges. For example, after Fireball, Flame Burst can start at 0.4 seconds and Fireball is ready again at 3 seconds.
+Only one numbered move can run at a time. Once its action ends, another ready move can start while the first slot recharges. For example, after Fireball, Flame Burst can start at 0.4 seconds and Fireball is ready again at 3 seconds.
+
+[XLR8’s four attacks](XLR8_COMBAT.md) last 2.88, 4.8, 3.2 and 3.6 seconds in slot order. Switching between normal and Ultimate preserves each slot’s remaining cooldown. Ultra Speed has its own 15-second active window followed by 25 seconds of recharge.
 
 These are initial playtest values in seconds. [HudKits](../src/shared/HudKits.luau) lists each move’s cooldown and action time in slot order. Short attacks recover quickly, and area attacks and holds take longer. The special, punches, watch recharge and form availability have separate rules.
 
@@ -20,7 +22,7 @@ These are initial playtest values in seconds. [HudKits](../src/shared/HudKits.lu
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Heatblast | 3 | 6 | 7 | 12 | 16 |
 | Four Arms | 5 | 6 | 8 | 13 | 16 |
-| XLR8 | 3 | 4 | 8 | 11 | 13 |
+| XLR8 | 10 | 16 | 14 | 13 | — |
 | Diamondhead | 4 | 5 | 7 | 12 | 16 |
 | Cannonbolt | 5 | 5 | 7 | 12 | 15 |
 | Rath | 3 | 5 | 6 | 12 | 14 |
@@ -64,7 +66,7 @@ For a hard landing directly on a hostile target, start with 20 base damage at a 
 | --- | --- | --- | --- |
 | 1. Heatblast | **Fireball** single aimed shot<br>**Flame Burst** short cone that pushes enemies back<br>**Jet Dash** short directional burst | **Flame Pillar** a glowing circle erupts underfoot<br>**Firebreak** trace a burning line that flares after a beat | **Fire Surf** ride a slab of rock on a fire jet to cross streets or reach a rooftop. |
 | 2. Four Arms | **Four-Hit Rush** alternating upper and lower fists<br>**Twin Uppercut** lift one nearby enemy<br>**Thunderclap** shove a crowd away from a civilian | **Seismic Slam** raised fists signal a ground wave to jump<br>**Grab and Toss** catch one enemy in reach and choose where it lands | **Heavy Lift** carry tagged heavy debris, set it down as cover, or throw it. The thrown hit is blockable. |
-| 3. XLR8 | **Quick Step** short sidestep or forward dash<br>**Passing Strike** clip one target on a drive-by<br>**Vortex Run** circle a spot to draw enemies inward | **Redline Rush** crouch, then sprint down a fixed lane<br>**Skid Sweep** hook back through a visible curved skid trail | **Ultra Speed** briefly accelerate well beyond his normal run. Keep steering to weave between hazards, overtake a getaway car or flank an enemy. A blue trail shows his route. |
+| 3. XLR8 | **Passing Strike** cut across a visible enemy’s position 11 times for up to 72 damage. Favor close targets directly ahead.<br>**Vortex Run** draw enemies inward over 12 widening laps | **Redline Rush** cross a straight lane 18 times in six three-leg combos, reversing after each crossing<br>**Skid Sweep** carve nine alternating hooks | **Ultra Speed** blast forward through electric rings, then steer at up to 224 studs/s. Use the burst to overtake a getaway car or flank an enemy. |
 | 4. Diamondhead | **Shard Volley** fan of crystal shards<br>**Blade Sweep** wide crystal-arm slash<br>**Ricochet Shard** bank one shot off a crystal wall | **Fault Spire** a ground crack marks the rising spike<br>**Crystal Vise** two ridges close on a marked gap and strike anyone caught between them | **Crystal Architect** place a temporary wall for cover or a ramp for a rescue. His own walls give Ricochet Shard a bank shot. |
 | 5. Cannonbolt | **Bank Shot** roll into a wall to rebound<br>**Shell Hop** bounce over low cover<br>**Brake Spin** stop rolling and shove nearby enemies | **Wrecking Run** wind up, then commit to a straight charge<br>**Drop Ball** slam into a marked landing circle | **Roll Up** hold a sustained armored roll, build speed downhill and spend it on a rebound. The shell reduces frontal impact damage. Rolling attacks curl him automatically. |
 | 6. Rath | **Claw Rake** quick paired slashes<br>**Pounce** leap onto an enemy’s position<br>**Shoulder Check** drive one enemy sideways | **Grapple Slam** arms spread before a short grab<br>**Flying Elbow** leap high and land on a marked spot | **Let Me Tell Ya!** challenge one enemy and gain chase speed toward it. A tauntable NPC turns to Rath. A player keeps control. |

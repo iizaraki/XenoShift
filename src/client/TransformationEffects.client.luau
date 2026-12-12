@@ -246,20 +246,34 @@ if player.Character then attach(player.Character) end
 
 -- Physical horizontal speed drives the lens. Jumping or running into a wall
 -- must not fake a burst of speed. Leave scripted cutscenes alone.
+local speedKit = require(ReplicatedStorage:WaitForChild("HudKits")).XLR8
 local boost = 0
 RunService.PreRender:Connect(function(dt)
 	local camera = workspace.CurrentCamera
 	if not camera or camera.CameraType ~= Enum.CameraType.Custom then return end
 	local target = 0
+	local ultra = player:GetAttribute("XLR8UltraAt") ~= nil
+	local fastCast = player:GetAttribute("ActiveAlien") == "XLR8"
+		and workspace:GetServerTimeNow() < (player:GetAttribute("ActionEndsAt") or 0)
 	if previous and previous.humanoid.Health > 0 and not GuiService.ReducedMotionEnabled then
 		local root = previous.humanoid.RootPart
 		if root then
 			local velocity = root.AssemblyLinearVelocity
 			local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
 			target = math.clamp((speed - 8) * 0.25, 0, 16)
+			if ultra then
+				-- Preserve run/sprint framing, then open from 86 to 98 degrees
+				-- at full boost. Ultimate has a second range up to 106.
+				local normal = speedKit.ultraSpeed
+				target += 12 * math.clamp((speed-72)/(normal-72),0,1)
+				if player:GetAttribute("UltimateActive") then
+					target += 8 * math.clamp((speed-normal)/(speedKit.ultimateUltraSpeed-normal),0,1)
+				end
+			end
 		end
 	end
-	local rate = target > boost and 9 or 6
+	-- Fast onset, slower recovery during repeated direction changes.
+	local rate = target > boost and (ultra and 16 or 9) or (fastCast and 3 or 6)
 	boost += (target - boost) * (1 - math.exp(-rate * dt))
 	if math.abs(target - boost) < 0.01 then boost = target end
 	if camera.FieldOfView ~= 70 + boost then camera.FieldOfView = 70 + boost end

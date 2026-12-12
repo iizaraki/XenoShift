@@ -11,7 +11,7 @@ The source is a copy of the project's outline-free [32-bone XLR8](../XLR8.blend)
 | [Ready](XLR8_Ready.fbx) | Low ready stance and breathing | 1.800 | Yes | — |
 | [Run](XLR8_Run.fbx) | Normal travel on alternating rollers | 0.467 | Yes | LeftContact 1, RightContact 15 |
 | [Sprint](XLR8_Sprint.fbx) | Longer stride with a lower torso | 0.333 | Yes | LeftContact 1, RightContact 11 |
-| [QuickStep](XLR8_QuickStep.fbx) | Push sideways and brake | 0.250 | No | Push 5, Brake 12 |
+| [QuickStep](XLR8_QuickStep.fbx) | Archived sidestep, unused in Play | 0.250 | No | Push 5, Brake 12 |
 | [PassingStrike](XLR8_PassingStrike.fbx) | Reach across the passing lane | 0.350 | No | Contact 11 |
 | [VortexRun](XLR8_VortexRun.fbx) | Bank into a turn and straighten on release | 0.800 | No | Bank 10, Release 40 |
 | [RedlineRush](XLR8_RedlineRush.fbx) | Compress, launch, then brake | 0.750 | No | Launch 14, Brake 38 |
@@ -30,25 +30,37 @@ The source is a copy of the project's outline-free [32-bone XLR8](../XLR8.blend)
 
 Use **Run** whenever XLR8 travels normally. **Sprint** is faster and **UltraSpeed** uses its own entry, loop and exit. XLR8 has no walking clip. The [movement rule](../../../../docs/PRODUCTION_PLAN.md) applies across the roster. Hovering characters retain their own movement style.
 
-The five moves follow [the normal kit](../../../../docs/NORMAL_FORM_MOVESETS.md) and fit the 0.25, 0.35, 0.80, 0.75 and 0.60 second server action windows. Each clip is in place. The game controller supplies the dash, passing path, vortex orbit, rush and skid displacement. The character stays centered in the preview. Trails, target effects and damage belong to gameplay.
+The table above lists source clip lengths. In Play, [XLR8Motion](../../../../src/client/XLR8Motion.client.luau) retimes these in-place poses across the [four numbered attacks](../../../../docs/NORMAL_FORM_MOVESETS.md). Each Ultimate attack adds a distinct layer of joint animation over the packed clips at runtime. The four layers require no additional FBX files. The original review video and source library retain Quick Step for reference. Sixteen of the 17 clips are used in Play.
+
+| Slot | Action time | Normal path | Ultimate path |
+| --- | ---: | --- | --- |
+| 1 | 2.88 s | Passing Strike · 11 crossings | Arc Relay · 13 crossings |
+| 2 | 4.8 s | Vortex Run · 12 widening laps | Ion Cyclone · 16 widening laps |
+| 3 | 3.2 s | Redline Rush · 18 crossings | Thunder Run · 18 crossings |
+| 4 | 3.6 s | Skid Sweep · 9 alternating hooks | Volt Break · 11 alternating hooks |
+
+For slot 1, compare the crossings with actual hits in the practice lane. If every pass connects with one unguarded target, Passing Strike deals 72 damage and Arc Relay deals 108.
+
+In slot 3, XLR8 alternates direction on every crossing. Each of the six combos has three legs. The first goes out, back and out. The next goes back, out and back.
 
 1. Open the Blender action file. Select **XLR8_Rig**, then choose an action in the Action Editor. The file opens on Sprint. The embedded **xlr8_rebuild.py** script regenerates the actions and **xlr8_export.py** exports each one separately.
 2. Rebuild [XLR8Clips](../../../../src/shared/XLR8Clips.luau) by running Blender with `--background XLR8_Actions.blend --python pack_studio.py` from this directory. The [packer](pack_studio.py) reads all 543 samples from the Blender actions and stores hip translations and signed 16-bit quaternions. Keep clips.json in sync with frame counts and loop flags.
-3. In XenoShift place **111745467845008**, checkpoint **57**, press Play and confirm XLR8. The [installation table](../../../../docs/TRANSFORMATIONS.md#install-in-the-existing-place) lists the services and scripts. The client applies the keys in the imported bind basis to visible rigs within 320 studs. The server validates inputs and replicates action timestamps. No uploaded animation IDs are required.
+3. In XenoShift place **111745467845008**, use the [current combat checkpoint](../../../../docs/XLR8_COMBAT.md), press Play and confirm XLR8. The [installation table](../../../../docs/TRANSFORMATIONS.md#install-in-the-existing-place) lists the services and scripts. The client applies the keys in the imported bind basis to visible rigs within 320 studs. The server validates inputs and replicates action timestamps. No uploaded animation IDs are required.
 
 ## Play controls
 
 | Input | Result |
 | --- | --- |
-| Move / hold Left Shift | Run at 36 or sprint at 56 studs/s |
+| Move / hold Left Shift | Run at 36 or sprint at 56 studs/s. Ultimate increases these speeds to 48 and 74. |
 | Left mouse | Three punch variants, then repeat the jab with 0.38 seconds of extra recovery |
 | Hold F | Guard enter, hold and release |
-| 1–5 | The five animations in the move table, after server acceptance |
-| R | Ultra Speed entry, 84 studs/s while active and exit after five seconds. The next activation opens 14 seconds after the first. |
+| 1–4 | Passing Strike, Vortex Run, Redline Rush and Skid Sweep |
+| R | Ultra Speed launches forward. Steer at up to 224 studs/s, or 600 in Ultimate. The 15-second boost is followed by a 25-second recharge. |
+| G at full charge | Deal 500 HP of actual damage to fill the meter. Activation gives the same rig an electric aura and the four Ultimate attacks for 45 seconds. |
 
-[Guard in Play](../../../../docs/images/xlr8-guard-in-play.jpg) · [Touch controls](../../../../docs/images/xlr8-mobile-controls.jpg). Guard, Sprint, Punch and Ultra Speed have separate touch targets. Speeds and timing are provisional. Damage, blocking damage, targeting, forced paths and projectile effects remain separate work.
+[Guard in Play](../../../../docs/images/xlr8-guard-in-play.jpg) · [Touch controls](../../../../docs/images/xlr8-mobile-controls.jpg). Guard, Sprint, Punch and Ultra Speed have separate touch targets. Speeds and timing are provisional. The [combat playtest](../../../../docs/XLR8_COMBAT.md) adds server movement, punch contacts, guard checks, practice enemies and local effects.
 
-Run [play-xlr8.luau](../../../../tools/studio/play-xlr8.luau) on a Play client with XLR8 idle, all cooldowns clear and 550 studs of empty space toward world −Z. A temporary 1,500-stud platform above the map was used in testing. This drives inputs and movement, checks recovery and guard, samples the forearm relative to the player root and records field of view. The test observed 17 clips, over two studs of forearm travel, and FOV near 77°, 82° and 86°. Guard and sprint are held controls. Test two-client visibility separately.
+Run [play-xlr8.luau](../../../../tools/studio/play-xlr8.luau) on a Play client with normal XLR8 idle and all cooldowns clear. Use an empty, level platform with 550 studs of clearance toward world −Z and room for all four paths. Face −Z and release movement controls. The test drives movement, checks 16 active clips, punch recovery and guard, samples forearm travel and compares field of view at three speeds. It stops steering before Ultra Speed ends and waits for the exit pose. Checkpoint **57** tested the original 17-clip set. Test two-client visibility separately.
 
 ## Blender checks
 

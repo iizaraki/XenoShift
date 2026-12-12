@@ -29,11 +29,24 @@ Provisional normal speeds in studs per second come from [TransformationRules](..
 | Big Chill | 26 | Atomix | 24 |
 | Echo Echo | 23 | Alien X | 30 |
 
+### XLR8 speed and Ultimate
+
+| Form | Run | Sprint | Ultra Speed |
+| --- | ---: | ---: | ---: |
+| Normal | 36 | 56 | 224 |
+| Ultimate | 48 | 74 | 600 |
+
+Press **R** or tap **Ultra Speed** to launch forward. Steer during the 15-second boost. The 25-second recharge starts when the boost ends. Speeds above are in studs per second.
+
+Deal 500 points of actual damage as XLR8 to fill the lower meter. After the current move ends, press **G** or tap **Activate**. For 45 seconds the mounted rig carries an electric aura and the four attacks become Arc Relay, Ion Cyclone, Thunder Run and Volt Break. Each adds its own joint motion over the [existing clips](../assets/aliens/xlr8/animations/README.md#playback). Slot cooldowns carry over. The watch keeps draining independently. See the [XLR8 combat playtest](XLR8_COMBAT.md) for the practice lane and timing checks.
+
+### Reveal
+
 A client-only anchored copy grows or shrinks around the feet while the server-controlled mount stays intact. The camera follows the visible size over 0.42 seconds for ordinary forms and 1.35 seconds for giants. Nearby players see the green pulse and server body swap. Reduced motion skips the local growth and light effects. A temporary built-in electronic ping plays unless the template provides a reveal sound ID.
 
 ## Camera and Play checks
 
-The human camera locks at 12 studs. Each form locks at the larger of 12 studs and 1.6 times its height including hover clearance. The player can orbit. Walls can still push the camera closer temporarily. Speed changes the vertical field of view from 70° at rest up to 86° at 72 studs per second. The effect uses horizontal velocity, eases out when braking and respects reduced motion.
+The human camera locks at 12 studs. Each form locks at the larger of 12 studs and 1.6 times its height including hover clearance. The player can orbit. Walls can still push the camera closer temporarily. Speed changes the vertical field of view from 70° at rest to 86° at 72 studs per second. During Ultra Speed the lens opens further to 98° at 224 studs per second and 106° at 600 in Ultimate. XLR8 keeps the same 12-stud zoom lock throughout. The effect uses horizontal velocity, eases out when braking and respects reduced motion.
 
 Way Big’s parked 70-stud template stays intact. The server scales a fresh clone to [300 studs](images/way-big-normal-in-play.jpg) and checks an open vertical lane and the upper body. With full charge, G or the mobile activation button scales him to 500 studs for the remaining watch time. A blocked upgrade preserves the original body and charge. This tests size only. New Ultimate attacks, giant collision and damage resolution remain open. The lower body can overlap scenery and distant blocks may still be streaming when the camera pulls back.
 
@@ -45,14 +58,14 @@ Run [play-transformations.luau](../tools/studio/play-transformations.luau) on th
 
 ## Install in the existing place
 
-Keep the existing `StarterGui.CombatHUD`, imported meshes and city scripts. Use the service names below when updating the scripts through Studio MCP in Edit mode. Update existing instances in place and avoid duplicates. The [Rojo build manifest](../tools/studio/transformations.project.json) also builds a folder containing the same fourteen sources for inspection. It contains no city or imported meshes.
+Keep the existing `StarterGui.CombatHUD`, imported meshes and city scripts. Use the service names below when updating the scripts through Studio MCP in Edit mode. Update existing instances in place and avoid duplicates. The [Rojo build manifest](../tools/studio/transformations.project.json) also builds a folder containing the same nineteen sources for inspection. It contains no city or imported meshes.
 
 | Location | Instance class | Names |
 | --- | --- | --- |
-| ReplicatedStorage | ModuleScript | HudKits, SelectorController, XLR8Clips |
-| ServerScriptService | ModuleScript | HudCharge, TransformationRules, RosterVisual, TransformationAudio |
-| ServerScriptService | Script | MoveCooldowns, Transformations, XLR8Actions |
-| StarterPlayer → StarterPlayerScripts | LocalScript | CombatHud, TransformationEffects, XLR8Motion, XLR8Input |
+| ReplicatedStorage | ModuleScript | HudKits, SelectorController, XLR8Clips, XLR8Paths, VFXEmit |
+| ServerScriptService | ModuleScript | HudCharge, TransformationRules, RosterVisual, TransformationAudio, XLR8Combat |
+| ServerScriptService | Script | MoveCooldowns, Transformations, XLR8Actions, XLR8Practice |
+| StarterPlayer → StarterPlayerScripts | LocalScript | CombatHud, TransformationEffects, XLR8Motion, XLR8Input, XLR8Effects |
 
 Run [verify-transformations.luau](../tools/studio/verify-transformations.luau) in Edit mode. It checks the parked models without adding bodies to the city. Inspect each printed height against the [lineup](STUDIO_ROSTER_LINEUP.md). An ambiguous model needs its integer `RosterIndex` set. The visual normally infers its forward direction from paired bones. A template can specify `FacingYaw` in degrees for the original model’s facing direction if needed. Supply the owner’s numeric audio ID as a string on each template’s `RevealSoundId` attribute when available.
 
@@ -60,7 +73,7 @@ Run [verify-transformations.luau](../tools/studio/verify-transformations.luau) i
 
 [Transformations](../src/server/Transformations.server.luau) creates a single TransformInput event. The client sends only the requested name and the form it saw at confirmation. The server verifies the expected form, rate limit, availability, action window, living character and clearance. The server alone changes ActiveAlien, watch charge and the move kit. [MoveCooldowns](../src/server/MoveCooldowns.server.luau) rejects human and mismatched move requests.
 
-[RosterVisual](../src/server/RosterVisual.luau) clones the parked rig and measures visible mesh bounds. It keeps the imported bones and motors, attaches each connected assembly to the player's movement root and hides the original appearance while retaining health and controls. Returning to human restores the saved properties. [TransformationEffects](../src/client/TransformationEffects.client.luau) adjusts local framing and shows nearby players a short green reveal. The hover forms have fixed visual clearance. Animation for forms beyond XLR8, flight, giant-scale movement collision, combat hitboxes and full cinematics remain separate work. The existing humanoid still provides movement and physical collision.
+[RosterVisual](../src/server/RosterVisual.luau) clones the parked rig and measures visible mesh bounds. It keeps the imported bones and motors, attaches each connected assembly to the player's movement root and hides the original appearance while retaining health and controls. Returning to human restores the saved properties. [TransformationEffects](../src/client/TransformationEffects.client.luau) adjusts local framing and shows nearby players a short green reveal. The hover forms have fixed visual clearance. Animation for forms beyond XLR8, flight, giant-scale movement collision, combat for the other forms and full cinematics remain separate work. The existing humanoid still provides movement and physical collision.
 
 [TransformationRules](../src/server/TransformationRules.luau) holds provisional form durations, independent reuse times and hover offsets. Timers use server time and survive death within the session. Offline persistence and cross-server recovery are pending. Run `luau tools/tests/TransformationRules.test.luau` to verify the clock math.
 

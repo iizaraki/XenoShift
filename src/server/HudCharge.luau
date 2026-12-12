@@ -25,7 +25,7 @@ end
 -- Pass only an already resolved, eligible target and post-guard damage.
 -- A force field, dead target or miss contributes nothing. Overkill is capped
 -- by the health actually lost. No client can award charge by pressing a key.
-function Meter.applyDamage(player: Player, target: Humanoid, damage: number): number
+function Meter.applyDamage(player: Player, target: Humanoid, damage: number, suppressCharge: boolean?): number
 	local character = player.Character
 	local source = character and character:FindFirstChildOfClass("Humanoid")
 	local form = player:GetAttribute("ActiveAlien")
@@ -35,9 +35,11 @@ function Meter.applyDamage(player: Player, target: Humanoid, damage: number): nu
 	local before = target.Health
 	target:TakeDamage(damage)
 	local lost = math.clamp(before - target.Health, 0, math.min(before, damage))
-	if lost > 0 and player:GetAttribute("ActiveAlien") == form and not player:GetAttribute("UltimateActive") then
+	if lost > 0 and not suppressCharge and player:GetAttribute("ActiveAlien") == form and not player:GetAttribute("UltimateActive") then
 		local old = player:GetAttribute("UltimateCharge") or 0
-		player:SetAttribute("UltimateCharge", math.clamp(old + lost / DAMAGE_FOR_FULL, 0, 1))
+		local needed = kits[form].damageForFull or DAMAGE_FOR_FULL
+		local value = old + lost / needed
+		player:SetAttribute("UltimateCharge", value >= 1-1e-7 and 1 or value)
 	end
 	return lost
 end
