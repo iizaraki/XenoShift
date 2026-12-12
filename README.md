@@ -2,6 +2,12 @@
 
 XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. The first playable release supports solo and cooperative PvE. Boss encounters and PvP are planned for later.
 
+## City in Studio
+
+[![The Battery skyline in XenoShift](docs/images/city-skyline.jpg)](docs/CITY.md)
+
+Studio checkpoint **23** contains a **10,000 × 10,000-stud** city with 99 skyscrapers, 88 large-footprint buildings, 17 parks and a 40-stud perimeter wall. [Explore the city, preview the wall and find the build source](docs/CITY.md).
+
 ## Project documentation
 
 - [Production plan](docs/PRODUCTION_PLAN.md): game direction, scripting systems, transformations, art pipeline, city content, tools, milestones, and playtest requirements.
@@ -13,7 +19,7 @@ XenoShift is a planned third-person Roblox city adventure about unlocking unique
 
 ## First playable target
 
-Build one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms second to verify switching through human form and Omnitrix recharge, then XLR8 third for fast traversal and rescue gameplay. Expand the district and roster after that loop works reliably.
+Use the existing Meridian Bank block for Heatblast’s first robbery, transformation sequence, NPC combat, and saved reward. Add Four Arms second to verify switching through human form and Omnitrix recharge, then XLR8 third for fast traversal and rescue gameplay. Expand playable encounters after that loop works reliably.
 
 The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game unlock**. XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his teleport special and calls for Celestial Verdict with his fifth move. Gameplay implementation and Studio balance tests are pending.
 
@@ -21,7 +27,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-All 20 roster aliens have Blender sources and skinned exports. The [Studio lineup](docs/STUDIO_ROSTER_LINEUP.md) shows where to find the replacement imports and lists their current sizes and materials. The current models use their original surfaces without outline shells. [See fresh Blender renders, triangle counts and the Studio performance check](docs/OUTLINE_REMOVAL.md). The earlier gallery images show rig and art milestones. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+All 20 roster aliens have Blender sources and skinned exports. The twenty display rigs are parked in `ServerStorage.ParkedAlienRoster` during the city build. The [Studio lineup record](docs/STUDIO_ROSTER_LINEUP.md) lists their sizes and materials. The current models use their original surfaces without outline shells. [See fresh Blender renders, triangle counts and the Studio performance check](docs/OUTLINE_REMOVAL.md). The earlier gallery images show rig and art milestones. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |

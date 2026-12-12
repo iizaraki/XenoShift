@@ -2,6 +2,8 @@
 
 ## Current milestone
 
+Studio checkpoint **23** contains the [10,000 × 10,000-stud city](CITY.md) with 99 dispersed skyscrapers, 88 whole-lot complexes and a visible 40-stud boundary. All 20 display rigs are stored in `ServerStorage.ParkedAlienRoster`. The next playable encounter is the Heatblast robbery in Meridian Bank. Profile streaming on a target device before release.
+
 All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. All 20 normal forms have outline-free Blender sources and GLBs. Studio checkpoint 10 removes 487 outline MeshParts. [Geometry and performance check](OUTLINE_REMOVAL.md). Atomix’s six reactor chambers animate in Play. Studio checkpoint 15 scales the replacement roster for a city with roughly 100-stud buildings. Way Big stands 70 studs tall, Humungousaur 18 and Gravattack 15. [Current heights, materials and Play verification](STUDIO_ROSTER_LINEUP.md). The [original import check](STUDIO_IMPORT_CHECK.md) records the baseline rigs and sizes. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
 
 The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. The first gameplay encounter still needs implementation and a Studio playtest.
@@ -17,7 +19,7 @@ The detailed modeling entries below record earlier milestones. Use the current g
 ## Agreed game direction
 
 - XenoShift is a third-person Roblox game about transforming into aliens and responding to city crimes. Players can respond solo or cooperate against NPCs. PvP is deferred.
-- The long-term map is a single large city with buildings, skyscrapers, roads, zebra crossings, and mission locations. Start with one playable block.
+- The city environment is in Studio. Start encounter scripting with the Meridian Bank block, then use the existing roads and districts for later missions.
 - Aliens are unlockable and need distinct models, rigs, animations, abilities, VFX, and sounds.
 - Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
 - The [offline cooldown rule](PRODUCTION_PLAN.md#supported-transitions) is agreed. Time offline counts toward both the watch recharge and each alien’s cooldown. Persistence and rejoin playtesting are pending.
