@@ -1,6 +1,6 @@
 # Selector transformations
 
-[PR #39](https://github.com/iizaraki/XenoShift/pull/39) put the selector and move HUD on main. Studio checkpoint **49** in XenoShift place **111745467845008** contains that preview. The transformation scripts on this branch are pending Studio installation and verification. No new rig or audio uploads are required to test the silent reveal.
+[PR #39](https://github.com/iizaraki/XenoShift/pull/39) put the selector and move HUD on main. Studio checkpoint **49** in XenoShift place **111745467845008** contains that preview. Checkpoint **52** saves the installed transformation scripts without publishing the game. No new rig or audio uploads are required to test the silent reveal.
 
 ## Player controls
 
@@ -10,6 +10,18 @@ Open the watch and choose a symbol. **Select**, Enter or the center dial request
 - Choose another available form to switch through human form. The watch refills for a fraction of 90 seconds proportional to the charge used. The server checks the queued form again before revealing it. Choose that form again and press **Cancel** to clear the queue.
 - A restricted choice, missing template, blocked space or active move leaves the current form in place. The watch shows a brief message. Move into an open area for large forms.
 - All 20 normal forms are available for local Studio testing. Outside Studio, Heatblast is the provisional starter. For other forms, server progression must grant the boolean player attribute `UnlockedAlienN`, with N equal to the roster index. This branch does not award or persist unlocks.
+
+## Camera and Play checks
+
+The human camera locks at 12 studs. Each form locks at the larger of 12 studs and 1.6 times its height including hover clearance. The player can orbit. Walls can still push the camera closer temporarily. Speed changes the vertical field of view from 70° at rest up to 86° at 72 studs per second. The effect uses horizontal velocity, eases out when braking and respects reduced motion.
+
+Way Big’s parked 70-stud template stays intact. The server scales a fresh clone to [300 studs](images/way-big-normal-in-play.jpg) and checks an open vertical lane and the upper body. With full charge, G or the mobile activation button scales him to 500 studs for the remaining watch time. A blocked upgrade preserves the original body and charge. This tests size only. New Ultimate attacks, giant collision and damage resolution remain open. The lower body can overlap scenery and distant blocks may still be streaming when the camera pulls back.
+
+![500-stud Ultimate Way Big above the city](images/way-big-in-play.jpg)
+
+For a Play-only test, select Way Big at Civic Commons, wait for the reveal, then run `game.Players:GetPlayers()[1]:SetAttribute("UltimateCharge", 1)` on the Play server. Press G in open space. Check 480 then 800 studs in the local zoom limits and verify charge is spent only on success. No test charge is granted in the saved place.
+
+Run [play-transformations.luau](../tools/studio/play-transformations.luau) on the Play client at a clear spawn with a full watch. It confirms the 20 choices through the HUD event, checks the connected assemblies, hidden avatar and fixed zoom, then reverts. In the first Play session Heatblast and Four Arms passed watch clicks, Way Big timed out after 45 seconds and the original avatar and 12-stud camera returned. The original place also logged an asset type mismatch for 203785492.
 
 ## Install in the existing place
 

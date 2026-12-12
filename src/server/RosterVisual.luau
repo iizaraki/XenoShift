@@ -80,6 +80,16 @@ function Rig.resolve(roster, name, index)
 	return result
 end
 
+-- Scale from the parked bind pose each time, including the pivot-to-feet offset.
+function Rig.atHeight(info, height)
+	if not height then return info end
+	local ratio = height / info.size.Y
+	return {
+		model = info.model, size = info.size * ratio, scale = info.model:GetScale() * ratio,
+		offset = CFrame.new(info.offset.Position * ratio) * info.offset.Rotation,
+	}
+end
+
 local function footOffset(humanoid, root)
 	local height = humanoid.HipHeight + root.Size.Y / 2
 	if humanoid.RigType == Enum.HumanoidRigType.R6 then
@@ -100,6 +110,14 @@ function Rig.placement(info, root, humanoid, hover)
 	params.RespectCanCollide = true
 	params.MaxParts = 1
 	local space = Vector3.new(info.size.X, height - inset, info.size.Z)
+	if height >= 300 then
+		-- Check the outdoor vertical lane and full upper body. Lower-body
+		-- scenery between widely planted feet should not veto the whole city.
+		local lane = Vector3.new(8, height - inset, 8)
+		if #workspace:GetPartBoundsInBox(center, lane, params) > 0 then return nil end
+		center = feet * CFrame.new(0, height * 0.75, 0)
+		space = Vector3.new(info.size.X, height * 0.5, info.size.Z)
+	end
 	if #workspace:GetPartBoundsInBox(center, space, params) > 0 then return nil end
 	return feet * info.offset
 end
@@ -108,6 +126,10 @@ end
 -- the player would create cycles through the imported Motor6Ds.
 function Rig.prepare(info, root, pivot)
 	local clone = info.model:Clone()
+	if info.scale then
+		clone:ScaleTo(info.scale)
+		clone:SetAttribute("TargetHeightStuds", info.size.Y)
+	end
 	clone.Name = "AlienBody"
 	local parents = {}
 	local function head(part)

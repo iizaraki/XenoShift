@@ -36,10 +36,12 @@ local function live(player, state)
 	return character, humanoid, root
 end
 
-local function resolve(name, humanoid, root)
+local function resolve(name, humanoid, root, ultimate)
 	local roster = ServerStorage:FindFirstChild("ParkedAlienRoster")
 	local info = Rig.resolve(roster, name, kits[name].index)
 	if not info then return nil, "Rig unavailable" end
+	local config = Rules.forms[name]
+	info = Rig.atHeight(info, ultimate and config.ultimateHeight or config.height)
 	local pivot = Rig.placement(info, root, humanoid, Rules.forms[name].hover or 0)
 	if not pivot then return nil, "Find more open space" end
 	return info, pivot
@@ -58,6 +60,7 @@ local function revert(player, state, now, silent)
 	state.restore()
 	state.restore = nil
 	meter.setForm(player, nil)
+	player:SetAttribute("UltimateActive", nil)
 	player:SetAttribute("FormHeight", nil)
 	meter.setWatch(player, Rules.charge(state, now))
 	if root and not silent then effect(state, root, nil) end
@@ -133,7 +136,7 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 for _, player in Players:GetPlayers() do connect(player) end
 
-remote.OnServerEvent:Connect(function(player, name, expected)
+remote.OnServerEvent:Connect(function(player, name, expected, action)
 	local state = sessions[player]
 	local now = clock()
 	if not state or now < state.lockUntil then return end
@@ -145,6 +148,24 @@ remote.OnServerEvent:Connect(function(player, name, expected)
 	if not character then message(player, "Stand up to transform") return end
 	if now < (player:GetAttribute("ActionEndsAt") or 0) then
 		message(player, "Finish your move first")
+		return
+	end
+	if action == "Ultimate" then
+		if name ~= state.name or not Rules.forms[name].ultimateHeight
+			or player:GetAttribute("UltimateActive") or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
+		local info, pivot = resolve(name, humanoid, root, true)
+		if not info then message(player, pivot) return end
+		local ok, body = pcall(Rig.prepare, info, root, pivot)
+		if not ok then message(player, "Rig unavailable") return end
+		if not meter.spendUltimate(player) then body:Destroy() return end
+		state.restore()
+		state.restore = Rig.show(character, body)
+		state.lockUntil = now + 0.55
+		player:SetAttribute("FormHeight", info.size.Y)
+		player:SetAttribute("UltimateActive", true)
+		effect(state, root, nil)
+		return
+	elseif action ~= nil then
 		return
 	end
 	if name == state.name then

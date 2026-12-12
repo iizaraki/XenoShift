@@ -20,6 +20,7 @@ for name, kit in kits do
 		local info = assert(Rig.resolve(roster, name, kit.index), "No unique model")
 		assert(not seen[info.model], "Duplicate template")
 		seen[info.model] = true
+		info = Rig.atHeight(info, Rules.forms[name].height)
 		assert(info.size.Y > 0 and info.size.X > 0 and info.size.Z > 0, "Empty body")
 		local body = Rig.prepare(info, carrier, info.offset)
 		body.Parent = carrier
@@ -40,6 +41,21 @@ for name, kit in kits do
 	end)
 	carrier:Destroy()
 	if ok then passed += 1 else table.insert(failures, name .. " " .. tostring(reason)) end
+end
+-- Re-measure actual cloned meshes in a new resolver, avoiding cached display bounds.
+for _, height in {300, 500} do
+	local config = Rules.forms["Way Big"]
+	assert(height == config.height or height == config.ultimateHeight)
+	local scaled = Rig.atHeight(Rig.resolve(roster, "Way Big", 18), height)
+	local test = Instance.new("Folder")
+	local carrier = Instance.new("Part")
+	local clone = Rig.prepare(scaled, carrier, scaled.offset)
+	clone.Parent = test
+	local bounds = fresh(services.RosterVisual).resolve(test, "Way Big", 18)
+	assert(math.abs(bounds.size.Y - height) < 0.001)
+	assert((bounds.offset.Position - scaled.offset.Position).Magnitude < 0.001)
+	test:Destroy()
+	carrier:Destroy()
 end
 assert(#failures == 0 and passed == 20, table.concat(failures, "\n"))
 return "Verified 20 imported display templates"

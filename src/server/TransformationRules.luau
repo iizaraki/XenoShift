@@ -22,7 +22,7 @@ Rules.forms = {
 	Feedback = { duration = 360, reuse = 180 },
 	Gravattack = { duration = 240, reuse = 210 },
 	Clockwork = { duration = 180, reuse = 240 },
-	["Way Big"] = { duration = 45, reuse = 300 },
+	["Way Big"] = { duration = 45, reuse = 300, height = 300, ultimateHeight = 500 },
 	Atomix = { duration = 180, reuse = 240 },
 	["Alien X"] = { duration = 90, reuse = 300, hover = 1.35 },
 }

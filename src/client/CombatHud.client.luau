@@ -273,10 +273,13 @@ watch.Activated:Connect(function()
 end)
 
 local function requestActivation()
-	if selecting or not ready or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
+	if selecting or not ready or player:GetAttribute("UltimateActive")
+		or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
 	if touch then pop(touchButton.Pop, 0.88, uiScale) end
 	sweep(ult.Track.Fill.Glint, 0.35)
 	hud.UltimateRequested:Fire()
+	local form = player:GetAttribute("ActiveAlien")
+	if form == "Way Big" then transform:FireServer(form, form, "Ultimate") end
 end
 connectButton(activate, Enum.KeyCode.G, requestActivation)
 touchButton.Activated:Connect(requestActivation)

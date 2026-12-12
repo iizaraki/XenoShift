@@ -23,6 +23,7 @@ input.OnServerEvent:Connect(function(player, form, slot)
 	end
 	if now < state.nextCheck or now < state.busyUntil then return end
 	state.nextCheck = now + 0.05
+	if now < (player:GetAttribute("ActionEndsAt") or 0) or player:GetAttribute("Blocking") then return end
 	if typeof(form) ~= "string" or #form > 32 or typeof(slot) ~= "number"
 		or slot % 1 ~= 0 or slot < 1 or slot > 5 then return end
 	local active = player:GetAttribute("ActiveAlien")

@@ -3,6 +3,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GuiService = game:GetService("GuiService")
 local Tweens = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
 local player = Players.LocalPlayer
 local remote = ReplicatedStorage:WaitForChild("TransformInput")
 local hud = player:WaitForChild("PlayerGui"):WaitForChild("CombatHUD")
@@ -80,9 +81,15 @@ local function restore()
 	table.clear(muted)
 	if not previous then return end
 	if previous.humanoid.Parent then previous.humanoid.CameraOffset = previous.offset end
-	player.CameraMinZoomDistance = previous.minimum
-	player.CameraMaxZoomDistance = previous.maximum
 	previous = nil
+end
+
+-- Raise the maximum first on growth, lower the minimum first on shrink.
+-- Keep orbit and wall avoidance in the default camera controller.
+local function lockZoom(distance)
+	player.CameraMaxZoomDistance = math.max(distance, player.CameraMaxZoomDistance)
+	player.CameraMinZoomDistance = distance
+	player.CameraMaxZoomDistance = distance
 end
 
 local function frame()
@@ -91,14 +98,14 @@ local function frame()
 	local height = player:GetAttribute("FormHeight")
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not name or not height or not humanoid then return end
+	if not name or not height or not humanoid then
+		lockZoom(12)
+		return
+	end
 	previous = {
 		humanoid = humanoid, offset = humanoid.CameraOffset,
-		minimum = player.CameraMinZoomDistance, maximum = player.CameraMaxZoomDistance,
 	}
-	local distance = math.max(previous.minimum, height * 1.35)
-	player.CameraMaxZoomDistance = math.max(previous.maximum, distance + 8)
-	player.CameraMinZoomDistance = distance
+	lockZoom(math.max(12, height * 1.6))
 	humanoid.CameraOffset = previous.offset + Vector3.new(0, (height - 5.3) * 0.46, 0)
 	if name == "Alien X" or name == "Big Chill" or name == "Jetray" or name == "Ghostfreak" then
 		for _, item in character:GetDescendants() do muteSteps(item) end
@@ -107,5 +114,30 @@ local function frame()
 end
 player:GetAttributeChangedSignal("ActiveAlien"):Connect(frame)
 player:GetAttributeChangedSignal("FormHeight"):Connect(frame)
-player.CharacterRemoving:Connect(restore)
+player.CharacterRemoving:Connect(function()
+	restore()
+	lockZoom(12)
+end)
+player.CharacterAdded:Connect(frame)
 frame()
+
+-- Physical horizontal speed drives the lens. Jumping or running into a wall
+-- must not fake a burst of speed. Leave scripted cutscenes alone.
+local boost = 0
+RunService.PreRender:Connect(function(dt)
+	local camera = workspace.CurrentCamera
+	if not camera or camera.CameraType ~= Enum.CameraType.Custom then return end
+	local target = 0
+	if previous and previous.humanoid.Health > 0 and not GuiService.ReducedMotionEnabled then
+		local root = previous.humanoid.RootPart
+		if root then
+			local velocity = root.AssemblyLinearVelocity
+			local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+			target = math.clamp((speed - 8) * 0.25, 0, 16)
+		end
+	end
+	local rate = target > boost and 9 or 6
+	boost += (target - boost) * (1 - math.exp(-rate * dt))
+	if math.abs(target - boost) < 0.01 then boost = target end
+	if camera.FieldOfView ~= 70 + boost then camera.FieldOfView = 70 + boost end
+end)
