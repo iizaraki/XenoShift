@@ -4,7 +4,7 @@
 
 The project uses a [slightly realistic visual style](PRODUCTION_PLAN.md#visual-direction). Keep the HUD readable against the city, with dark panels, subtle depth and colored energy cues.
 
-[PR #39](https://github.com/iizaraki/XenoShift/pull/39) merged the HUD into main. The [transformation branch](TRANSFORMATIONS.md) connects confirmation to server-side rig selection, reversion, watch timing and camera framing. Studio checkpoint **57** saves these changes without publishing, with Way Big at 300 studs and his Ultimate at 500. All 20 imported templates passed the mount check. Each form has its own speed, green reveal and temporary sound. Heatblast, Four Arms and XLR8 start unlocked. Fixed camera distance scales with each form and field of view increases with actual horizontal speed. Next, test XLR8’s animation set on this mount and verify replication between two players.
+[PR #39](https://github.com/iizaraki/XenoShift/pull/39) merged the HUD into main. The [transformation branch](TRANSFORMATIONS.md) connects confirmation to server-side rig selection, reversion, watch timing and camera framing. Studio checkpoint **57** saves these changes without publishing, with Way Big at 300 studs and his Ultimate at 500. All 20 imported templates passed the mount check. Each form has its own speed, green reveal and temporary sound. Heatblast, Four Arms and XLR8 start unlocked. Fixed camera distance scales with each form and field of view increases with actual horizontal speed. XLR8 is the first animated form. Two-player replication still needs review.
 
 Studio checkpoint **49** contains the [editable HUD and two-page selector](OMNITRIX_UI.md#studio-watch-checkpoint) at 70% scale on PC and mobile. Both meters are continuous. The angled ultimate bar spans 70% of the move row and is the only control that takes the alien’s color. The server now admits one numbered move at a time and tracks [98 individual cooldowns](NORMAL_FORM_MOVESETS.md#normal-move-cooldowns) across 20 forms. Dark shading clears from top to bottom. The [10 HUD models](../assets/ui/combat-hud/), [28 selector parts](../assets/ui/selector/) and source files are on this branch. The place is saved without publishing. Combat hit resolution, Figma sync and physical phone testing remain open.
 
@@ -53,6 +53,10 @@ The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, 
 ### Starter model revisions
 
 XLR8, Four Arms and Heatblast have a second Blender art pass. Use the revised sources and GLBs linked below for Studio testing. XLR8 has a projecting jaw, blade-shaped claws and a longer tail. Four Arms has a squared chin, fuller forearms and larger hands and feet. Heatblast has raised basalt plates, wider molten channels and a reshaped flame crown. All three exports passed their deformation checks. The next shared art task is to compare scale and ground contact in one Studio test place.
+
+### XLR8 animation handoff
+
+Grounded aliens run whenever moving. Hovering forms keep their glide. [XLR8’s 17 animation clips](../assets/aliens/xlr8/animations/README.md) cover run, sprint, five moves, Ultra Speed, three punches, guard transitions and the ready stance. The independent Blender source and 17 FBXs passed local checks. Checkpoint **57** plays all 17 clips on the mounted rig from [PR #40](https://github.com/iizaraki/XenoShift/pull/40) using packed joint keys. No per-clip uploads are required. The desktop movement and combat animation test passed, and simulated touch controls were checked. Next, test two-player visibility and connect the moves to server hit and movement logic.
 
 ### Heatblast art handoff
 

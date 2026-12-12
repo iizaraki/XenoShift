@@ -16,6 +16,7 @@ The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildi
 
 ## Project documentation
 
+- [XLR8’s 17 animations](assets/aliens/xlr8/animations/README.md) play on the imported rig in Studio. See [guard](docs/images/xlr8-guard-in-play.jpg) and [mobile controls](docs/images/xlr8-mobile-controls.jpg).
 - [Selector transformations](docs/TRANSFORMATIONS.md) with server-side rig selection, return to human and watch recharge. Studio checkpoint **57** locks zoom per body and changes field of view with speed. See Way Big at [300 studs](docs/images/way-big-normal-in-play.jpg) and [500 studs](docs/images/way-big-in-play.jpg).
 
 - [Omnitrix selector and combat HUD](docs/OMNITRIX_UI.md#studio-watch-checkpoint) with a two-page preview, [server-checked move cooldowns](docs/NORMAL_FORM_MOVESETS.md#normal-move-cooldowns), [10 HUD controls](assets/ui/combat-hud/), [28 selector parts](assets/ui/selector/) and a rebuild guide.

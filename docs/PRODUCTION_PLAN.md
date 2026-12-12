@@ -117,7 +117,7 @@ Prepare front/side reference drawings, a clear silhouette, finished mesh, UV lay
 
 | Animation set | Clips to prepare |
 | --- | --- |
-| Movement | Idle, walk, run, jump, fall, landing, and turning or special locomotion as needed. |
+| Movement | All grounded aliens run when moving. Skip walk cycles. Use a separate sprint where needed, plus idle, jump, fall, landing and turning. Hover and flight forms retain their glide, including Alien X’s fixed pose. |
 | Combat | Three basic punch variants for aliens that punch, an alien-specific guard for forms that block, ability windup/action/recovery, hit reaction, stun and defeat. |
 | Transformation | Human watch activation, alien switching pose, target reveal, and return to human. |
 | Mission interaction | Rescue, carrying, lifting, or interaction when required by the alien's gameplay. |
