@@ -29,7 +29,7 @@ end
 local walk
 local function stopMoving()
 	if walk then
-		walk:Disconnect()
+		game:GetService("RunService"):UnbindFromRenderStep("TestXLR8Movement")
 		walk = nil
 		p:Move(Vector3.zero)
 	end
@@ -52,7 +52,10 @@ local ok, err = pcall(function()
 		assert(seen[kit.moves[slot]:gsub(" ", "")], "No pose for " .. kit.moves[slot])
 	end
 	local direction = Vector3.new(0,0,-1)
-	walk = game:GetService("RunService").PreSimulation:Connect(function() p:Move(direction, false) end)
+	walk = true
+	game:GetService("RunService"):BindToRenderStep("TestXLR8Movement", Enum.RenderPriority.Input.Value+1, function()
+		p:Move(direction, false)
+	end)
 	task.wait(0.68)
 	local f1 = workspace.CurrentCamera.FieldOfView
 	intent("Sprint", true, 0.72)
@@ -62,7 +65,10 @@ local ok, err = pcall(function()
 	local f3 = workspace.CurrentCamera.FieldOfView
 	stopMoving()
 	print("Run, Sprint, Ultra FOV", f1, f2, f3)
-	assert(f1 > 71 and f2 > f1 and f3 > f2, "Check unobstructed movement")
+	if not game:GetService("GuiService").ReducedMotionEnabled then
+		assert(f1 > 71 and f2 > f1 and math.abs(f3-98)<1.5, "Check unobstructed movement and boost FOV")
+	end
+	assert(p.CameraMinZoomDistance == p.CameraMaxZoomDistance, "Zoom unlocked")
 	local started = assert(p:GetAttribute("XLR8UltraAt"), "Ultra Speed did not start")
 	local ready = assert(p:GetAttribute("XLR8UltraReady"), "Missing Ultra Speed cooldown")
 	assert(math.abs(ready - started - 40) < .05, "Expected a 15-second boost and 25-second recharge")

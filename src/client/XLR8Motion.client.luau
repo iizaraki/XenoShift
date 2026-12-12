@@ -4,6 +4,7 @@ local Replicated = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local tracks = require(Replicated:WaitForChild("XLR8Clips"))
 local times = require(Replicated:WaitForChild("HudKits")).XLR8.actionTimes
+local Paths = require(Replicated:WaitForChild("XLR8Paths"))
 local data = tracks.data
 local stride = 6 + #tracks.names * 8
 local read = buffer.readi16
@@ -47,43 +48,56 @@ local function sample(base, i, scale, mirror)
 end
 
 -- Return a zero-based source frame on the shared server timeline.
--- Sample only the strike portion of each hook, with live strides between.
-local function actionFrame(key, age)
+-- Keep a single playing clip across rapid direction changes. The optional
+-- seam blends to a mirrored windup or to the previous 17-frame stride.
+local function actionFrame(key, age, boosted)
 	if key == "PassingStrike" or key == "SkidSweep" then
 		local passing = key == "PassingStrike"
-		local duration = times[passing and 1 or 4]
-		if age >= duration then return end
-		local part = duration / 3
-		local beat = math.floor(age / part)
-		local contact = (beat + 0.5) * part
-		local frame = passing and 10 + (age - contact) * 42 or 19 + (age - contact) * 32
-		if frame >= 2 and frame <= tracks.clips[key].intervals - 2 then
-			return key, frame, beat == 1
+		local slot = passing and 1 or 4
+		if age >= times[slot] then return end
+		local windup, brake = Paths.windows[slot][1], Paths.windows[slot][2]
+		local setup, release = passing and 3 or 7, passing and 18 or 30
+		if age < windup then return key, setup * age / windup end
+		if age >= brake then
+			local recovery = (age - brake) / (times[slot] - brake)
+			return key, release + (tracks.clips[key].intervals - release) * recovery
 		end
-		return "Sprint", age * 60
+		local pass, phase = Paths.phase(slot, age, boosted)
+		local last = pass == Paths.count(slot, boosted)
+		local start = pass == 1 and windup == 0 and 0 or setup
+		local contact = passing and 10 or 19
+		local frame = phase < 0.5 and start + (contact - start) * phase * 2
+			or contact + (release - contact) * (phase * 2 - 1)
+		local mirror = pass % 2 == 0
+		if not last and phase > 0.8 then
+			return key, frame, mirror, (phase - 0.8) * 5, setup
+		end
+		return key, frame, mirror
 	elseif key == "VortexRun" then
 		if age >= times[2] then return end
-		-- Keep the bank through all four laps. Only enter and release once.
-		-- Repeat the matching 17-frame stride, blending its last three frames.
-		local u = age / times[2]
-		local extra = 18 * 17
-		local frame = u * (0.82 + 0.18 * u) * (48 + extra)
+		-- Accelerate through the expanding laps. Save the release for the brake.
+		local stop = Paths.windows[2][2]
+		if age >= stop then return key, 37 + 11 * (age - stop) / (times[2] - stop) end
+		local _, _, u = Paths.phase(2, age, boosted)
+		local extra = (Paths.count(2, boosted) * 1.5 - 1) * 17
+		local frame = u * (0.82 + 0.18 * u) * (37 + extra)
 		if frame < 11 then return key, frame end
 		if frame >= 11 + extra then return key, frame - extra end
 		frame = 11 + (frame - 11) % 17
 		return key, frame, false, math.max(0, (frame - 25) / 3)
 	elseif key == "RedlineRush" then
 		if age >= times[3] then return end
-		if age < 0.65 then return key, age / 0.65 * 13 end
-		local dash = (times[3] - 0.65 - 0.2) / 3
-		local t = age - 0.65
-		if t >= 3 * dash then return key, 37 + (t - 3 * dash) * 40 end
-		local phase = t % dash
-		if phase < 0.2 then return key, 13 + phase * 60 end
-		if phase > dash - 0.18 and t < 2 * dash then
-			return key, 13 - (dash - phase) * 60
-		end
-		return "Sprint", t * 72
+		local start, stop = Paths.windows[3][1], Paths.windows[3][2]
+		if age < start then return key, age / start * 13 end
+		if age >= stop then return key, 37 + 8 * (age - stop) / (times[3] - stop) end
+		-- Two full strides per three-crossing combo, with one launch and brake.
+		-- Source frames 16 and 33 match except for the spinning rollers.
+		local pass, phase = Paths.phase(3, age, boosted)
+		local cycle = (pass - 1 + phase) * 2 / Paths.legs
+		local t = cycle % 1
+		if cycle >= Paths.count(3, boosted) * 2 / Paths.legs - 1 then return key, 16 + 21 * t end
+		local frame = cycle < 1 and 13 + 20 * t or 16 + 17 * t
+		return key, frame, false, math.max(0, (frame - 31) / 2)
 	elseif key == "UltraSpeedEnter" then
 		if age < 0.4 then return key, age / 0.4 * tracks.clips[key].intervals end
 	elseif key == "UltraSpeedExit" or key == "GuardEnter" or key == "GuardExit"
@@ -97,8 +111,9 @@ local function selectClip(p, root, now)
 	if action then
 		local key, stamp = action:match("^(%w+)@([%d%.]+)$")
 		if key and tonumber(stamp) then
-			local clip, frame, mirror, seam = actionFrame(key, math.max(0, now - tonumber(stamp)))
-			if clip then return clip, frame, action, mirror, seam end
+			local clip, frame, mirror, seam, setup = actionFrame(key, math.max(0, now - tonumber(stamp)),
+				p:GetAttribute("XLR8CastUltimate") == true)
+			if clip then return clip, frame, action, mirror, seam, setup end
 		end
 	end
 	if p:GetAttribute("Blocking") then return "GuardHold" end
@@ -110,17 +125,26 @@ local function selectClip(p, root, now)
 end
 
 local function step(p, root, state, now, dt)
-	local key, sourceFrame, token, mirror, seam = selectClip(p, root, now)
+	local key, sourceFrame, token, mirror, seam, setup = selectClip(p, root, now)
 	local clip = tracks.clips[key]
 	if state.key ~= key or state.token ~= token then
-		state.key, state.token, state.elapsed = key, token, 0
+		state.key, state.token, state.elapsed, state.cycle = key, token, 0, 0
 		for _, joint in state.joints do joint.start = joint.bone.Transform end
 		state.body:SetAttribute("PlayingClip", key)
 	end
 	state.elapsed += dt
-	local rate = (key == "Sprint" or key == "Run" or key == "UltraSpeed")
-		and p:GetAttribute("UltimateActive") and 1.2 or 1
-	local frame = sourceFrame or state.elapsed * 60 * rate
+	local rate = 1
+	if key == "UltraSpeed" then
+		-- Keep individual kicks readable even at 600 studs/s. Integrate the
+		-- rate so changing speed mid-run never skips to a different foot.
+		local velocity = root.AssemblyLinearVelocity
+		local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+		rate += math.min(speed / 1200, 0.5)
+	elseif (key == "Sprint" or key == "Run") and p:GetAttribute("UltimateActive") then
+		rate = 1.2
+	end
+	state.cycle += dt * 60 * rate
+	local frame = sourceFrame or state.cycle
 	frame = clip.loop and frame % clip.intervals or math.min(frame, clip.intervals)
 	local index = math.floor(frame)
 	local a = clip.offset + index * stride
@@ -128,7 +152,9 @@ local function step(p, root, state, now, dt)
 	local blend = math.min(1, state.elapsed / (clip.loop and 0.095 or 0.06))
 	for i, joint in state.joints do
 		local rotation = sample(a, i, state.scale, mirror):Lerp(sample(b, i, state.scale, mirror), frame - index)
-		if seam and seam > 0 then
+		if setup then
+			rotation = rotation:Lerp(sample(clip.offset + setup * stride, i, state.scale, not mirror), seam)
+		elseif seam and seam > 0 then
 			local c = a - 17 * stride
 			local nextStride = sample(c, i, state.scale):Lerp(sample(c + stride, i, state.scale), frame - index)
 			rotation = rotation:Lerp(nextStride, seam)

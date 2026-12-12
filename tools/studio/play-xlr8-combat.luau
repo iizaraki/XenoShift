@@ -9,23 +9,57 @@ if Run:IsServer() then
 	reset.Name = "StudioSpeedMarks"
 	local originals = {}
 	for _, npc in workspace.SpeedPractice:GetChildren() do originals[npc] = npc:GetPivot() end
-	local marks = {Vector3.new(0,4.2,0),Vector3.new(8,4.2,-5)}
+	local marks = {Vector3.new(0,4.2,0),Vector3.new(8,4.2,-5),Vector3.new(0,664,0)}
+	local platform = Instance.new("Part")
+	platform.Anchored = true
+	platform.Size = Vector3.new(240,1,1100)
+	platform.Position = Vector3.new(0,660,0)
+	platform.Name = "TestRunway"
+	platform.Parent = workspace
+	local tracker
+	local crossings, turns, hits, previous
+	local connections = {}
+	for npc in originals do
+		table.insert(connections,npc.Humanoid.HealthChanged:Connect(function()
+			if hits then hits[npc.Name] += 1 end
+		end))
+	end
+	reset.Destroying:Once(function()
+		if tracker then tracker:Disconnect() end
+		for _,connection in connections do connection:Disconnect() end
+		platform:Destroy()
+	end)
 	reset.OnServerInvoke = function(p, index)
-		if p ~= player or not marks[index] then return end
+		if p ~= player then return end
+		if index == "results" then return crossings,turns,hits end
+		if not marks[index] then return end
 		local root = player.Character.HumanoidRootPart
 		assert(not root:FindFirstChild("XLR8Drive"))
+		if tracker then tracker:Disconnect() end
+		hits = nil
 		for npc, cf in originals do
-			if npc.Parent then
-				npc.Humanoid.Health = npc.Humanoid.MaxHealth
-				npc:PivotTo(cf)
-			end
+			assert(npc.Parent, "Start a fresh solo session")
+			npc.Humanoid.Health = npc.Humanoid.MaxHealth
+			npc:PivotTo(cf)
 		end
 		root.CFrame = CFrame.new(marks[index])
 		root.AssemblyLinearVelocity = Vector3.zero
 		root.AssemblyAngularVelocity = Vector3.zero
+		crossings, turns, previous = 0, 0, marks[index]
+		local eye = Vector3.new(0,0,-6)
+		-- Measure the real trajectory on the server, independent of phase math.
+		tracker = Run.PostSimulation:Connect(function()
+			if not root:FindFirstChild("XLR8Drive") then return end
+			if not hits then hits = {Anchor=0, Pacer=0, Guard=0, Runner=0} end
+			local current = root.Position
+			if (current.Z < -27) ~= (previous.Z < -27) then crossings += 1 end
+			local a,b = previous-eye,current-eye
+			turns += math.atan2(a.Z*b.X-a.X*b.Z,a.X*b.X+a.Z*b.Z)/(2*math.pi)
+			previous = current
+		end)
 	end
 	reset.Parent = Replicated
-	game.Debris:AddItem(reset,155)
+	game.Debris:AddItem(reset,190)
 	return "Run the same script on Client within 90 seconds"
 end
 local player = game.Players.LocalPlayer
@@ -52,7 +86,7 @@ local function now()
 	return workspace:GetServerTimeNow()
 end
 local kit = require(Replicated.HudKits).XLR8
-local function cast(slot)
+local function cast(slot,boosted)
 	reset(0,0)
 	local flags = {}
 	local peak, duration = 0, kit.actionTimes[slot]
@@ -75,7 +109,13 @@ local function cast(slot)
 		assert(peak > 13 and peak < 21.5, "Orbit did not expand")
 		assert(root.Position.Z > 7 and root.Position.Z <= 15, "Last lap hit scenery")
 	end
-	print("Slot",slot,"end point",root.Position,"peak radius",peak)
+	local crossings,turns,hits = Replicated.StudioSpeedMarks:InvokeServer("results")
+	local target = slot == 4 and "Guard" or slot == 3 and "Anchor" or "Pacer"
+	local expected = (boosted and {9,16,18,11} or {7,12,18,9})[slot]
+	assert(hits[target] == expected, target.." received "..hits[target].." hits, expected "..expected)
+	if slot == 2 then close(turns,expected,.04) end
+	if slot == 3 then assert(crossings == 18, "Expected 18 crossings") end
+	print("Slot",slot,"end point",root.Position,"peak radius",peak,"hits",hits[target])
 end
 assert(player:GetAttribute("UltimateCharge")==0,"Fresh form required")
 local function activate()
@@ -93,38 +133,46 @@ task.wait(.18)
 assert(not root:FindFirstChild("XLR8Drive"),"Retired slot admitted")
 cast(1)
 close(root.Position.Z,-8,1)
-close(health("Pacer"),52,.01)
-close(player:GetAttribute("UltimateCharge"),.68,.001)
-cast(4)
-close(health("Guard"),58,.01)
-close(root.Position.Z,0,.6)
+close(health("Pacer"),48,.01)
+close(player:GetAttribute("UltimateCharge"),.24,.001)
 cast(3)
-close(root.Position.Z,-54,1)
-close(health("Anchor"),44,.01)
+close(root.Position.Z,0,1)
+close(health("Anchor"),30,.01)
+close(player:GetAttribute("UltimateCharge"),.84,.001)
+activate()
+assert(not player:GetAttribute("UltimateActive"),"252 damage should not fill the meter")
+cast(4)
+close(health("Guard"),48,.01)
+close(root.Position.Z,0,.6)
 cast(2)
-close(health("Pacer"),54,.01)
-close(health("Guard"),113.4,.01)
+close(health("Pacer"),48,.01)
+close(health("Guard"),112.8,.01)
 assert((lane.Pacer:GetPivot().Position-Vector3.new(0,4,-6)).Magnitude < 2,"Missing pull")
 assert((lane.Guard:GetPivot().Position-Vector3.new(8,4,-9)).Magnitude < .1,"Guard pulled")
 assert(player:GetAttribute("UltimateCharge")==1)
 activate()
 local expiry = assert(player:GetAttribute("XLR8UltimateEndsAt"))
 assert(player:GetAttribute("UltimateActive") and player:GetAttribute("UltimateCharge")==0)
-close(expiry-now(),29.65,.6)
+close(expiry-now(),44.65,.6)
 close(humanoid.WalkSpeed,48,.01)
-cast(1)
-close(health("Pacer"),18,.01)
+cast(1,true)
+close(health("Pacer"),12,.01)
 assert(player:GetAttribute("UltimateCharge")==0, "Ultimate refilled itself")
-reset(0,0)
-input:FireServer("Ultra",true)
-task.wait(.24)
-assert(reduced or workspace.SpeedEffects:FindFirstChild("MachRing"),"Missing launch ring")
-task.wait(.56)
-local start = assert(player:GetAttribute("XLR8UltraAt"))
-local ready = assert(player:GetAttribute("XLR8UltraReady"))
-close(ready-start,40,.01)
-close(root.Position.Z,-44,2)
-close(humanoid.WalkSpeed,150,.01)
+local function boost(speed, distance)
+	Replicated.StudioSpeedMarks:InvokeServer(3)
+	task.wait(.64)
+	input:FireServer("Ultra",true)
+	task.wait(.24)
+	assert(reduced or workspace.SpeedEffects:FindFirstChild("MachRing"),"Missing launch ring")
+	task.wait(.56)
+	close(root.Position.Z,-distance,3)
+	close(humanoid.WalkSpeed,speed,.01)
+	local started = assert(player:GetAttribute("XLR8UltraAt"))
+	local ready = assert(player:GetAttribute("XLR8UltraReady"))
+	close(ready-started,40,.01)
+	return started, ready
+end
+local start, ready = boost(600,176)
 task.wait(math.max(0,start+14.6-now()))
 assert(player:GetAttribute("XLR8UltraAt")==start)
 task.wait(1)
@@ -133,14 +181,14 @@ close(humanoid.WalkSpeed,48,.01)
 input:FireServer("Ultra",true)
 task.wait(.35)
 assert(not player:GetAttribute("XLR8UltraAt"),"Recharged too early")
-task.wait(math.max(0,expiry+.7-now()))
+cast(2,true)
+close(health("Pacer"),12,.01)
+cast(4,true)
+close(health("Guard"),12,.01)
+task.wait(math.max(0,expiry+.8-now()))
 assert(not player:GetAttribute("UltimateActive") and player:GetAttribute("UltimateCharge")==0)
 close(humanoid.WalkSpeed,36,.01)
 assert(#workspace.SpeedEffects:GetChildren()==0 and not root:FindFirstChild("SpeedRibbon",true), "Stale effect")
 task.wait(math.max(0,ready+.2-now()))
-reset(0,0)
-input:FireServer("Ultra",true)
-task.wait(.7)
-close(root.Position.Z,-33,2)
-close(humanoid.WalkSpeed,112,.01)
-return "Passed four moves, guard, pull, activation, expiry, boost cooldown, VFX and recovery"
+boost(224,66)
+return "Passed physical crossings, hits, pulls, meter gate, stronger forms, expiry, recharge and VFX"

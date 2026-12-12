@@ -18,7 +18,7 @@ local function speed(p, s)
 	local base = boosted and 48 or p:GetAttribute("FormSpeed") or 36
 	local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
 	if h then
-		h.WalkSpeed = s.guard and 10 or s.ultra and (boosted and 150 or 112) or s.sprint and (boosted and 74 or 56) or base
+		h.WalkSpeed = s.guard and 10 or s.ultra and (boosted and kit.ultimateUltraSpeed or kit.ultraSpeed) or s.sprint and (boosted and 74 or 56) or base
 	end
 end
 
@@ -30,7 +30,7 @@ end
 local function attach(p)
 	local function reset()
 		sessions[p] = nil
-		for _, key in {"XLR8Action", "XLR8Sprint", "XLR8UltraAt", "Blocking"} do
+		for _, key in {"XLR8Action", "XLR8CastUltimate", "XLR8Sprint", "XLR8UltraAt", "Blocking"} do
 			p:SetAttribute(key, nil)
 		end
 		if p:GetAttribute("ActiveAlien") == "XLR8" then
@@ -50,6 +50,7 @@ for _, p in Players:GetPlayers() do attach(p) end
 script.Parent:WaitForChild("MoveCooldowns"):WaitForChild("MoveStarted").Event:Connect(function(p, form, slot, ends)
 	if form == "XLR8" and sessions[p] and moves[slot] then
 		local started = ends - kit.actionTimes[slot]
+		p:SetAttribute("XLR8CastUltimate", p:GetAttribute("UltimateActive") == true)
 		p:SetAttribute("XLR8Action", moves[slot] .. "@" .. string.format("%.4f", started))
 		Combat.start(p, slot, started, ends)
 	end

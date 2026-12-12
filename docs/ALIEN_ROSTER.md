@@ -53,7 +53,7 @@ The [normal-form movesets](NORMAL_FORM_MOVESETS.md) define each alien’s base m
 | --- | --- | --- | --- |
 | 1 | Heatblast | Fireball, Flame Burst and Jet Dash. | Transform from human, restore the third-person camera, fight robbery NPCs, and save the reward without damaging other players. |
 | 2 | Four Arms | Four-Hit Rush, Seismic Slam and Heavy Lift for rescue interactions. | Leave Heatblast after using half his charge, spend half the full watch recharge time as a human, then select Four Arms. Verify he starts at 100% Omnitrix charge with his full time limit. Preserve health percentage, validate space for his larger body, and check animations and hit detection. |
-| 3 | XLR8 | Ultra Speed for pursuit, Passing Strike for three targeted passes and Vortex Run for crowd control. | Handle high-speed collisions and camera movement safely, reach objectives, and keep rescue rewards valid without skipping mission stages. |
+| 3 | XLR8 | [Ultra Speed](XLR8_COMBAT.md) for pursuit, Passing Strike for seven targeted passes and Vortex Run for crowd control over 12 widening laps. | Test collision and camera movement at 224 studs/s and 600 studs/s in Ultimate. Reach objectives and earn rescue rewards without skipping mission stages. |
 
 These three rows identify the first prototype tasks. The full kits are in the moveset table. Damage, cooldowns and durations still need playtesting. Starting ownership and unlock costs remain open.
 

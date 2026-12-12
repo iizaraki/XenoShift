@@ -30,7 +30,16 @@ The source is a copy of the project's outline-free [32-bone XLR8](../XLR8.blend)
 
 Use **Run** whenever XLR8 travels normally. **Sprint** is faster and **UltraSpeed** uses its own entry, loop and exit. XLR8 has no walking clip. The [movement rule](../../../../docs/PRODUCTION_PLAN.md) applies across the roster. Hovering characters retain their own movement style.
 
-The table lists source clip lengths. In Play, [XLR8Motion](../../../../src/client/XLR8Motion.client.luau) retimes these in-place poses across the [four numbered attacks](../../../../docs/NORMAL_FORM_MOVESETS.md). The server drives three passes, four widening laps, three straight rushes or three alternating hooks. The respective action windows last 3.6, 6, 4 and 4.5 seconds. The original review video and source library retain Quick Step for reference. Sixteen of the 17 clips are used in Play.
+The table lists source clip lengths. In Play, [XLR8Motion](../../../../src/client/XLR8Motion.client.luau) retimes these in-place poses across the [four numbered attacks](../../../../docs/NORMAL_FORM_MOVESETS.md). The original review video and source library retain Quick Step for reference. Sixteen of the 17 clips are used in Play.
+
+| Slot | Action time | Normal path | Ultimate path |
+| --- | ---: | --- | --- |
+| 1 | 3.6 s | Passing Strike · 7 crossings | Arc Relay · 9 crossings |
+| 2 | 6 s | Vortex Run · 12 widening laps | Ion Cyclone · 16 widening laps |
+| 3 | 4 s | Redline Rush · 18 crossings | Thunder Run · 18 crossings |
+| 4 | 4.5 s | Skid Sweep · 9 alternating hooks | Volt Break · 11 alternating hooks |
+
+In slot 3, XLR8 alternates direction on every crossing. Each of the six combos has three legs. The first goes out, back and out. The next goes back, out and back.
 
 1. Open the Blender action file. Select **XLR8_Rig**, then choose an action in the Action Editor. The file opens on Sprint. The embedded **xlr8_rebuild.py** script regenerates the actions and **xlr8_export.py** exports each one separately.
 2. Rebuild [XLR8Clips](../../../../src/shared/XLR8Clips.luau) by running Blender with `--background XLR8_Actions.blend --python pack_studio.py` from this directory. The [packer](pack_studio.py) reads all 543 samples from the Blender actions and stores hip translations and signed 16-bit quaternions. Keep clips.json in sync with frame counts and loop flags.
@@ -44,8 +53,8 @@ The table lists source clip lengths. In Play, [XLR8Motion](../../../../src/clien
 | Left mouse | Three punch variants, then repeat the jab with 0.38 seconds of extra recovery |
 | Hold F | Guard enter, hold and release |
 | 1–4 | Passing Strike, Vortex Run, Redline Rush and Skid Sweep |
-| R | Ultra Speed launches forward and lasts 15 seconds at 112 studs/s, or 150 in Ultimate. Recharge takes another 25 seconds. |
-| G at full charge | For 30 seconds, the same rig gains an electric aura and the moves become Arc Relay, Ion Cyclone, Thunder Run and Volt Break. |
+| R | Ultra Speed launches forward. Steer at up to 224 studs/s, or 600 in Ultimate. The 15-second boost is followed by a 25-second recharge. |
+| G at full charge | Deal 300 HP of actual damage to fill the meter. Activation gives the same rig an electric aura and the four Ultimate attacks for 45 seconds. |
 
 [Guard in Play](../../../../docs/images/xlr8-guard-in-play.jpg) · [Touch controls](../../../../docs/images/xlr8-mobile-controls.jpg). Guard, Sprint, Punch and Ultra Speed have separate touch targets. Speeds and timing are provisional. The [combat playtest](../../../../docs/XLR8_COMBAT.md) adds server movement, punch contacts, guard checks, practice enemies and local effects.
 

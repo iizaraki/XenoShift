@@ -205,8 +205,8 @@ local function shock(frame, color, power)
 	burst(frame.Position,color,1.25)
 end
 
-local function warnPath(root, frame, slot, pass, extra)
-	local carrier = holder("Unblockable",frame,slot == 3 and 1.35 or 1)
+local function warnPath(root, frame, slot, ultimate, lifetime)
+	local carrier = holder("Unblockable",frame,lifetime+.1)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = {root.Parent,folder}
@@ -215,22 +215,21 @@ local function warnPath(root, frame, slot, pass, extra)
 	local window = Paths.windows[slot]
 	local count = slot == 3 and 9 or 22
 	for i=0,count do
-		local u = (pass-1+i/count)/3
-		local x,z = Paths.offset(slot,window[1]+(window[2]-window[1])*u)
+		local u = (i/count)/Paths.count(slot,ultimate)
+		local x,z = Paths.offset(slot,window[1]+(window[2]-window[1])*u,nil,ultimate)
 		local pos = frame:PointToWorldSpace(Vector3.new(x,0,z))
 		if prev and workspace:Raycast(prev,pos-prev,params) then break end
 		local ground = workspace:Raycast(pos,Vector3.new(0,-7,0),params)
 		if not ground then break end
-		local tangent = prev and (pos-prev).Unit or (slot == 3 and frame.LookVector*(pass==2 and -1 or 1)
-			or frame.RightVector*(pass==2 and -1 or 1))
-		local side = tangent:Cross(Vector3.yAxis) * (Paths.radius[slot]+extra)
+		local tangent = prev and (pos-prev).Unit or (slot == 3 and frame.LookVector or frame.RightVector)
+		local side = tangent:Cross(Vector3.yAxis) * (Paths.radius[slot]+(ultimate and 1.5 or 0))
 		local middle = ground.Position + Vector3.yAxis*.18
 		local a = link(carrier,frame:PointToObjectSpace(middle-side))
 		local b = link(carrier,frame:PointToObjectSpace(middle+side))
 		if left then
 			for _, ends in {{left,a},{right,b}} do
 				local line = beam(carrier,ends[1],ends[2],.2,.15,warning,.1)
-				tween(line,slot == 3 and 1.3 or .98,{Width0=0,Width1=0})
+				tween(line,.42,{Width0=.09,Width1=.09})
 			end
 		end
 		left,right,prev = a,b,pos
@@ -258,14 +257,13 @@ local function cast(root, slot, frame, started, ends, ultimate, range)
 			if live[root] == state and root.Parent then effect() end
 		end)
 	end
+	local count = Paths.count(slot,ultimate)
+	local window = Paths.windows[slot]
+	local beat = (window[2]-window[1])/count
 	if slot >= 3 then
-		for pass=1,3 do
-			local windup = slot == 3 and (pass-1)*1.05 or math.max(0, (pass-1)*1.5-.26)
-			at(windup,function()
-				if state.path then state.path:Destroy() end
-				state.path = warnPath(root,frame,slot,pass,ultimate and 1.5 or 0)
-			end)
-		end
+		-- Reuse a single warning for the whole lane or loop. Rebuilding it
+		-- every 0.19 s would strobe and repeat the same terrain probes.
+		state.path = warnPath(root,frame,slot,ultimate,ends-started)
 	end
 	if not reduced() then
 		if slot == -1 then
@@ -277,40 +275,47 @@ local function cast(root, slot, frame, started, ends, ultimate, range)
 		elseif slot == 1 then
 			local mark = frame*CFrame.new(0,0,-range)
 			ring(mark*CFrame.new(0,-2.5,0)*CFrame.Angles(math.pi/2,0,0),3,4,color,.2,.5)
-			for i=0,2 do
-				at(i*1.2+.28,function() shock(root.CFrame,color,.62) end)
-				at(i*1.2+.6,function()
+			for i=0,count-1 do
+				at(i*beat+.07,function() ring(root.CFrame,1.1,3.8,color,.2,.24) end)
+				at((i+.5)*beat,function()
 					local slash = root.CFrame*CFrame.Angles(0,0,(i%2==0 and 1 or -1)*.7)
-					spiral(slash,3+i*.55,.45,ice,.32,i)
+					spiral(slash,i == count-1 and 4.6 or 3,.45,ice,.22,i)
 					bolt(slash:PointToWorldSpace(Vector3.new(-4,0,0)),slash:PointToWorldSpace(Vector3.new(4,0,0)),color,1)
 				end)
 			end
 		elseif slot == 3 then
-			for i=0,2 do
-				at(.13+i*1.05,function() ring(root.CFrame,3.8,.6,warning,.14,.38) end)
-				at(.67+i*1.05,function() shock(root.CFrame,color,1) end)
+			ring(root.CFrame,3.8,.6,warning,.14,window[1])
+			for i=0,count-1 do
+				at(window[1]+i*beat,function()
+					local cf = frame*CFrame.new(0,0,i%2 == 0 and 0 or -54)
+					if i%Paths.legs == 0 then
+						shock(cf,color,.87)
+					else
+						ring(cf,1.2,4.6,ice,.21,.23)
+					end
+				end)
 			end
 		end
 		local prior, lastArc, lastWind = root.Position, -1, -1
 		task.spawn(function()
 			while live[root] == state and root.Parent and not reduced() do
 				local age = workspace:GetServerTimeNow()-started
-				local pass, _, u = Paths.phase(slot,age)
+				local pass, _, u = Paths.phase(slot,age,ultimate)
 				local cf = root.CFrame
 				if age-lastWind > (compact and .19 or .135) then
 					lastWind = age
 					if slot == 2 then
 						local r = Paths.vortexRadius(u,range)
-						spiral(eye,r,2+5*u,pass%2==0 and ice or color,.54,-u*8*math.pi)
-						spiral(eye,r*.66,3+5*u,blue,.49,math.pi-u*8*math.pi)
+						spiral(eye,r,2+5*u,pass%2==0 and ice or color,.54,-u*count*2*math.pi)
+						spiral(eye,r*.66,3+5*u,blue,.49,math.pi-u*count*2*math.pi)
 						if pass ~= state.pass then
 							state.pass = pass
 							ring(eye*CFrame.Angles(math.pi/2,0,0),r-2,r+Paths.radius[2]+(ultimate and 1.5 or 0),color,.28,.82)
 							bolt(eye.Position+Vector3.yAxis*7,cf.Position,ice,1.2)
 						end
 					elseif slot == 4 then
-						spiral(cf*CFrame.new(0,-2.2,0),4.4,.8,pass==2 and blue or color,.35,pass*math.pi)
-					elseif slot == 3 and age > .65 then
+						spiral(cf*CFrame.new(0,-2.2,0),4.4,.8,pass%2==0 and blue or color,.35,pass*math.pi)
+					elseif slot == 3 and age > window[1] then
 						ring(cf,1.4,5,color,.18,.34)
 					end
 				end
@@ -326,10 +331,21 @@ local function cast(root, slot, frame, started, ends, ultimate, range)
 	task.delay(math.max(0,ends-workspace:GetServerTimeNow())+.1,clearCast,root,started)
 end
 
+-- Replace the prior readout on rapid repeat hits to keep the lane legible.
+local readouts = {}
 local function contact(root, position, damage, guard)
+	local prior = readouts[root]
+	if prior and prior.anchor.Parent then
+		if not guard and not prior.guard and time()-prior.at < .34 then damage += prior.damage end
+		prior.anchor:Destroy()
+	end
 	local color = guard and cyan or warning
 	burst(position, color, guard and .74 or 1.1)
 	local anchor = holder("HitReadout",CFrame.new(position),.69)
+	readouts[root] = {anchor=anchor,guard=guard,damage=damage,at=time()}
+	anchor.Destroying:Once(function()
+		if readouts[root] and readouts[root].anchor == anchor then readouts[root] = nil end
+	end)
 	local gui = Instance.new("BillboardGui")
 	gui.Size = UDim2.fromOffset(106,38)
 	gui.StudsOffsetWorldSpace = Vector3.new(1.65,1.4,0)
@@ -425,9 +441,9 @@ local function watch(player)
 				local near = (workspace.CurrentCamera.CFrame.Position-cf.Position).Magnitude < 185
 				if near and not reduced() then
 					local delta = cf.Position-last
-					if delta.Magnitude > 1 and delta.Magnitude < 35 then
+					if delta.Magnitude > 1 and delta.Magnitude < 110 then
 						local wing = cf.RightVector*side*.92
-						bolt(cf.Position+wing,last+wing-Vector3.yAxis*1.2,color,ultimate and 1.45 or 1)
+						bolt(cf.Position+wing,cf.Position-delta.Unit*math.min(delta.Magnitude,24)+wing-Vector3.yAxis*1.2,color,ultimate and 1.45 or 1)
 						if ultra and (cf.Position-lastRing).Magnitude >= (compact and 18 or 12) then
 							local plane = CFrame.lookAt(cf.Position,cf.Position+delta)
 							ring(plane,1.45,ultimate and 6 or 4.8,side==1 and ice or cyan,.19,.32)
@@ -438,7 +454,7 @@ local function watch(player)
 					end
 				end
 				last,side = cf.Position,-side
-				task.wait(near and (compact and .125 or .083) or .35)
+				task.wait(near and (compact and .09 or .055) or .35)
 			end
 			if boosts[player] == state then clearBoost(player) end
 		end)

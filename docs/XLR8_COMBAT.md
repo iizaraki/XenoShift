@@ -1,33 +1,35 @@
 # XLR8 combat playtest
 
-Open XenoShift place **111745467845008**, Team Create checkpoint **62**. Press Play and select XLR8, the third symbol on page one. Face Civic Exchange from spawn. Press **3** to hit the two orange targets in the center lane. Wait until the rush ends, then press **G** or tap **Activate** when the lower meter is full.
+Open XenoShift place **111745467845008**, Team Create checkpoint **65**. Press Play and select XLR8, the third symbol on page one. Face Civic Exchange from spawn. Try **3** down the center lane. If both orange targets take all 18 hits, that earns 180 of the 300 damage needed for Ultimate. Follow up with **4** and **2**. Press **G** or tap **Activate** when the lower meter is full and the current attack has ended.
 
 ## Controls
 
 The four numbered slots share cooldowns with their Ultimate versions. Each clock starts when the server accepts a cast. One attack runs at a time. The damage columns show the total for a single unguarded target hit on every pass, before capping damage to remaining health.
 
-| Key | Normal | Ultimate | Duration | Cooldown | Damage | Ultimate damage |
+| Key | Normal | Ultimate | Duration | Cooldown | Passes, normal / Ultimate | Damage, normal / Ultimate |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | Passing Strike | Arc Relay | 3.6 s | 10 s | 68 | 102 |
-| 2 | Vortex Run | Ion Cyclone | 6 s | 16 s | 66 | 99 |
-| 3 | Redline Rush | Thunder Run | 4 s | 14 s | 76 | 114 |
-| 4 | Skid Sweep | Volt Break | 4.5 s | 13 s | 62 | 93 |
+| 1 | Passing Strike | Arc Relay | 3.6 s | 10 s | 7 / 9 | 72 / 108 |
+| 2 | Vortex Run | Ion Cyclone | 6 s | 16 s | 12 / 16 | 72 / 108 |
+| 3 | Redline Rush | Thunder Run | 4 s | 14 s | 18 / 18 | 90 / 135 |
+| 4 | Skid Sweep | Volt Break | 4.5 s | 13 s | 9 / 11 | 72 / 108 |
 
-- **Passing Strike** favors a nearby visible enemy ahead within 28 studs, or 38 during Ultimate. The three passes deal 16, 20 and 32 damage, then leave XLR8 facing the mark from four studs away. The route can follow a sidestep of up to ten studs. If no target qualifies, XLR8 crosses a point 17 studs ahead. Only actual contacts deal damage.
-- **Vortex Run** makes four laps around a point six studs ahead. The radius grows from six to 20 studs in clear space. The server checks for obstacles and shrinks the outer lap when necessary. Enemies inside the vortex take up to one hit per lap. Guard resists the pull.
-- **Redline Rush** shows a lane warning for 0.65 seconds, crosses 54 studs, doubles back and surges forward again. It bypasses guard.
-- **Skid Sweep** passes right, left and right around a tight loop and returns to the starting point. The amber path warns of each guard bypass.
+- **Passing Strike** favors a nearby visible enemy ahead within 28 studs, or 38 during Ultimate. XLR8 cuts across the target from alternating sides. A heavier final hit leaves him facing the mark from four studs away. The route can follow a sidestep of up to ten studs. If no target qualifies, XLR8 crosses a point 17 studs ahead. Only actual contacts deal damage.
+- **Vortex Run** makes 12 laps normally and 16 during Ultimate around a point six studs ahead. The radius grows from six to 20 studs in clear space. The server checks for obstacles and shrinks the outer lap when necessary. Enemies inside the vortex take up to one hit per lap. Guard resists the pull.
+- **Redline Rush** shows an amber warning for 0.36 seconds, then covers the 54-stud lane 18 times in 3.48 seconds. Each three-leg combo starts where the last one finished. Six combos cover 972 studs and return XLR8 to his starting point. Both forms bypass guard.
+- **Skid Sweep** carves nine alternating hooks in normal form or 11 in Ultimate. The amber warning stays visible across all the guard-bypassing passes.
 - **Click** for a three-animation punch sequence with recovery after the fourth punch. Hold **F** to guard or **Shift** to sprint. Touch has separate Punch, Guard and Sprint buttons. Quick Step is archived and slot 5 is disabled for XLR8.
 
 ### Ultra Speed
 
-Press **R** or tap **Ultra Speed** on the ground. The initial launch travels up to 33 studs in the facing direction, then steering returns. Run speed rises to 112 studs per second. The 15 seconds include the launch. The green strip drains while active, then a dark mask clears over the next 25 seconds. The next launch is available 40 seconds after the first. Other moves remain available after the 0.4-second launch.
+Press **R** or tap **Ultra Speed** on the ground. The initial launch travels up to 66 studs in the facing direction, then steering returns. Run speed rises to 224 studs per second. The 15 seconds include the launch. The green strip drains while active, then a dark mask clears over the next 25 seconds. The next launch is available 40 seconds after the first. Other moves remain available after the 0.4-second launch.
+
+The camera stays locked at 12 studs. Actual movement widens the vertical field of view from 70° at rest to 98° at full speed and 106° during the Ultimate boost. Braking narrows the view. Reduced Motion keeps the camera at 70°. The steering controller checks ahead before a wall, using a longer braking distance at higher speeds.
 
 ### Ultimate
 
-Each point of actual health removed adds 1% to the meter. Misses, overkill and blocked punches add nothing. The blue target guards and takes 10% damage from attacks 1–2 and full damage from 3–4. The four practice targets have 120 HP each. They reset nine seconds after taking damage or respawn three seconds after defeat. They do not fight back.
+XLR8 needs 300 points of actual health loss to fill the meter. Other forms keep the previous 100-point threshold. Misses, overkill and blocked punches add nothing. The blue target guards and takes 10% damage from attacks 1–2 and full damage from 3–4. The four practice targets have 120 HP each. They reset nine seconds after taking damage or respawn three seconds after defeat. They do not fight back.
 
-At full charge, press **G** or tap **Activate** after the current action. The meter counts down for 30 seconds. The mounted rig gains an electrical aura. Damage increases by 50%, attack radii grow by 1.5 studs, run and sprint speeds rise from 36 and 56 to 48 and 74, and Ultra Speed reaches 150 with a 44-stud launch. The watch keeps draining and the special stays on its existing cooldown. The server blocks further charge gain until Ultimate ends. Leaving XLR8 or dying clears the effect.
+At full charge, press **G** or tap **Activate** after the current action. The meter counts down for 45 seconds. The mounted rig gains an electrical aura. Damage increases by 50%, attack radii grow by 1.5 studs, run and sprint speeds rise from 36 and 56 to 48 and 74, and Ultra Speed reaches 600 with a 176-stud launch. The watch keeps draining and the special stays on its existing cooldown. The server blocks further charge gain until Ultimate ends. Leaving XLR8 or dying clears the effect.
 
 ## Implementation
 
@@ -40,7 +42,7 @@ Tag the top-level NPC model `XenoEnemy` on the server. It must have a living Hum
 ## Repeatable checks
 
 - Run `luau tools/tests/XLR8Paths.test.luau` from the repo root. Build the [Rojo manifest](../tools/studio/transformations.project.json) for the runtime scripts.
-- In a fresh solo Studio Play session, confirm XLR8 and leave the character still. Run [play-xlr8-combat.luau](../tools/studio/play-xlr8-combat.luau) on Server, then the same file on Client within 90 seconds. The test takes about 70 seconds. The temporary helper resets the tester and practice targets between casts. Stop Play afterward.
+- In a fresh solo Studio Play session, confirm XLR8 and leave the character still. Run [play-xlr8-combat.luau](../tools/studio/play-xlr8-combat.luau) on Server, then the same file on Client within 90 seconds. The test takes about 75 seconds. The temporary helper resets the tester and practice targets between casts. It samples the server position, counts crossings and laps and adds an empty platform for boost checks. Stop Play afterward.
 - In a separate session, use [play-xlr8.luau](../tools/studio/play-xlr8.luau) on a clear, level platform to check the 16 active clips, recovery and field of view.
-- Checkpoint 62 passed both solo scripts. The plaza orbit reached a 15.8-stud radius without hitting a lantern. A wall interrupted Passing Strike without damaging the enemy behind it. A five-stud sidestep still let the combo land. A resistant boss gained one stagger point. Simulated Galaxy A06 touch controls activated Ultimate and Ultra Speed. Death during a boosted attack cleared the drive, HUD and effects.
+- The server test measured 18 crossings and 18 hits on a center-lane target, 12 and 16 complete orbits, seven and nine targeted passes and nine and 11 sweeps. It rejected activation at 252 damage (84%), spent a full meter and verified expiry, recharge and effect cleanup.
 - MCP captured the HUD over a dark viewport. Verify the visual contrast of the rings and arcs in the city, then test motion and hits with two players and on a physical phone.

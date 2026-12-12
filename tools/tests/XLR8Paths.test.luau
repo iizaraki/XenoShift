@@ -1,54 +1,72 @@
 -- From repo root, luau tools/tests/XLR8Paths.test.luau
 local paths = require("../../src/shared/XLR8Paths")
+
+local function close(a,b)
+	assert(math.abs(a-b)<.001, tostring(a).." expected "..tostring(b))
+end
 local function point(slot,t,x,z,range,ultimate)
 	local a,b=paths.offset(slot,t,range,ultimate)
-	assert(math.abs(a-x) < .001 and math.abs(b-z) < .001, "slot " .. slot .. " at " .. t)
+	close(a,x)
+	close(b,z)
 end
 
-for _,slot in {-1,1,2,3,4} do
-	point(slot,-1,0,0)
-	point(slot,0,0,0)
-	local prevX,prevZ=0,0
-	local seen = {}
-	for sample=1,720 do
-		local t=sample/120
-		local x,z=paths.offset(slot,t,slot==1 and 38 or nil,true)
-		assert((x-prevX)^2+(z-prevZ)^2 <= (165/120)^2, "path exceeds drive limit")
-		local pass,phase,u=paths.phase(slot,t)
-		assert(phase>=0 and phase<=1)
-		seen[pass]=true
-		if slot==2 then
-			local r = math.sqrt(x*x+(z+6)^2)
-			assert(math.abs(r-(6+14*u))<.001)
-			assert(r+.001>=math.sqrt(prevX^2+(prevZ+6)^2))
+for _,ult in {false,true} do
+	local counts = ult and {9,16,18,11} or {7,12,18,9}
+	for slot,n in counts do
+		assert(paths.count(slot,ult)==n)
+		local w=paths.windows[slot]
+		local beat=(w[2]-w[1])/n
+		local sum=0
+		for i=1,n do
+			local t=w[1]+beat*(i-.5)
+			local pass,phase=paths.phase(slot,t,ult)
+			assert(pass==i)
+			close(phase,.5)
+			sum+=paths.hitDamage(slot,i,ult)
+			local finish=w[1]+beat*i
+			if slot==1 then
+				for _,d in {3,12,17,28,38} do point(slot,t,0,-d,d,ult) end
+			elseif slot==2 then
+				point(slot,finish,0,14*i/n,nil,ult)
+				point(slot,finish,0,10*i/n,16,ult)
+			elseif slot==3 then
+				point(slot,t,0,-27,nil,ult)
+				point(slot,finish,0,i%2==1 and -54 or 0,nil,ult)
+			else
+				point(slot,t,0,-18,nil,ult)
+				point(slot,finish,0,0,nil,ult)
+			end
 		end
-		prevX,prevZ=x,z
+		assert(sum==(slot==3 and 90 or 72)*(ult and 1.5 or 1))
 	end
-	assert(#seen==(slot==-1 and 1 or slot==2 and 4 or 3))
+	for _,slot in {-1,1,2,3,4} do
+		local d=slot==1 and (ult and 38 or 28) or nil
+		point(slot,-1,0,0,d,ult)
+		point(slot,0,0,0,d,ult)
+		local prevX,prevZ,turns,crossings=0,0,0,0
+		local peak=0
+		for sample=1,1440 do
+			local t=sample/240
+			local x,z=paths.offset(slot,t,d,ult)
+			local speed=math.sqrt((x-prevX)^2+(z-prevZ)^2)*240
+			peak=math.max(peak,speed)
+			assert(speed <= (slot==-1 and 720 or 490),"Drive limit, slot "..slot)
+			if slot==2 then
+				local r=math.sqrt(x*x+(z+6)^2)
+				assert(r+.001>=math.sqrt(prevX^2+(prevZ+6)^2))
+				turns+=math.atan2((prevZ+6)*x-prevX*(z+6),prevX*x+(prevZ+6)*(z+6))/(2*math.pi)
+			elseif slot==3 and (z < -27) ~= (prevZ < -27) then crossings+=1 end
+			prevX,prevZ=x,z
+		end
+		if slot==2 then close(turns,counts[2]) end
+		if slot==3 then assert(crossings==18) end
+		print(ult and "Ultimate" or "Base",slot,"peak studs/s",math.round(peak))
+	end
+	point(-1,.4,0,ult and -176 or -66,nil,ult)
+	point(1,3.6,0,-8,12,ult)
 end
-point(-1,.4,0,-33)
-point(-1,.4,0,-44,nil,true)
-for _,range in {3,12,17,28,38} do
-	for _,t in {.6,1.8,3} do point(1,t,0,-range,range) end
-	point(1,3.6,0,4-range,range)
-end
-for lap=1,4 do
-	point(2,lap*1.45,0,lap*3.5)
-	point(2,lap*1.45,0,lap*2.5,16)
-end
-point(3,.65,0,0)
-point(3,1.7,0,-54)
-point(3,2.75,0,0)
-point(3,4,0,-54)
-for _,t in {.75,2.25,3.75} do point(4,t,0,-18) end
-point(4,4.5,0,0)
 for slot=0,4 do
 	assert(paths.damage(30,false,slot)==30)
 	assert(paths.damage(30,true,slot)==(slot==0 and 0 or slot>=3 and 30 or 3))
 end
-for i,total in {68,66,76,62} do
-	local sum=0
-	for _,amount in paths.damageByPass[i] do sum+=amount end
-	assert(sum==total)
-end
-print("Passed launch, three targeted crossings, four expanding laps, rush and hooks, damage, speed and guard checks")
+print("Passed both forms, all crossings, speed limits, damage, guard and bypass")

@@ -33,12 +33,12 @@ Provisional normal speeds in studs per second come from [TransformationRules](..
 
 | Form | Run | Sprint | Ultra Speed |
 | --- | ---: | ---: | ---: |
-| Normal | 36 | 56 | 112 |
-| Ultimate | 48 | 74 | 150 |
+| Normal | 36 | 56 | 224 |
+| Ultimate | 48 | 74 | 600 |
 
-Press **R** or tap **Ultra Speed** for a forward launch and 15 seconds of boosted movement. The 25-second recharge starts when the boost ends.
+Press **R** or tap **Ultra Speed** to launch forward. Steer during the 15-second boost. The 25-second recharge starts when the boost ends. Speeds above are in studs per second.
 
-Deal 100 points of actual damage to fill the lower meter. After the current move ends, press **G** or tap **Activate**. For 30 seconds the mounted rig carries an electric aura and the four attacks become Arc Relay, Ion Cyclone, Thunder Run and Volt Break. Slot cooldowns carry over. The watch keeps draining independently. See the [XLR8 combat playtest](XLR8_COMBAT.md) for the practice lane and timing checks.
+Deal 300 points of actual damage as XLR8 to fill the lower meter. After the current move ends, press **G** or tap **Activate**. For 45 seconds the mounted rig carries an electric aura and the four attacks become Arc Relay, Ion Cyclone, Thunder Run and Volt Break. Slot cooldowns carry over. The watch keeps draining independently. See the [XLR8 combat playtest](XLR8_COMBAT.md) for the practice lane and timing checks.
 
 ### Reveal
 
@@ -46,7 +46,7 @@ A client-only anchored copy grows or shrinks around the feet while the server-co
 
 ## Camera and Play checks
 
-The human camera locks at 12 studs. Each form locks at the larger of 12 studs and 1.6 times its height including hover clearance. The player can orbit. Walls can still push the camera closer temporarily. Speed changes the vertical field of view from 70° at rest up to 86° at 72 studs per second. The effect uses horizontal velocity, eases out when braking and respects reduced motion.
+The human camera locks at 12 studs. Each form locks at the larger of 12 studs and 1.6 times its height including hover clearance. The player can orbit. Walls can still push the camera closer temporarily. Speed changes the vertical field of view from 70° at rest to 86° at 72 studs per second. During Ultra Speed the lens opens further to 98° at 224 studs per second and 106° at 600 in Ultimate. XLR8 keeps the same 12-stud zoom lock throughout. The effect uses horizontal velocity, eases out when braking and respects reduced motion.
 
 Way Big’s parked 70-stud template stays intact. The server scales a fresh clone to [300 studs](images/way-big-normal-in-play.jpg) and checks an open vertical lane and the upper body. With full charge, G or the mobile activation button scales him to 500 studs for the remaining watch time. A blocked upgrade preserves the original body and charge. This tests size only. New Ultimate attacks, giant collision and damage resolution remain open. The lower body can overlap scenery and distant blocks may still be streaming when the camera pulls back.
 

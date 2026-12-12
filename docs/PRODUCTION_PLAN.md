@@ -55,6 +55,8 @@ A successful block stops all damage from a normal punch. A blockable ability dea
 
 A standard alien has five base moves and a separate special ability. [XLR8](XLR8_COMBAT.md) has four base moves. Way Big has three, with no normal punches or guard. The last two numbered moves in each kit bypass guard. Ultimate form has four stronger moves, two of them unblockable, and boosts the special ability.
 
+The Ultimate meter fills as enemies lose health. XLR8 needs 300 HP of actual damage for a 45-second Ultimate. The threshold for the other forms stays at 100 HP. XLR8’s Ultra Speed reaches 224 studs/s normally and 600 studs/s in Ultimate. Both versions run for 15 seconds before a 25-second recharge.
+
 Normal punches are separate from those moves. Each alien that can punch has three punch animations, an alien-specific attack speed and a short recovery after four punches. Most aliens guard with both hands in front and have their own guard animation.
 
 The [normal-form moveset table](NORMAL_FORM_MOVESETS.md) records every kit, its impact weight and counterplay for boss fights and future PvP.

@@ -4,6 +4,7 @@ type Kit = {
 	index: number, level: number, special: string, color: Color3, moves: {string},
 	cooldowns: {number}, actionTimes: {number}, ultimateMoves: {string}?,
 	ultraDuration: number?, ultraRecharge: number?, ultimateDuration: number?,
+	ultraSpeed: number?, ultimateUltraSpeed: number?, damageForFull: number?,
 }
 local kits: {[string]: Kit} = {
 	["Heatblast"] = { index = 1, level = 1, special = "Fire Surf", color = Color3.fromHex("FF9C27"), moves = { "Fireball", "Flame Burst", "Jet Dash", "Flame Pillar", "Firebreak" },
@@ -14,7 +15,8 @@ local kits: {[string]: Kit} = {
 		moves = { "Passing Strike", "Vortex Run", "Redline Rush", "Skid Sweep" },
 		ultimateMoves = { "Arc Relay", "Ion Cyclone", "Thunder Run", "Volt Break" },
 		cooldowns = { 10, 16, 14, 13 }, actionTimes = { 3.6, 6, 4, 4.5 },
-		ultraDuration = 15, ultraRecharge = 25, ultimateDuration = 30 },
+		ultraDuration = 15, ultraRecharge = 25, ultimateDuration = 45,
+		ultraSpeed = 224, ultimateUltraSpeed = 600, damageForFull = 300 },
 	["Diamondhead"] = { index = 4, level = 8, special = "Crystal Architect", color = Color3.fromHex("48F8C3"), moves = { "Shard Volley", "Blade Sweep", "Ricochet Shard", "Fault Spire", "Crystal Vise" },
 		cooldowns = { 4, 5, 7, 12, 16 }, actionTimes = { 0.5, 0.55, 0.55, 0.9, 1.1 } },
 	["Cannonbolt"] = { index = 5, level = 11, special = "Roll Up", color = Color3.fromHex("FFD44B"), moves = { "Bank Shot", "Shell Hop", "Brake Spin", "Wrecking Run", "Drop Ball" },

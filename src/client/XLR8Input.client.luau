@@ -141,3 +141,61 @@ p:GetAttributeChangedSignal("ActiveAlien"):Connect(update)
 menu:GetPropertyChangedSignal("Visible"):Connect(update)
 Input:GetPropertyChangedSignal("PreferredInput"):Connect(update)
 update()
+
+-- Steering resumes after the server-owned blast. At 600 studs/s a single
+-- frame can cross a whole sidewalk. Brake against a swept body-sized box
+-- before contact so the character cannot ricochet off a thin wall.
+local Run = game:GetService("RunService")
+local flat = Vector3.new(1,0,1)
+local clearance = Vector3.new(2.7,3.7,2.7)
+local ray = RaycastParams.new()
+ray.RespectCanCollide = true
+ray.IgnoreWater = true
+local lastRoot
+local steering = false
+Run.PreSimulation:Connect(function(dt)
+	local started = p:GetAttribute("XLR8UltraAt")
+	if dt <= 0 or (not started and not steering) then return end
+	local c = p.Character
+	local h = c and c:FindFirstChildOfClass("Humanoid")
+	local root = h and h.RootPart
+	if not root or h.Health <= 0 or h.Sit or root.Anchored or root:FindFirstChild("XLR8Drive")
+		or p:GetAttribute("ActiveAlien") ~= "XLR8" then
+		steering = false
+		return
+	end
+	if started and workspace:GetServerTimeNow() < started+.42 then return end
+	if root ~= lastRoot then
+		ray.FilterDescendantsInstances = {c}
+		lastRoot = root
+	end
+	local v = root.AssemblyLinearVelocity
+	local horizontal = v*flat
+	local target = h.MoveDirection*flat*h.WalkSpeed
+	if not started or p:GetAttribute("Blocking") then
+		steering = false
+		if horizontal.Magnitude > h.WalkSpeed then
+			root.AssemblyLinearVelocity = target + Vector3.yAxis*v.Y
+		end
+		return
+	end
+	steering = true
+	local moving = target.Magnitude > .01
+	local intended = horizontal:Lerp(target,1-math.exp(-dt*(moving and 22 or 39)))
+	if intended.Magnitude > 1 then
+		local step = intended*dt
+		local cushion = math.max(.065,dt*1.5)
+		local sweep = step.Unit*(intended.Magnitude*cushion + 3)
+		local hit = workspace:Blockcast(CFrame.new(root.Position),clearance,sweep,ray)
+		if hit and hit.Normal.Y < .55 then
+			local free = math.max(0,hit.Distance-2)
+			intended = step.Unit*math.min(intended.Magnitude,free/cushion)
+			-- Suppress the Humanoid's own push into the wall for this frame.
+			-- The next input sample can immediately turn away.
+			if free < 1 then h:Move(Vector3.zero,false) end
+		end
+	else
+		intended = Vector3.zero
+	end
+	root.AssemblyLinearVelocity = intended + Vector3.yAxis*v.Y
+end)
