@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The [Omnitrix selector](OMNITRIX_UI.md) is ready for review in Figma. PC, landscape phone and portrait phone each have a watch HUD and two pages of ten aliens. The next UI task is to import the watch through Framewisp and check the resulting controls in Studio before wiring transformations. The prototype is separate from the live place and does not change roster progression.
+Studio checkpoint **35** includes the [PC watch HUD](OMNITRIX_UI.md#studio-watch-checkpoint) from Framewisp. Its image loaded, the Bangers nameplate fit and a mouse click reached the button in Play. The earlier portrait page 2 import is preserved and disabled. Next, transfer the two PC menu frames and connect the watch to the selection wheel. The full selector remains a Figma prototype.
 
 Studio checkpoint **32** contains the [10,000 × 10,000-stud city](CITY.md) with 99 dispersed skyscrapers, 88 whole-lot complexes and a visible 40-stud boundary. Times Square now spans two blocks east of spawn. The 24-minute day and night cycle fades the lamps, sign lighting and office windows at dusk and dawn. See the [Studio guide](CITY.md#rebuild-and-test) for the build order and test scripts. All 20 display rigs are stored in `ServerStorage.ParkedAlienRoster`. The next playable encounter is the Heatblast robbery in Meridian Bank. [PC and mobile simulation tests](CITY_PERFORMANCE.md) cover the optimized window lighting. Physical phone performance remains to be measured before release.
 
