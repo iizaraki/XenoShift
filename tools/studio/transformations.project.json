@@ -1,0 +1,45 @@
+{
+  "name": "XenoShiftTransformations",
+  "tree": {
+    "$className": "Folder",
+    "ServerScriptService": {
+      "$className": "Folder",
+      "TransformationAudio": {
+        "$path": "../../src/server/TransformationAudio.luau"
+      },
+      "RosterVisual": {
+        "$path": "../../src/server/RosterVisual.luau"
+      },
+      "TransformationRules": {
+        "$path": "../../src/server/TransformationRules.luau"
+      },
+      "Transformations": {
+        "$path": "../../src/server/Transformations.server.luau"
+      },
+      "HudCharge": {
+        "$path": "../../src/server/HudCharge.luau"
+      },
+      "MoveCooldowns": {
+        "$path": "../../src/server/MoveCooldowns.server.luau"
+      }
+    },
+    "StarterPlayerScripts": {
+      "$className": "Folder",
+      "TransformationEffects": {
+        "$path": "../../src/client/TransformationEffects.client.luau"
+      },
+      "CombatHud": {
+        "$path": "../../src/client/CombatHud.client.luau"
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "Folder",
+      "SelectorController": {
+        "$path": "../../src/shared/SelectorController.luau"
+      },
+      "HudKits": {
+        "$path": "../../src/shared/HudKits.luau"
+      }
+    }
+  }
+}

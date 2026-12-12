@@ -4,7 +4,7 @@ At [city checkpoint 32](CITY.md), the 20 display rigs are parked in `ServerStora
 
 ## Heights and materials
 
-The city’s buildings are about 100 studs tall. From the ground to his crest, Way Big is exactly 70 studs, leaving 30 studs to a representative roof. The 5.29-stud R15 avatar sets street scale. XLR8 stands slightly taller than the avatar at 5.5 studs. Four Arms stands almost twice as tall at 10. Humungousaur (18) and Gravattack (15) are the largest ground forms after Way Big. These are normal-form gameplay sizes. Height includes visible crests and wings in the import pose. Hover clearance is measured separately from the lowest visible point to the baseplate. Collision, camera clearance and melee reach still need to be tuned on a playable character.
+The city’s buildings are about 100 studs tall. The parked Way Big template is 70 studs. At reveal, the server scales his clone to 300 studs from ground to crest and to 500 studs at full Ultimate activation. The 5.29-stud R15 avatar sets street scale. XLR8 stands slightly taller than the avatar at 5.5 studs. Four Arms stands almost twice as tall at 10. Humungousaur (18) and Gravattack (15) are the largest ground forms after Way Big. These are normal-form gameplay sizes. Height includes visible crests and wings in the import pose. Hover clearance is measured separately from the lowest visible point to the baseplate. Collision, camera clearance and melee reach still need to be tuned on a playable character.
 
 | Slot | Alien | Height (studs) | Hover (studs) | Solid-color meshes | Painted meshes | Base-color image ID |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
@@ -25,7 +25,7 @@ The city’s buildings are about 100 studs tall. From the ground to his crest, W
 | 15 | Feedback | 7.0 | 0 | 88 | 0 | — |
 | 16 | Gravattack | 15.0 | 0 | 244 | 0 | — |
 | 17 | Clockwork | 9.0 | 0 | 80 | 0 | — |
-| 18 | Way Big | 70.0 | 0 | 123 | 0 | — |
+| 18 | Way Big (parked source, 300/500 in Play) | 70.0 | 0 | 123 | 0 | — |
 | 19 | Atomix | 11.0 | 0 | 107 | 6 | `139048433205746` |
 | 20 | Alien X | 8.0 | 1.35 | 5 | 6 | `115560434399138` |
 
