@@ -4,9 +4,11 @@ Open XenoShift place `111745467845008`, Studio checkpoint **32**. Press **Play**
 
 ![Battery State and the surrounding avenues, seen from the northwest](images/city-skyline.jpg)
 
-## Times Square and the surrounding blocks
+## Xeno Square and the surrounding blocks
 
-From spawn, walk **east along +X across Meridian Avenue**. Look for the red steps and the tower with a luminous ball. The X in the pavement marks the center at (278, 0). Continue east across the next avenue to the Orpheum and the arcade. Search for `Workspace.XenoShiftCity.Times Square` in Explorer.
+[Team Create checkpoint 53](images/xeno-square.jpg) updates the tower and the red steps. Run [rename-xeno-square.luau](../tools/studio/rename-xeno-square.luau) once on older built cities. Fresh builds already use the new name.
+
+From spawn, walk **east along +X across Meridian Avenue**. Look for the red steps and the tower with a luminous ball. The X in the pavement marks the center at (278, 0). Continue east across the next avenue to the Orpheum and the arcade. Search for `Workspace.XenoShiftCity.Xeno Square` in Explorer.
 
 ![The two pedestrian plazas, red steps, theaters and nearby streets](images/city-square-day.jpg)
 
@@ -18,7 +20,7 @@ Clearing six standard buildings opened up a 192 × 212-stud main plaza and a 122
 
 Press **Play**. Each new server begins at 5 PM. A full day lasts 24 real minutes. The sun moves continuously, and the streetlights, plaza floodlights, building windows and light cast by the theater signs brighten from about 5 PM to 6:30 PM. At dawn they fade from about 5:30 AM to 7 AM. Billboard artwork remains visible all day.
 
-![Times Square at night in Play](images/city-square-night.jpg)
+![Xeno Square tower in Studio](images/xeno-square-tower.jpg)
 
 ![The same view during the morning fade](images/city-square-dawn.jpg)
 
@@ -41,7 +43,7 @@ The city covers **10,000 × 10,000 studs**, centered on spawn. Its 772 blocks co
 | Landmark | X, Z in studs | What to look for |
 | --- | --- | --- |
 | Civic Commons | 0, 0 | Spawn plaza, fountain and the columned Civic Exchange |
-| Times Square | 278, 0 | Red steps, ticket pavilion, lit tower and stone compass |
+| Xeno Square | 278, 0 | Red steps, ticket pavilion, lit tower and stone compass |
 | Theater promenade | 497, 0 | Orpheum theater and East Side Arcade |
 | Meridian Bank | −56, 342 | Enter the lobby through the south portico on Laurel Street |
 | North Park | 0, −1,530 | A reservoir, terrace, oval walking circuit, playing field and Great Lawn |
@@ -74,9 +76,9 @@ Checkpoint 32 already contains the city and its scripts. For a reconstruction, u
 
 1. Run [build-city.luau](../tools/studio/build-city.luau) for the base map from checkpoint 23. It stops if `XenoShiftCity` already exists.
 2. Run [dress-city.luau](../tools/studio/dress-city.luau) for planting, lamps and street furniture. This pass requires Creator Store access in Studio.
-3. Run [build-times-square.luau](../tools/studio/build-times-square.luau) for the two plazas, billboards, lighting tags and night brightness values. The builder replaces the six specified lots.
+3. Run [build-xeno-square.luau](../tools/studio/build-xeno-square.luau) for the two plazas, billboards, lighting tags and night brightness values. The builder replaces the six specified lots.
 4. Create a Script named `CityClock` under `ServerScriptService` using [CityClock.server.luau](../tools/studio/CityClock.server.luau). Add number attributes `StartHour` = 17 and `DayLengthMinutes` = 24. Create a LocalScript named `CityLights` under `StarterPlayer.StarterPlayerScripts` using [CityLights.client.luau](../tools/studio/CityLights.client.luau).
-5. Run [verify-city.luau](../tools/studio/verify-city.luau) in Edit. Press Play and run [verify-city-paths.luau](../tools/studio/verify-city-paths.luau) on the server. Stand in Times Square and run [verify-city-lights.luau](../tools/studio/verify-city-lights.luau) on the client after streaming settles, at twilight, night and midday.
+5. Run [verify-city.luau](../tools/studio/verify-city.luau) in Edit. Press Play and run [verify-city-paths.luau](../tools/studio/verify-city-paths.luau) on the server. Stand in Xeno Square and run [verify-city-lights.luau](../tools/studio/verify-city-lights.luau) on the client after streaming settles, at twilight, night and midday.
 
 The checkpoint was built and tested in stages. A complete replay in an empty place remains unverified.
 

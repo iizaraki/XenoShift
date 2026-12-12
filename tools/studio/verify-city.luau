@@ -146,7 +146,7 @@ assert(game.StarterPlayer.StarterPlayerScripts:FindFirstChild("CityLights"),"Mis
 assert(parts==city:GetAttribute("PartCount"),"Stale part count")
 
 assert(city:GetAttribute("BuildRevision")==7)
-local square=assert(city:FindFirstChild("Times Square"))
+local square=assert(city:FindFirstChild("Xeno Square"))
 local boards=assert(city:FindFirstChild("City billboards"))
 local function checkBoard(b)
 	local w=b["Video wall"]

@@ -8,9 +8,9 @@ XenoShift has a **slightly realistic** look. City streets, lighting and surface 
 
 ## City in Studio
 
-[![The new Times Square at night](docs/images/city-square-night.jpg)](docs/CITY.md)
+[![Xeno Square tower](docs/images/xeno-square-tower.jpg)](docs/CITY.md)
 
-In Studio checkpoint **32**, walk east from Civic Commons to Times Square. The red steps and tower face a two-block pedestrian district. Beyond the square, 122 billboards appear across 121 blocks. A 24-minute day and night cycle brings up the lights at dusk and fades them at dawn.
+Walk east from Civic Commons to [Xeno Square](docs/images/xeno-square.jpg), renamed in Studio checkpoint **53**. The red steps and tower face a two-block pedestrian district. Beyond the square, 122 billboards appear across 121 blocks. A 24-minute day and night cycle brings up the lights at dusk and fades them at dawn.
 
 The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildings, 17 landscaped parks and a 40-stud perimeter wall. [See the plazas, parks, lighting controls and build instructions](docs/CITY.md).
 

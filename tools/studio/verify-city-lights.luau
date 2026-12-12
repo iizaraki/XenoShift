@@ -1,4 +1,4 @@
--- Sample from the Client command bar in Play while standing still in Times Square.
+-- Sample from the Client command bar in Play while standing still in Xeno Square.
 -- Run at midday, twilight and night after nearby objects finish streaming.
 local lighting = game:GetService("Lighting")
 local tags = game:GetService("CollectionService")
