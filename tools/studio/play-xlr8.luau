@@ -1,7 +1,11 @@
--- Run in Play > Client after confirming XLR8, completely off cooldown.
+-- Run in Play > Client after confirming normal XLR8, completely off cooldown.
+-- Face world -Z on a level, empty platform. Leave 550 studs free ahead.
 local p = game.Players.LocalPlayer
 local remote = game.ReplicatedStorage.XLR8Input
 local moves = game.ReplicatedStorage.MoveInput
+local kit = require(game.ReplicatedStorage.HudKits).XLR8
+assert(p:GetAttribute("ActiveAlien") == "XLR8" and not p:GetAttribute("UltimateActive"))
+assert(#kit.moves == 4 and #kit.actionTimes == 4, "Expected four active moves")
 local c = p.Character
 local body = c.AlienBody
 local seen = {}
@@ -22,6 +26,14 @@ local function intent(key, held, duration)
 	remote:FireServer(key, held)
 	task.wait(duration)
 end
+local walk
+local function stopMoving()
+	if walk then
+		walk:Disconnect()
+		walk = nil
+		p:Move(Vector3.zero)
+	end
+end
 local ok, err = pcall(function()
 	task.wait(0.35)
 	for _,duration in {0.45, 0.55, 0.62, 0.46} do intent("Punch", true, duration) end
@@ -34,13 +46,13 @@ local ok, err = pcall(function()
 	task.wait(0.18)
 	assert(p:GetAttribute("Blocking") and body:GetAttribute("PlayingClip") == "GuardHold")
 	intent("Guard", false, 0.4)
-	for slot, duration in {0.25,0.35,0.8,0.75,0.6} do
+	for slot, duration in kit.actionTimes do
 		moves:FireServer("XLR8", slot)
-		task.wait(duration + 0.2)
+		task.wait(duration + 0.35)
+		assert(seen[kit.moves[slot]:gsub(" ", "")], "No pose for " .. kit.moves[slot])
 	end
 	local direction = Vector3.new(0,0,-1)
-	local walk = game:GetService("RunService").PreSimulation:Connect(function() p:Move(direction, false) end)
-	task.delay(7.4, function() walk:Disconnect() p:Move(Vector3.zero) end)
+	walk = game:GetService("RunService").PreSimulation:Connect(function() p:Move(direction, false) end)
 	task.wait(0.68)
 	local f1 = workspace.CurrentCamera.FieldOfView
 	intent("Sprint", true, 0.72)
@@ -48,13 +60,22 @@ local ok, err = pcall(function()
 	intent("Sprint", false, 0.24)
 	intent("Ultra", true, 0.85)
 	local f3 = workspace.CurrentCamera.FieldOfView
+	stopMoving()
 	print("Run, Sprint, Ultra FOV", f1, f2, f3)
-	task.wait(4.72)
 	assert(f1 > 71 and f2 > f1 and f3 > f2, "Check unobstructed movement")
+	local started = assert(p:GetAttribute("XLR8UltraAt"), "Ultra Speed did not start")
+	local ready = assert(p:GetAttribute("XLR8UltraReady"), "Missing Ultra Speed cooldown")
+	assert(math.abs(ready - started - 40) < .05, "Expected a 15-second boost and 25-second recharge")
+	task.wait(math.max(0, started + 14.5 - workspace:GetServerTimeNow()))
+	assert(p:GetAttribute("XLR8UltraAt") == started, "Ultra Speed ended early")
+	task.wait(1.1)
+	assert(not p:GetAttribute("XLR8UltraAt"), "Ultra Speed still active")
+	assert(not seen.QuickStep, "Archived clip played")
 end)
+stopMoving()
 probe:Disconnect()
 local missing = {}
 for key in require(game.ReplicatedStorage.XLR8Clips).clips do
-	if not seen[key] then table.insert(missing, key) end
+	if key ~= "QuickStep" and not seen[key] then table.insert(missing, key) end
 end
-return {passed = ok and total == 17 and maximum > 0.1, reason = tostring(err), samples = samples, count = total, missing = table.concat(missing, ", "), armDelta = maximum}
+return {passed = ok and #missing == 0 and total == 16 and maximum > 0.1, reason = tostring(err), samples = samples, count = total, missing = table.concat(missing, ", "), armDelta = maximum}

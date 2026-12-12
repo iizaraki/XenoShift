@@ -1,39 +1,46 @@
 # XLR8 combat playtest
 
-In XenoShift place **111745467845008**, open Team Create checkpoint **60** or later and press Play. Select XLR8, the third symbol on page one. Face Civic Exchange from spawn. The orange targets take normal hits. The blue target on the right holds guard. Each starts with 120 HP, returns to its mark nine seconds after the last damage, and respawns three seconds after defeat. The four targets exist only during Studio Play.
+Open XenoShift place **111745467845008**, Team Create checkpoint **62**. Press Play and select XLR8, the third symbol on page one. Face Civic Exchange from spawn. Press **3** to hit the two orange targets in the center lane. Wait until the rush ends, then press **G** or tap **Activate** when the lower meter is full.
 
-## Controls and first balance pass
+## Controls
 
-| Input | Action | Result | Cooldown |
-| --- | --- | --- | --- |
-| 1 | Quick Step | Move 14 studs along the movement input or straight ahead from rest. No damage or meter gain. | 3 s |
-| 2 | Passing Strike | Drive forward 24 studs and deal 18 to the first eligible target. | 4 s |
-| 3 | Vortex Run | Circle a spot seven studs ahead, damaging targets within ten studs for 12 once and pulling them inward. | 8 s |
-| 4 | Redline Rush | After the orange warning, rush 42 studs straight ahead for 32 per target. Bypasses guard. | 11 s |
-| 5 | Skid Sweep | Hook 12 studs forward and return ten studs to the right. Deal 24 per target along the curve. Bypasses guard. | 13 s |
-| R | Ultra Speed | Steer at 84 studs/s for five seconds with a blue wake. No contact damage. | 14 s from activation |
-| Left click | Punch | Hit one target at the animation contact frame. The sequence deals 7, 8, 10 and 7. | Extra 0.38 s after the fourth |
-| Hold Shift / F | Sprint / guard | Run at 36, sprint at 56 or guard at 10 studs/s. | Release to end |
+The four numbered slots share cooldowns with their Ultimate versions. Each clock starts when the server accepts a cast. One attack runs at a time. The damage columns show the total for a single unguarded target hit on every pass, before capping damage to remaining health.
 
-Mobile uses the five numbered tiles and separate Sprint, Guard, Punch and Ultra Speed buttons. The practice targets never attack back. The blue dummy takes zero punch damage and 10% of ordinary ability damage, resists the pull and takes full damage from the last two moves. The Ultimate meter earns one percent per point of health actually removed. XLR8's Ultimate form and its separate moves are still pending.
+| Key | Normal | Ultimate | Duration | Cooldown | Damage | Ultimate damage |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Passing Strike | Arc Relay | 3.6 s | 10 s | 68 | 102 |
+| 2 | Vortex Run | Ion Cyclone | 6 s | 16 s | 66 | 99 |
+| 3 | Redline Rush | Thunder Run | 4 s | 14 s | 76 | 114 |
+| 4 | Skid Sweep | Volt Break | 4.5 s | 13 s | 62 | 93 |
 
-## How to try it
+- **Passing Strike** favors a nearby visible enemy ahead within 28 studs, or 38 during Ultimate. The three passes deal 16, 20 and 32 damage, then leave XLR8 facing the mark from four studs away. The route can follow a sidestep of up to ten studs. If no target qualifies, XLR8 crosses a point 17 studs ahead. Only actual contacts deal damage.
+- **Vortex Run** makes four laps around a point six studs ahead. The radius grows from six to 20 studs in clear space. The server checks for obstacles and shrinks the outer lap when necessary. Enemies inside the vortex take up to one hit per lap. Guard resists the pull.
+- **Redline Rush** shows a lane warning for 0.65 seconds, crosses 54 studs, doubles back and surges forward again. It bypasses guard.
+- **Skid Sweep** passes right, left and right around a tight loop and returns to the starting point. The amber path warns of each guard bypass.
+- **Click** for a three-animation punch sequence with recovery after the fourth punch. Hold **F** to guard or **Shift** to sprint. Touch has separate Punch, Guard and Sprint buttons. Quick Step is archived and slot 5 is disabled for XLR8.
 
-1. Stand 12 studs behind the center target. Use 2 and check that only the first bar drops. Return to spawn and use 4 to hit both targets down the center lane.
-2. From spawn, use 3 to pull the first target in. Check that the blue target stays put. Use 5 from its left side to curve through its guard.
-3. At close range, click four times with a short pause between punches. Try holding F and pressing a move. Release F to attack again.
-4. Use 1 sideways, then use R and steer. Try a wall with 4 and check that XLR8 stops and targets behind the wall keep their HP.
+### Ultra Speed
 
-## Integration
+Press **R** or tap **Ultra Speed** on the ground. The initial launch travels up to 33 studs in the facing direction, then steering returns. Run speed rises to 112 studs per second. The 15 seconds include the launch. The green strip drains while active, then a dark mask clears over the next 25 seconds. The next launch is available 40 seconds after the first. Other moves remain available after the 0.4-second launch.
 
-[MoveCooldowns](../src/server/MoveCooldowns.server.luau) admits one slot and checks grounded movement before spending the cooldown. [XLR8Actions](../src/server/XLR8Actions.server.luau) supplies the same timestamps to animation and [server combat](../src/server/XLR8Combat.luau). [XLR8Paths](../src/shared/XLR8Paths.luau) contains the path curves, hit radii and guard calculation. The server temporarily takes ownership of the existing humanoid assembly, drives it with horizontal velocity and alignment constraints and checks the travel corridor and floor. After a cast, the original rotation policy and automatic ownership resume.
+### Ultimate
+
+Each point of actual health removed adds 1% to the meter. Misses, overkill and blocked punches add nothing. The blue target guards and takes 10% damage from attacks 1–2 and full damage from 3–4. The four practice targets have 120 HP each. They reset nine seconds after taking damage or respawn three seconds after defeat. They do not fight back.
+
+At full charge, press **G** or tap **Activate** after the current action. The meter counts down for 30 seconds. The mounted rig gains an electrical aura. Damage increases by 50%, attack radii grow by 1.5 studs, run and sprint speeds rise from 36 and 56 to 48 and 74, and Ultra Speed reaches 150 with a 44-stud launch. The watch keeps draining and the special stays on its existing cooldown. The server blocks further charge gain until Ultimate ends. Leaving XLR8 or dying clears the effect.
+
+## Implementation
+
+[MoveCooldowns](../src/server/MoveCooldowns.server.luau) admits a grounded move and records its deadline. [XLR8Actions](../src/server/XLR8Actions.server.luau) and [XLR8Motion](../src/client/XLR8Motion.client.luau) share a server timeline. [XLR8Combat](../src/server/XLR8Combat.luau) temporarily takes movement ownership. [XLR8Paths](../src/shared/XLR8Paths.luau) defines the routes for both the movement controller and warnings. A blocked path releases control after braking and retains the spent cooldown.
 
 Tag the top-level NPC model `XenoEnemy` on the server. It must have a living Humanoid, a HumanoidRootPart and a queryable part. A friendly, invulnerable or shielded model, a ForceField or a player character is ineligible. Use boolean attributes `Friendly`, `Invulnerable`, `Shielded`, `Blocking`, `Boss` and `ControlImmune` as applicable. Bosses and control-resistant enemies receive one Stagger point per damaging vortex instead of displacement. No phase interruption is implemented. The practice targets are noncolliding. Encounter rigs should allow the drive-by to pass.
 
-[Client effects](../src/client/XLR8Effects.client.luau) use trails, curved beams, hit sparks and floating damage numbers. The warnings use the same paths as the server. Reduced motion suppresses the ribbons and bursts while preserving warning paths and hit text. The MIT-licensed [emitter helper](../src/shared/VFXEmit.luau) comes from the installed roblox-vfx-animation skill. Effects use Roblox's built-in sparkle texture. No new uploads are required.
+[Client effects](../src/client/XLR8Effects.client.luau) use expanding shock rings, electric arcs, wake trails, hit sparks and floating damage numbers. The warnings use the same paths as the server. Reduced motion suppresses the ribbons and bursts while preserving warning paths and hit text. The MIT-licensed [emitter helper](../src/shared/VFXEmit.luau) comes from the installed roblox-vfx-animation skill. Effects use Roblox's built-in sparkle texture. No new uploads are required.
 
 ## Repeatable checks
 
 - Run `luau tools/tests/XLR8Paths.test.luau` from the repo root. Build the [Rojo manifest](../tools/studio/transformations.project.json) for the runtime scripts.
-- In a fresh solo Studio Play session, confirm XLR8 and leave the character still. Run [play-xlr8-combat.luau](../tools/studio/play-xlr8-combat.luau) on Server, then the same file on Client within 90 seconds. The temporary server helper resets only this tester to the test marks. Stop Play afterward.
-- Follow up with two clients, a physical phone and encounter NPCs on moving terrain. Verify the lane warnings, motion under latency, target selection, guard and meter ownership.
+- In a fresh solo Studio Play session, confirm XLR8 and leave the character still. Run [play-xlr8-combat.luau](../tools/studio/play-xlr8-combat.luau) on Server, then the same file on Client within 90 seconds. The test takes about 70 seconds. The temporary helper resets the tester and practice targets between casts. Stop Play afterward.
+- In a separate session, use [play-xlr8.luau](../tools/studio/play-xlr8.luau) on a clear, level platform to check the 16 active clips, recovery and field of view.
+- Checkpoint 62 passed both solo scripts. The plaza orbit reached a 15.8-stud radius without hitting a lantern. A wall interrupted Passing Strike without damaging the enemy behind it. A five-stud sidestep still let the combo land. A resistant boss gained one stagger point. Simulated Galaxy A06 touch controls activated Ultimate and Ultra Speed. Death during a boosted attack cleared the drive, HUD and effects.
+- MCP captured the HUD over a dark viewport. Verify the visual contrast of the rings and arcs in the city, then test motion and hits with two players and on a physical phone.

@@ -16,14 +16,14 @@ Players.PlayerRemoving:Connect(function(player)
 	sessions[player] = nil
 end)
 
-input.OnServerEvent:Connect(function(player, form, slot, direction)
+input.OnServerEvent:Connect(function(player, form, slot)
 	local now = workspace:GetServerTimeNow()
 	local state = sessions[player]
 	if not state then
-		state = { nextCheck = 0, busyUntil = 0, cooldowns = {} }
+		state = { nextCheck = 0, cooldowns = {} }
 		sessions[player] = state
 	end
-	if now < state.nextCheck or now < state.busyUntil then return end
+	if now < state.nextCheck then return end
 	state.nextCheck = now + 0.05
 	if now < (player:GetAttribute("ActionEndsAt") or 0) or player:GetAttribute("Blocking") then return end
 	if typeof(form) ~= "string" or #form > 32 or typeof(slot) ~= "number"
@@ -36,16 +36,7 @@ input.OnServerEvent:Connect(function(player, form, slot, direction)
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.Health <= 0 or not character:IsDescendantOf(workspace) then return end
 
-	if form == "XLR8" then
-		if not Combat.canStart(character) then return end
-		if slot == 1 and direction ~= nil then
-			if typeof(direction) ~= "Vector3" or not (direction.Magnitude <= 1.01) then return end
-		else
-			direction = nil
-		end
-	else
-		direction = nil
-	end
+	if form == "XLR8" and not Combat.canStart(character) then return end
 
 	local timers = state.cooldowns[form]
 	if not timers then
@@ -54,18 +45,17 @@ input.OnServerEvent:Connect(function(player, form, slot, direction)
 	end
 	if now < (timers[slot] or 0) then return end
 
-	-- Reserve both windows without yielding. A second slot can start only
-	-- after this action finishes, even if the player switches forms.
-	state.busyUntil = now + kit.actionTimes[slot]
-	player:SetAttribute("ActionEndsAt", state.busyUntil)
+	-- ActionEndsAt is shared with punches, guard and interruption recovery.
+	local actionEnd = now + kit.actionTimes[slot]
+	player:SetAttribute("ActionEndsAt", actionEnd)
 	local cooldownStart = now
 	if kit.moves[slot] == "Celestial Verdict" then
 		-- Reserve the full cooldown after the preview's deliberation window.
-		cooldownStart = state.busyUntil
+		cooldownStart = actionEnd
 	end
 	timers[slot] = cooldownStart + kit.cooldowns[slot]
-	input:FireClient(player, form, slot, state.busyUntil, timers[slot])
-	started:Fire(player, form, slot, state.busyUntil, timers[slot], direction)
+	input:FireClient(player, form, slot, actionEnd, timers[slot])
+	started:Fire(player, form, slot, actionEnd, timers[slot])
 end)
 
 -- Expose the remote only once its handler is ready.

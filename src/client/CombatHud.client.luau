@@ -26,6 +26,7 @@ for _, limit in hud:GetDescendants() do
 end
 local touch = false
 local kit = kits.Heatblast
+local moveNames = kit.moves
 local ready = false
 local selecting = false
 local transform = game:GetService("ReplicatedStorage"):WaitForChild("TransformInput")
@@ -39,6 +40,15 @@ local function showControls()
 	deck.Visible = inForm and not selecting
 	activate.Visible = ready and deck.Visible and not touch
 	touchButton.Visible = ready and deck.Visible and touch
+end
+
+local function positionMoves()
+	-- Ultra Speed occupies the rightmost desktop space. Touch has its own pad.
+	local count = #moveNames + (kit == kits.XLR8 and not touch and 1 or 0)
+	for i = 1, #moveNames do
+		local button = deck["Move" .. i]
+		button.Position = UDim2.fromOffset(240 + (i - (count + 1) / 2) * 98, button.Position.Y.Offset)
+	end
 end
 
 local function layout()
@@ -58,6 +68,7 @@ local function layout()
 	-- Sit above Jump on landscape, above the deck on portrait.
 	local y = portrait and bottom + deck.Size.Y.Offset * deck.Responsive.Scale + 54 or math.min(186, size.Y - 60)
 	touchButton.Position = UDim2.new(1, -62, 1, -y)
+	positionMoves()
 	showControls()
 end
 
@@ -135,16 +146,38 @@ local function updateWatch(animate)
 	paint(watch.WatchCharge, value, animate)
 end
 
+local drainFill, drainTip
 local function updateCharge(animate)
+	if drainFill then
+		drainFill:Cancel()
+		drainTip:Cancel()
+		drainFill, drainTip = nil, nil
+	end
+	if kit == kits.XLR8 and player:GetAttribute("UltimateActive") then
+		setReady(false)
+		local left = (player:GetAttribute("XLR8UltimateEndsAt") or 0) - workspace:GetServerTimeNow()
+		if left <= 0 then paint(ult, 0, false) return end
+		-- The meter counts down from the server deadline, even after a late join.
+		local fill, tip = ult.Track.Fill, ult.Track.Tip
+		local value = math.min(left / kit.ultimateDuration, 1)
+		fill.Visible, fill.Shine.Visible, tip.Visible = true, true, true
+		fill.Size = UDim2.fromScale(value, 1)
+		tip.Position = UDim2.fromScale(value, 0.5)
+		local info = TweenInfo.new(left, Enum.EasingStyle.Linear)
+		drainFill = Tweens:Create(fill, info, {Size = UDim2.fromScale(0, 1)})
+		drainTip = Tweens:Create(tip, info, {Position = UDim2.fromScale(0, 0.5)})
+		drainFill:Play()
+		drainTip:Play()
+		return
+	end
 	local value = math.clamp(player:GetAttribute("UltimateCharge") or 0, 0, 1)
 	paint(ult, value, animate)
-	setReady(value == 1)
+	setReady(value == 1 and not player:GetAttribute("UltimateActive"))
 end
 
 -- Only the server starts timers. The masks keep counting down behind the
 -- selector and are restored from their deadlines when switching forms.
 local moveInput = game:GetService("ReplicatedStorage"):WaitForChild("MoveInput")
-local busyUntil = 0
 local deadlines = {}
 local masks = {}
 
@@ -183,6 +216,8 @@ end
 local function updateForm()
 	-- The hidden deck uses the starter kit until a form is assigned.
 	kit = kits[currentName()] or kits.Heatblast
+	moveNames = player:GetAttribute("UltimateActive") and kit.ultimateMoves or kit.moves
+	positionMoves()
 	local c = kit.color
 	ult.Track.Fill.BackgroundColor3 = c
 	ult.Aura.BackgroundColor3 = c
@@ -191,15 +226,14 @@ local function updateForm()
 	end
 	for i = 1, 5 do
 		local b = deck["Move" .. i]
-		local name = kit.moves[i]
+		local name = moveNames[i]
 		b.Visible = name ~= nil
 		drawCooldown(i)
 		if name then
-			b.Position = UDim2.fromOffset(240 + (i - (#kit.moves + 1) / 2) * 98, b.Position.Y.Offset)
 			b.MoveName.Text = string.upper(name)
 			for j = 0, 1 do
 				local mark = b["Bypass" .. j]
-				mark.Visible = i > #kit.moves - 2
+				mark.Visible = i > #moveNames - 2
 			end
 			sweep(b.Glint, 0.34, (i - 1) * 0.055)
 		end
@@ -245,22 +279,15 @@ for i, key in keys do
 		local now = workspace:GetServerTimeNow()
 		local form = currentName()
 		local timers = deadlines[form]
-		if now < busyUntil or (timers and now < (timers[i] or 0)) then return end
-		local direction
-		if form == "XLR8" and i == 1 then
-			local character = player.Character
-			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-			direction = humanoid and humanoid.MoveDirection
-		end
-		moveInput:FireServer(form, i, direction)
+		if now < (player:GetAttribute("ActionEndsAt") or 0) or (timers and now < (timers[i] or 0)) then return end
+		moveInput:FireServer(form, i)
 	end)
 end
 
-moveInput.OnClientEvent:Connect(function(form, slot, actionEnd, expires)
+moveInput.OnClientEvent:Connect(function(form, slot, _, expires)
 	local timers = deadlines[form] or {}
 	deadlines[form] = timers
 	timers[slot] = expires
-	busyUntil = actionEnd
 	if currentName() ~= form then return end
 	local button = deck["Move" .. slot]
 	drawCooldown(slot)
@@ -269,7 +296,7 @@ moveInput.OnClientEvent:Connect(function(form, slot, actionEnd, expires)
 	local resting = crownColors[slot]
 	crown.BackgroundColor3 = button.Channel.BackgroundColor3
 	ease(crown, 0.5, {BackgroundColor3 = resting})
-	hud.MoveRequested:Fire(slot, kit.moves[slot])
+	hud.MoveRequested:Fire(slot, moveNames[slot])
 end)
 
 watch.Activated:Connect(function()
@@ -285,7 +312,7 @@ local function requestActivation()
 	sweep(ult.Track.Fill.Glint, 0.35)
 	hud.UltimateRequested:Fire()
 	local form = player:GetAttribute("ActiveAlien")
-	if form == "Way Big" then transform:FireServer(form, form, "Ultimate") end
+	if form == "Way Big" or form == "XLR8" then transform:FireServer(form, form, "Ultimate") end
 end
 connectButton(activate, Enum.KeyCode.G, requestActivation)
 touchButton.Activated:Connect(requestActivation)
@@ -298,6 +325,8 @@ GuiService:GetPropertyChangedSignal("ReducedMotionEnabled"):Connect(function()
 end)
 player:GetAttributeChangedSignal("WatchCharge"):Connect(function() updateWatch(true) end)
 player:GetAttributeChangedSignal("UltimateCharge"):Connect(function() updateCharge(true) end)
+player:GetAttributeChangedSignal("UltimateActive"):Connect(updateForm)
+player:GetAttributeChangedSignal("XLR8UltimateEndsAt"):Connect(function() updateCharge(false) end)
 -- Selection is intent. Only a committed server transformation changes the kit.
 local attachSelector = require(game:GetService("ReplicatedStorage"):WaitForChild("SelectorController"))
 local closeSelector = attachSelector(hud, kits, currentName, function(open)

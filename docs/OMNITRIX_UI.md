@@ -89,7 +89,9 @@ The dial (`138855322157573`), page arrows, close icon and second-page glyphs reu
 
 Press 1 and 2 together as Heatblast. Only the first move should start. If Fireball starts, its square darkens, then clears from top to bottom over 3 seconds. It has no added line or countdown. After 0.4 seconds, try Flame Burst while Fireball is still recharging. Switching to another form and back must preserve the remaining time. Try the same sequence by tapping on mobile. [All cooldown values](NORMAL_FORM_MOVESETS.md#normal-move-cooldowns).
 
-The client sends the expected form and slot to `ReplicatedStorage.MoveInput`. The server checks the assigned form, living character, slot, active action and cooldown before acknowledging the requesting player. A preview without an assigned form works only in Studio and cannot fire `ServerScriptService.MoveCooldowns.MoveStarted`. For a server-assigned form, this server-only event supplies the player, form, slot, action end and cooldown end. Use it to connect combat resolution. Validate the target before applying any effects. Move timers last for the player’s current server session.
+Select [XLR8](XLR8_COMBAT.md) and check four numbered attacks. Slots 3 and 4 carry the guard-bypass marks. **R** on PC and **Ultra Speed** on touch launch a separate 15-second boost. Its 25-second recharge begins after the boost. At full charge, press **G** or tap **Activate** after the current action ends. Check that all four move names change, the cyan meter drains over 30 seconds and existing slot cooldowns continue across both transitions.
+
+The client sends the expected form and slot to `ReplicatedStorage.MoveInput`. The server checks the assigned form, living character, slot, active action and cooldown before acknowledging the requesting player. For a server-assigned form, the server-only event `ServerScriptService.MoveCooldowns.MoveStarted` supplies the player, form, slot, action end and cooldown end. XLR8 uses this event to start combat. Move timers last for the player’s current server session.
 
 ### Test and connect gameplay
 
@@ -99,7 +101,6 @@ On the transformation branch, select Heatblast with the watch before running thi
 local p = game.Players:GetPlayers()[1]
 local meter = require(game.ServerScriptService.HudCharge)
 assert(p:GetAttribute("ActiveAlien") == "Heatblast", "Select Heatblast first")
-meter.setWatch(p, 0.78)
 local dummy = Instance.new("Model")
 local target = Instance.new("Humanoid")
 target.RequiresNeck = false
@@ -111,12 +112,12 @@ meter.applyDamage(p, target, 38)
 dummy:Destroy()
 ```
 
-- At 62% the activation control stays hidden. At 100% PC shows **Press G to activate**. Mobile shows **Activate** above Jump. The watch stays at 78% throughout this example.
-- Client BindableEvents under CombatHUD are `WatchRequested`, `SelectionRequested(name)`, `MoveRequested(index, name)` and `UltimateRequested`. Keys 1–5 and the corresponding buttons send intent to the server. The local MoveRequested signal fires on acceptance for the displayed form. The full-charge control and G emit the same activation request. Input alone grants no charge. The transformation branch blocks move input while human.
+- At 62% the activation control stays hidden. At 100% PC shows **Press G to activate**. Mobile shows **Activate** above Jump. The watch continues draining independently. This Heatblast test checks the prompt. Use XLR8 to test the playable Ultimate attacks.
+- Client BindableEvents under CombatHUD are `WatchRequested`, `SelectionRequested(name)`, `MoveRequested(index, name)` and `UltimateRequested`. The 20 kits share 97 numbered slots. Use 1–4 for XLR8, 1–3 for Way Big and 1–5 for all other forms, or tap the corresponding buttons. The local MoveRequested signal fires on acceptance for the displayed form. The full-charge control and G emit the same activation request. Input alone grants no charge. Move input is disabled while human.
 - The combat resolver must validate eligibility and pass post-guard damage to `HudCharge.applyDamage` exactly once. That method applies damage itself and credits health lost. The provisional threshold is 100 damage per full bar. The server controls `ActiveAlien`, `WatchCharge` and `UltimateCharge`. Form changes reset the lower meter. Call `spendUltimate` only after the server accepts activation.
 - Checkpoint 49 passed a single-client Studio test on PC and the Galaxy A06 simulator in both landscape orientations. Checked 20 kits, 98 timing pairs, both meters and the full-charge controls. Two Fireball taps during one cooldown gave one start. In a Way Big test, ten invalid requests were rejected and only one of fifteen rapid requests started. Two-client and physical-phone testing remain open.
 - Earlier checks covered all 20 form colors against HudKits and verified fixed move and mobile accents across the roster. Verified all 20 slot names, DNA numbers, specials, two pages of ten and the confirm and cancel paths. Verified both landscape orientations on a simulated Galaxy A06, all 20 normal kits including text fit and bypass marks, the touch request, and keyboard input on PC. Temporary targets covered blocked damage, self hits, overkill, repeated spending and independent meter values. Physical-device testing remains open.
 
 ### Next step
 
-Sync the current HUD back to Figma when access returns. Preserve the separate controls, continuous meters, angled ultimate bar and cooldown animation. Verify the [server transformation flow](TRANSFORMATIONS.md) in the current place before release. The live combat resolver, watch depletion and ultimate form change also need gameplay implementation.
+Sync the current HUD back to Figma when access returns. Preserve the separate controls, continuous meters, angled ultimate bar and cooldown animation. Verify the [server transformation flow](TRANSFORMATIONS.md) with two clients and check XLR8’s four attacks, Ultra Speed and Ultimate controls on a physical phone.

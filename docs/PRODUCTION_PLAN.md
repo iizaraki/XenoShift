@@ -53,7 +53,9 @@ The **server** validates actions and owns damage, unlocks, rewards, mission stat
 
 A successful block stops all damage from a normal punch. A blockable ability deals 10% of its usual damage through guard. An unblockable move deals its usual damage through guard. For example, a punch, a blockable ability and an unblockable ability that each ordinarily deal 100 damage deal 0, 10 and 100 respectively against a successful block.
 
-A standard alien has five base moves and a separate special ability. Two of the five bypass guard. Ultimate form has four stronger moves, two of them unblockable, and boosts the special ability. Normal punches are separate from those moves. Each alien that can punch has three punch animations, an alien-specific attack speed and a short recovery after four punches. Most aliens guard with both hands in front and have their own guard animation. Way Big has three base moves, one special, no normal punches and no guard.
+A standard alien has five base moves and a separate special ability. [XLR8](XLR8_COMBAT.md) has four base moves. Way Big has three, with no normal punches or guard. The last two numbered moves in each kit bypass guard. Ultimate form has four stronger moves, two of them unblockable, and boosts the special ability.
+
+Normal punches are separate from those moves. Each alien that can punch has three punch animations, an alien-specific attack speed and a short recovery after four punches. Most aliens guard with both hands in front and have their own guard animation.
 
 The [normal-form moveset table](NORMAL_FORM_MOVESETS.md) records every kit, its impact weight and counterplay for boss fights and future PvP.
 

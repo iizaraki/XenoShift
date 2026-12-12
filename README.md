@@ -16,8 +16,8 @@ The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildi
 
 ## Project documentation
 
-- [Play XLR8's combat kit](docs/XLR8_COMBAT.md) in Studio checkpoint **60**. Choose the third symbol and test the five moves, punches and Ultra Speed on the four practice targets at spawn.
-- [XLR8’s 17 animations](assets/aliens/xlr8/animations/README.md) play on the imported rig in Studio. See [guard](docs/images/xlr8-guard-in-play.jpg) and [mobile controls](docs/images/xlr8-mobile-controls.jpg).
+- [Play XLR8's combat kit](docs/XLR8_COMBAT.md) in Studio checkpoint **62**. Select the third symbol, face Civic Exchange and use **1–4** on the practice targets. **R** launches Ultra Speed. After dealing 100 damage, press **G** or tap **Activate** for 30 seconds of Ultimate.
+- [XLR8’s animation library](assets/aliens/xlr8/animations/README.md) contains 17 clips. The current kit uses 16. See [guard](docs/images/xlr8-guard-in-play.jpg) and the [touch controls](docs/XLR8_COMBAT.md#controls).
 - [Selector transformations](docs/TRANSFORMATIONS.md) with server-side rig selection, return to human and watch recharge. Studio checkpoint **57** locks zoom per body and changes field of view with speed. See Way Big at [300 studs](docs/images/way-big-normal-in-play.jpg) and [500 studs](docs/images/way-big-in-play.jpg).
 
 - [Omnitrix selector and combat HUD](docs/OMNITRIX_UI.md#studio-watch-checkpoint) with a two-page preview, [server-checked move cooldowns](docs/NORMAL_FORM_MOVESETS.md#normal-move-cooldowns), [10 HUD controls](assets/ui/combat-hud/), [28 selector parts](assets/ui/selector/) and a rebuild guide.

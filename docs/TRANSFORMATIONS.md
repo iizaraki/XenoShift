@@ -29,6 +29,19 @@ Provisional normal speeds in studs per second come from [TransformationRules](..
 | Big Chill | 26 | Atomix | 24 |
 | Echo Echo | 23 | Alien X | 30 |
 
+### XLR8 speed and Ultimate
+
+| Form | Run | Sprint | Ultra Speed |
+| --- | ---: | ---: | ---: |
+| Normal | 36 | 56 | 112 |
+| Ultimate | 48 | 74 | 150 |
+
+Press **R** or tap **Ultra Speed** for a forward launch and 15 seconds of boosted movement. The 25-second recharge starts when the boost ends.
+
+Deal 100 points of actual damage to fill the lower meter. After the current move ends, press **G** or tap **Activate**. For 30 seconds the mounted rig carries an electric aura and the four attacks become Arc Relay, Ion Cyclone, Thunder Run and Volt Break. Slot cooldowns carry over. The watch keeps draining independently. See the [XLR8 combat playtest](XLR8_COMBAT.md) for the practice lane and timing checks.
+
+### Reveal
+
 A client-only anchored copy grows or shrinks around the feet while the server-controlled mount stays intact. The camera follows the visible size over 0.42 seconds for ordinary forms and 1.35 seconds for giants. Nearby players see the green pulse and server body swap. Reduced motion skips the local growth and light effects. A temporary built-in electronic ping plays unless the template provides a reveal sound ID.
 
 ## Camera and Play checks

@@ -105,8 +105,8 @@ end
 local function wake(root, kind)
 	local group = {}
 	if reduced() then return group end
-	local low = kind == 5
-	local fast = kind == "Ultra" or kind == 4
+	local low = kind == 4
+	local fast = kind == "Ultra" or kind == 3
 	for _, sign in {-1,1} do
 		ribbon(group, root, Vector3.new(sign*.56,-2.64,0),Vector3.xAxis*.23,cyan,low and .45 or .2)
 		ribbon(group, root, Vector3.new(sign*.81,low and -1.7 or .48,.1),
@@ -151,33 +151,86 @@ local function spiral(cf, radius, high, color, seconds, phase)
 	tween(base, seconds, {CFrame = cf * CFrame.Angles(0,phase-2.85,0) + Vector3.yAxis*.42})
 end
 
-local function warnPath(root, frame, slot)
-	local carrier = holder("Unblockable",frame,.62)
+-- A circle is four cubic Beziers with shared tangents. Expanding both the
+-- radius and handles keeps the shock front round throughout its lifetime.
+local violet = Color3.fromRGB(151, 117, 255)
+local compact = game:GetService("UserInputService").TouchEnabled
+local rng = Random.new()
+local function ring(cf, start, radius, color, width, life)
+	if reduced() then return end
+	local base = holder("MachRing", cf, life+.035)
+	local points = {}
+	for i=1,4 do
+		local a = (i-1) * math.pi/2
+		local n = Vector3.new(math.cos(a),math.sin(a),0)
+		points[i] = link(base, n*start, Vector3.new(-n.Y,n.X,0))
+		tween(points[i], life, {Position=n*radius})
+	end
+	for i=1,4 do
+		local curve = beam(base,points[i],points[i%4+1],width,width,color,.12)
+		curve.Segments = compact and 7 or 11
+		curve.LightEmission = .8
+		curve.CurveSize0, curve.CurveSize1 = .552285*start, .552285*start
+		tween(curve,life,{CurveSize0=.552285*radius,CurveSize1=.552285*radius,Width0=0,Width1=0})
+	end
+end
+
+-- Short, jagged discharge with a thin white core. Fixed world samples keep
+-- the tail in place when the runner turns. No per-frame part updates.
+local function bolt(from, to, color, strength)
+	local delta = to - from
+	if delta.Magnitude < .1 or reduced() then return end
+	local base = holder("Arc", CFrame.lookAt(from,to), .16)
+	local last = link(base,Vector3.zero)
+	local count = compact and 4 or 7
+	for i=1,count do
+		local f = i/count
+		local scatter = math.sin(math.pi*f)*strength
+		local nextPoint = link(base,Vector3.new(rng:NextNumber(-1,1)*scatter,
+			rng:NextNumber(-1,1)*scatter,-delta.Magnitude*f))
+		local line = beam(base,last,nextPoint,.14*strength,.1*strength,color,.08)
+		line.LightEmission = 1
+		tween(line,.135,{Width0=0,Width1=0})
+		if not compact then
+			local core = beam(base,last,nextPoint,.048,.034,ice,.02)
+			tween(core,.11,{Width0=0,Width1=0})
+		end
+		last = nextPoint
+	end
+end
+
+local function shock(frame, color, power)
+	ring(frame,1.15,6.2*power,ice,.31,.38)
+	ring(frame*CFrame.new(0,0,1.3),1.95,8*power,color,.22,.49)
+	burst(frame.Position,color,1.25)
+end
+
+local function warnPath(root, frame, slot, pass, extra)
+	local carrier = holder("Unblockable",frame,slot == 3 and 1.35 or 1)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = {root.Parent,folder}
 	params.RespectCanCollide = true
-	local prev = frame.Position
-	local left, right
+	local left, right, prev
 	local window = Paths.windows[slot]
-	local count = slot == 4 and 7 or 12
+	local count = slot == 3 and 9 or 22
 	for i=0,count do
-		local x,z = Paths.offset(slot,window[1]+(window[2]-window[1])*i/count)
+		local u = (pass-1+i/count)/3
+		local x,z = Paths.offset(slot,window[1]+(window[2]-window[1])*u)
 		local pos = frame:PointToWorldSpace(Vector3.new(x,0,z))
-		if i>0 and workspace:Raycast(prev,pos-prev,params) then break end
+		if prev and workspace:Raycast(prev,pos-prev,params) then break end
 		local ground = workspace:Raycast(pos,Vector3.new(0,-7,0),params)
 		if not ground then break end
-		local tangent = i == 0 and frame.LookVector or (pos-prev).Unit
-		local side = tangent:Cross(Vector3.yAxis) * Paths.radius[slot]
+		local tangent = prev and (pos-prev).Unit or (slot == 3 and frame.LookVector*(pass==2 and -1 or 1)
+			or frame.RightVector*(pass==2 and -1 or 1))
+		local side = tangent:Cross(Vector3.yAxis) * (Paths.radius[slot]+extra)
 		local middle = ground.Position + Vector3.yAxis*.18
-		local a = link(carrier, frame:PointToObjectSpace(middle-side))
-		local b = link(carrier, frame:PointToObjectSpace(middle+side))
+		local a = link(carrier,frame:PointToObjectSpace(middle-side))
+		local b = link(carrier,frame:PointToObjectSpace(middle+side))
 		if left then
 			for _, ends in {{left,a},{right,b}} do
-				local line = beam(carrier,ends[1],ends[2],.22,.12,warning,.1)
-				task.delay(window[1], function()
-					if line.Parent then tween(line,.34,{Width0=0,Width1=0}) end
-				end)
+				local line = beam(carrier,ends[1],ends[2],.2,.15,warning,.1)
+				tween(line,slot == 3 and 1.3 or .98,{Width0=0,Width1=0})
 			end
 		end
 		left,right,prev = a,b,pos
@@ -193,33 +246,81 @@ local function clearCast(root, started)
 	if state.path then state.path:Destroy() end
 end
 
-local function cast(root, slot, frame, started, ends)
+local function cast(root, slot, frame, started, ends, ultimate, range)
 	if live[root] then clearCast(root,live[root].started) end
-	local state = {started=started, trails=wake(root,slot)}
+	local state = {started=started, trails=slot == -1 and {} or wake(root,slot)}
 	live[root] = state
+	local color = ultimate and violet or cyan
 	local feet = frame * CFrame.new(0,-2.62,0)
-	if slot >= 4 then state.path = warnPath(root, frame, slot) end
+	local eye = feet * CFrame.new(0,.16,-6)
+	local function at(t, effect)
+		task.delay(math.max(0,started+t-workspace:GetServerTimeNow()),function()
+			if live[root] == state and root.Parent then effect() end
+		end)
+	end
+	if slot >= 3 then
+		for pass=1,3 do
+			local windup = slot == 3 and (pass-1)*1.05 or math.max(0, (pass-1)*1.5-.26)
+			at(windup,function()
+				if state.path then state.path:Destroy() end
+				state.path = warnPath(root,frame,slot,pass,ultimate and 1.5 or 0)
+			end)
+		end
+	end
 	if not reduced() then
-		if slot == 3 then
-			local eye = feet * CFrame.new(0,.22,-7)
-			for i=0,5 do
-				task.delay(i*.105, function()
-					if live[root] == state then
-						spiral(eye,7.7-i*.66,2+i*.4,i%2 == 0 and cyan or ice,.37,i*2)
-					end
+		if slot == -1 then
+			shock(frame,color,1.3)
+			spiral(feet,4,1.5,blue,.5,0)
+			for i=1,3 do
+				at(i*.087,function() ring(root.CFrame,1,5+i*.6,i==2 and ice or color,.27,.42) end)
+			end
+		elseif slot == 1 then
+			local mark = frame*CFrame.new(0,0,-range)
+			ring(mark*CFrame.new(0,-2.5,0)*CFrame.Angles(math.pi/2,0,0),3,4,color,.2,.5)
+			for i=0,2 do
+				at(i*1.2+.28,function() shock(root.CFrame,color,.62) end)
+				at(i*1.2+.6,function()
+					local slash = root.CFrame*CFrame.Angles(0,0,(i%2==0 and 1 or -1)*.7)
+					spiral(slash,3+i*.55,.45,ice,.32,i)
+					bolt(slash:PointToWorldSpace(Vector3.new(-4,0,0)),slash:PointToWorldSpace(Vector3.new(4,0,0)),color,1)
 				end)
 			end
-		elseif slot == 4 then
-			local hoop = frame * CFrame.Angles(math.pi/2,0,0)
-			spiral(hoop,2.8,.3,warning,.3,0)
-			spiral(hoop,2.5,.3,ice,.28,math.pi)
-		elseif slot == 5 then
-			spiral(feet,2.5,.6,cyan,.33,0)
-		else
-			spiral(feet,1.68,.5,blue,.27,0)
+		elseif slot == 3 then
+			for i=0,2 do
+				at(.13+i*1.05,function() ring(root.CFrame,3.8,.6,warning,.14,.38) end)
+				at(.67+i*1.05,function() shock(root.CFrame,color,1) end)
+			end
 		end
-		task.delay(Paths.windows[slot][1], function()
-			if live[root] == state then burst(root.Position - Vector3.yAxis*2,cyan,1) end
+		local prior, lastArc, lastWind = root.Position, -1, -1
+		task.spawn(function()
+			while live[root] == state and root.Parent and not reduced() do
+				local age = workspace:GetServerTimeNow()-started
+				local pass, _, u = Paths.phase(slot,age)
+				local cf = root.CFrame
+				if age-lastWind > (compact and .19 or .135) then
+					lastWind = age
+					if slot == 2 then
+						local r = Paths.vortexRadius(u,range)
+						spiral(eye,r,2+5*u,pass%2==0 and ice or color,.54,-u*8*math.pi)
+						spiral(eye,r*.66,3+5*u,blue,.49,math.pi-u*8*math.pi)
+						if pass ~= state.pass then
+							state.pass = pass
+							ring(eye*CFrame.Angles(math.pi/2,0,0),r-2,r+Paths.radius[2]+(ultimate and 1.5 or 0),color,.28,.82)
+							bolt(eye.Position+Vector3.yAxis*7,cf.Position,ice,1.2)
+						end
+					elseif slot == 4 then
+						spiral(cf*CFrame.new(0,-2.2,0),4.4,.8,pass==2 and blue or color,.35,pass*math.pi)
+					elseif slot == 3 and age > .65 then
+						ring(cf,1.4,5,color,.18,.34)
+					end
+				end
+				if slot ~= -1 and age-lastArc > (compact and .16 or .1) then
+					local offset = cf.RightVector*rng:NextNumber(-1.1,1.1)
+					bolt(cf.Position+offset,prior-Vector3.yAxis*1.4,color,1)
+					prior,lastArc = cf.Position,age
+				end
+				task.wait(.045)
+			end
 		end)
 	end
 	task.delay(math.max(0,ends-workspace:GetServerTimeNow())+.1,clearCast,root,started)
@@ -285,19 +386,66 @@ end)
 
 local boosts = {}
 local function clearBoost(player)
-	if boosts[player] then stop(boosts[player]) boosts[player] = nil end
+	local state = boosts[player]
+	if not state then return end
+	stop(state.trails)
+	if state.aura then state.aura:Destroy() end
+	boosts[player] = nil
 end
 local function watch(player)
 	local function sync()
 		clearBoost(player)
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
-		if not root or not player:GetAttribute("XLR8UltraAt") or reduced() then return end
-		boosts[player] = wake(root,"Ultra")
-		burst(root.Position,blue,1.2)
-		spiral(root.CFrame*CFrame.new(0,-2.5,0),3.1,1.5,cyan,.48,0)
+		local ultra = player:GetAttribute("XLR8UltraAt")
+		local ultimate = player:GetAttribute("UltimateActive")
+		if not root or player:GetAttribute("ActiveAlien") ~= "XLR8" or not (ultra or ultimate) then return end
+		local state = {trails=ultra and wake(root,"Ultra") or {}}
+		boosts[player] = state
+		local color = ultimate and violet or cyan
+		if ultimate then
+			local aura = Instance.new("Highlight")
+			aura.Name = "IonAura"
+			aura.Adornee = character:FindFirstChild("AlienBody")
+			aura.DepthMode = Enum.HighlightDepthMode.Occluded
+			aura.FillColor, aura.OutlineColor = blue, color
+			aura.FillTransparency, aura.OutlineTransparency = .87,.22
+			aura.Parent = folder
+			state.aura = aura
+			if not reduced() then
+				spiral(root.CFrame*CFrame.new(0,-2.5,0),4,6,ice,.62,0)
+				shock(root.CFrame,color,1.25)
+			end
+		end
+		local last, lastRing = root.Position, root.Position
+		local side = 1
+		task.spawn(function()
+			while boosts[player] == state and root.Parent do
+				local cf = root.CFrame
+				local near = (workspace.CurrentCamera.CFrame.Position-cf.Position).Magnitude < 185
+				if near and not reduced() then
+					local delta = cf.Position-last
+					if delta.Magnitude > 1 and delta.Magnitude < 35 then
+						local wing = cf.RightVector*side*.92
+						bolt(cf.Position+wing,last+wing-Vector3.yAxis*1.2,color,ultimate and 1.45 or 1)
+						if ultra and (cf.Position-lastRing).Magnitude >= (compact and 18 or 12) then
+							local plane = CFrame.lookAt(cf.Position,cf.Position+delta)
+							ring(plane,1.45,ultimate and 6 or 4.8,side==1 and ice or cyan,.19,.32)
+							lastRing = cf.Position
+						end
+					elseif ultimate then
+						bolt(cf.Position+cf.RightVector*side+Vector3.yAxis,cf.Position-cf.RightVector*side-Vector3.yAxis*2,color,.74)
+					end
+				end
+				last,side = cf.Position,-side
+				task.wait(near and (compact and .125 or .083) or .35)
+			end
+			if boosts[player] == state then clearBoost(player) end
+		end)
 	end
-	player:GetAttributeChangedSignal("XLR8UltraAt"):Connect(sync)
+	for _, key in {"XLR8UltraAt","UltimateActive","ActiveAlien"} do
+		player:GetAttributeChangedSignal(key):Connect(sync)
+	end
 	player.CharacterRemoving:Connect(function() clearBoost(player) end)
 	sync()
 end

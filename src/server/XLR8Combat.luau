@@ -11,7 +11,7 @@ FX.Name = "XLR8Effects"
 FX.Parent = Replicated
 
 local Combat = {}
-local damage = {0, 18, 12, 32, 24}
+
 
 -- Both the admission handler and the movement controller use this check.
 function Combat.canStart(c)
@@ -95,16 +95,19 @@ local function sweep(s, from, to, radius, hitCenter)
 		local npc, root = contact.npc, contact.root
 		s.hit[npc] = true
 		s.count += 1
-		local guard = npc:GetAttribute("Blocking") == true and s.slot < 4
+		local guard = npc:GetAttribute("Blocking") == true and s.slot < 3
 		local raw = Paths.damage(s.damage, guard, s.slot)
 		local lost = Meter.applyDamage(s.player, contact.h, raw)
 		if lost > 0 or guard then
 			FX:FireAllClients("Hit", root, root.Position, lost, guard)
-			if s.slot == 0 or s.slot == 2 then s.finishedHit = true return end
+			if s.slot == 0 then s.finishedHit = true return end
 		end
-		if lost > 0 and s.slot == 3 and not guard and contact.h.Health > 0 then
+		if lost > 0 and s.slot == 2 and not guard and contact.h.Health > 0 then
 			if npc:GetAttribute("ControlImmune") or npc:GetAttribute("Boss") then
-				npc:SetAttribute("Stagger", (npc:GetAttribute("Stagger") or 0) + 1)
+				if not s.staggered[npc] then
+					s.staggered[npc] = true
+					npc:SetAttribute("Stagger", (npc:GetAttribute("Stagger") or 0) + 1)
+				end
 			else
 				s.pull[root] = npc
 			end
@@ -140,7 +143,7 @@ function Combat.punch(player, variant)
 		if not valid(player, c) or c.AlienBody ~= body then return end
 		local cf = c.HumanoidRootPart.CFrame
 		local overlap, ray = filters(c)
-		local s = {player=player, slot=0, damage=punches[variant], frame=cf,
+		local s = {player=player, slot=0, damage=punches[variant] * (player:GetAttribute("UltimateActive") and 1.5 or 1), frame=cf,
 			hit={}, count=0, overlap=overlap, ray=ray}
 		sweep(s, cf.Position, cf.Position + cf.LookVector * 3.5, 2.4, cf.Position)
 	end)
@@ -149,6 +152,13 @@ end
 local function finish(s)
 	if active[s.player] ~= s then return end
 	active[s.player] = nil
+	-- A blocked route ends the movement and animation together. Leave the
+	-- spent slot cooling down, but release the other actions after braking.
+	if s.slot > 0 and s.player:GetAttribute("ActionEndsAt") == s.ends
+		and workspace:GetServerTimeNow() < s.ends-.15 then
+		s.player:SetAttribute("ActionEndsAt", workspace:GetServerTimeNow()+.15)
+		s.player:SetAttribute("XLR8Action", nil)
+	end
 	s.velocity:Destroy()
 	s.turn:Destroy()
 	s.attachment:Destroy()
@@ -167,20 +177,60 @@ local function finish(s)
 	FX:FireAllClients("End", root, s.started)
 end
 
+-- Aim assist only sets the route. Targets still have to intersect the sweep.
+local function acquire(frame, overlap, ray, range)
+	local best, score
+	for _, part in workspace:GetPartBoundsInRadius(frame.Position, range, overlap) do
+		local _, _, root = target(part)
+		if not root then continue end
+		local delta = root.Position - frame.Position
+		local offset = delta * flat
+		local distance = offset.Magnitude
+		if distance < .1 or distance > range or math.abs(delta.Y) > 4.5 then continue end
+		local alignment = frame.LookVector:Dot(offset.Unit)
+		if alignment < .65 then continue end
+		local weight = distance + (1-alignment)*20
+		if (not score or weight < score) and clear(frame.Position, root.Position, ray) then
+			best, score = root, weight
+		end
+	end
+	return best
+end
+
 local function resolveContacts(s, dt, age)
 	local pos = s.root.Position
 	if (pos - s.last).Magnitude > 18 or math.abs(pos.Y - s.frame.Y) > 5 then return false end
-	if s.slot == 3 then
-		local center = s.frame:PointToWorldSpace(Vector3.new(0,0,-7))
-		if age > 0.09 and clear(pos, center, s.ray) then
-			sweep(s, center, center, Paths.radius[3], center)
+	local slot = s.slot
+	if slot == -1 then s.last = pos return true end
+	local pass, phase, u = Paths.phase(slot, age)
+	if pass ~= s.pass then
+		s.pass, s.count = pass, 0
+		table.clear(s.hit)
+	end
+	local empowered = s.player:GetAttribute("UltimateActive")
+	s.damage = Paths.damageByPass[slot][pass] * (empowered and 1.5 or 1)
+	local radius = Paths.radius[slot] + (empowered and 1.5 or 0)
+	if slot == 2 then
+		local center = s.frame:PointToWorldSpace(Vector3.new(0,0,-6))
+		if age > .09 and clear(pos, center, s.ray) then
+			sweep(s, center, center, Paths.vortexRadius(u, s.range) + radius, center)
 			pull(s, center, dt)
 		end
-	elseif s.slot ~= 1 and age >= Paths.windows[s.slot][1] then
-		sweep(s, s.last, pos, Paths.radius[s.slot])
+	elseif age >= Paths.windows[slot][1] and (slot ~= 1 or phase > .16 and phase < .86) then
+		sweep(s, s.last, pos, radius)
 	end
 	s.last = pos
 	return true
+end
+
+-- Turn back to the target between passes, but never teleport or chase a
+-- target around a corner. Limit tracking to a small shift of the original mark.
+local function track(s, dt)
+	if not s.mark or not s.mark.Parent or not target(s.mark) then return end
+	local desired = (s.mark.Position - s.center) * flat
+	if desired.Magnitude > 10 or not clear(s.root.Position, s.mark.Position, s.ray) then return end
+	local delta = desired - s.shift
+	if delta.Magnitude > .01 then s.shift += delta.Unit * math.min(dt * 14, delta.Magnitude) end
 end
 
 local function step(s, dt, now)
@@ -189,8 +239,11 @@ local function step(s, dt, now)
 		or not root.Parent or not s.velocity.Parent then return finish(s) end
 	local age = now - s.started
 	if not resolveContacts(s, dt, age) or now >= s.ends then return finish(s) end
-	local a, b = Paths.offset(s.slot, age + dt)
-	local point = s.frame:PointToWorldSpace(Vector3.new(a,0,b))
+	track(s, dt)
+	local a, b = Paths.offset(s.slot, age + dt, s.range, s.ultimate)
+	local point = s.frame:PointToWorldSpace(Vector3.new(a,0,b)) + s.shift
+	local straighten = s.ends - now < .17
+	if straighten then s.turn.CFrame = s.frame.Rotation end
 	local displacement = (point - root.Position) * flat
 	local distance = displacement.Magnitude
 	if distance < 0.05 then
@@ -198,7 +251,7 @@ local function step(s, dt, now)
 		return
 	end
 	local heading = displacement.Unit
-	local travel = math.min(distance, 120 * dt)
+	local travel = math.min(distance, 165 * dt)
 	local barrier = workspace:Blockcast(CFrame.new(root.Position), Vector3.new(2.4,3.8,2.4),
 		heading * (travel + 0.35), s.ray)
 	local nextPos = root.Position + heading * travel
@@ -208,7 +261,7 @@ local function step(s, dt, now)
 	end
 	local v = heading * travel / dt
 	s.velocity.PlaneVelocity = Vector2.new(v.X, v.Z)
-	if distance > 0.2 then s.turn.CFrame = CFrame.lookAt(Vector3.zero, heading) end
+	if not straighten and distance > 0.2 then s.turn.CFrame = CFrame.lookAt(Vector3.zero, heading) end
 end
 
 Run.PreSimulation:Connect(function(dt)
@@ -221,7 +274,21 @@ Run.PreSimulation:Connect(function(dt)
 end)
 Players.PlayerRemoving:Connect(function(p) if active[p] then finish(active[p]) end end)
 
-function Combat.start(p, slot, started, ends, direction)
+-- Sample the space around the eye once, rather than stopping at the
+-- outermost lap beside a lantern. Per-step checks still guard the route.
+local function orbitLimit(frame, ray)
+	local eye = CFrame.new(frame.Position + frame.LookVector * 6)
+	local limit = 20
+	for i=0,23 do
+		local a = i * math.pi/12
+		local direction = Vector3.new(math.cos(a),0,math.sin(a))
+		local hit = workspace:Blockcast(eye,Vector3.new(3.3,3.8,3.3),direction*(limit+1),ray)
+		if hit then limit = math.max(7, math.min(limit, hit.Distance-.7)) end
+	end
+	return limit
+end
+
+function Combat.start(p, slot, started, ends)
 	local c = p.Character
 	if not c or not valid(p, c) then return end
 	if active[p] then finish(active[p]) end
@@ -229,12 +296,18 @@ function Combat.start(p, slot, started, ends, direction)
 	if not Combat.canStart(c) then return end
 	local overlap, ray = filters(c)
 	local forward = root.CFrame.LookVector * flat
-	if slot == 1 and typeof(direction) == "Vector3" then
-		local input = direction * flat
-		if input.Magnitude >= 0.1 and input.Magnitude <= 1.01 then forward = input end
-	end
 	if forward.Magnitude < 0.01 then return end
 	local frame = CFrame.lookAt(root.Position, root.Position + forward.Unit)
+	local ultimate = p:GetAttribute("UltimateActive") == true
+	local range, mark = slot == 2 and orbitLimit(frame, ray) or 17, nil
+	if slot == 1 then
+		mark = acquire(frame, overlap, ray, ultimate and 38 or 28)
+		if mark then
+			local aim = (mark.Position-root.Position) * flat
+			frame = CFrame.lookAt(root.Position, root.Position+aim)
+			range = aim.Magnitude
+		end
+	end
 	root:SetNetworkOwner(nil)
 	local att = Instance.new("Attachment")
 	att.Name = "XLR8Drive"
@@ -258,10 +331,11 @@ function Combat.start(p, slot, started, ends, direction)
 	turn.Parent = root
 	active[p] = {player=p, character=c, body=c.AlienBody, humanoid=c.Humanoid, root=root,
 		rotate=c.Humanoid.AutoRotate, frame=frame, velocity=drive, attachment=att, turn=turn,
-		last=root.Position, slot=slot, damage=damage[slot], started=started, ends=ends,
-		overlap=overlap, ray=ray, count=0, hit={}, pull={}}
+		last=root.Position, slot=slot, ultimate=ultimate, started=started, ends=ends,
+		overlap=overlap, ray=ray, count=0, hit={}, pull={}, staggered={},
+		mark=mark, center=frame.Position+frame.LookVector*range, shift=Vector3.zero, range=range}
 	c.Humanoid.AutoRotate = false
-	FX:FireAllClients("Cast", root, slot, frame, started, ends)
+	FX:FireAllClients("Cast", root, slot, frame, started, ends, ultimate, range)
 end
 
 return Combat

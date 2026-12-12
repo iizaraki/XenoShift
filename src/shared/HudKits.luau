@@ -1,12 +1,20 @@
 --!strict
 -- Display data in the same order as docs/NORMAL_FORM_MOVESETS.md.
-local kits: {[string]: {index: number, level: number, special: string, color: Color3, moves: {string}, cooldowns: {number}, actionTimes: {number}}} = {
+type Kit = {
+	index: number, level: number, special: string, color: Color3, moves: {string},
+	cooldowns: {number}, actionTimes: {number}, ultimateMoves: {string}?,
+	ultraDuration: number?, ultraRecharge: number?, ultimateDuration: number?,
+}
+local kits: {[string]: Kit} = {
 	["Heatblast"] = { index = 1, level = 1, special = "Fire Surf", color = Color3.fromHex("FF9C27"), moves = { "Fireball", "Flame Burst", "Jet Dash", "Flame Pillar", "Firebreak" },
 		cooldowns = { 3, 6, 7, 12, 16 }, actionTimes = { 0.4, 0.65, 0.55, 0.9, 1.1 } },
 	["Four Arms"] = { index = 2, level = 1, special = "Heavy Lift", color = Color3.fromHex("FF5151"), moves = { "Four-Hit Rush", "Twin Uppercut", "Thunderclap", "Seismic Slam", "Grab and Toss" },
 		cooldowns = { 5, 6, 8, 13, 16 }, actionTimes = { 0.95, 0.65, 0.7, 1.15, 1.3 } },
-	["XLR8"] = { index = 3, level = 1, special = "Ultra Speed", color = Color3.fromHex("4BEDFF"), moves = { "Quick Step", "Passing Strike", "Vortex Run", "Redline Rush", "Skid Sweep" },
-		cooldowns = { 3, 4, 8, 11, 13 }, actionTimes = { 0.25, 0.35, 0.8, 0.75, 0.6 } },
+	["XLR8"] = { index = 3, level = 1, special = "Ultra Speed", color = Color3.fromHex("4BEDFF"),
+		moves = { "Passing Strike", "Vortex Run", "Redline Rush", "Skid Sweep" },
+		ultimateMoves = { "Arc Relay", "Ion Cyclone", "Thunder Run", "Volt Break" },
+		cooldowns = { 10, 16, 14, 13 }, actionTimes = { 3.6, 6, 4, 4.5 },
+		ultraDuration = 15, ultraRecharge = 25, ultimateDuration = 30 },
 	["Diamondhead"] = { index = 4, level = 8, special = "Crystal Architect", color = Color3.fromHex("48F8C3"), moves = { "Shard Volley", "Blade Sweep", "Ricochet Shard", "Fault Spire", "Crystal Vise" },
 		cooldowns = { 4, 5, 7, 12, 16 }, actionTimes = { 0.5, 0.55, 0.55, 0.9, 1.1 } },
 	["Cannonbolt"] = { index = 5, level = 11, special = "Roll Up", color = Color3.fromHex("FFD44B"), moves = { "Bank Shot", "Shell Hop", "Brake Spin", "Wrecking Run", "Drop Ball" },

@@ -4,7 +4,7 @@ local Players = game:GetService("Players")
 local Replicated = game:GetService("ReplicatedStorage")
 local remote = Instance.new("RemoteEvent")
 remote.Name = "XLR8Input"
-local moves = {"QuickStep", "PassingStrike", "VortexRun", "RedlineRush", "SkidSweep"}
+local moves = {"PassingStrike", "VortexRun", "RedlineRush", "SkidSweep"}
 local punches = {20, 23, 27}
 local kit = require(Replicated:WaitForChild("HudKits")).XLR8
 local sessions = {}
@@ -14,10 +14,11 @@ end
 
 local function speed(p, s)
 	if sessions[p] ~= s or p:GetAttribute("ActiveAlien") ~= "XLR8" then return end
-	local base = p:GetAttribute("FormSpeed") or 36
+	local boosted = p:GetAttribute("UltimateActive")
+	local base = boosted and 48 or p:GetAttribute("FormSpeed") or 36
 	local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
 	if h then
-		h.WalkSpeed = s.guard and 10 or s.ultra and 84 or s.sprint and 56 or base
+		h.WalkSpeed = s.guard and 10 or s.ultra and (boosted and 150 or 112) or s.sprint and (boosted and 74 or 56) or base
 	end
 end
 
@@ -37,17 +38,20 @@ local function attach(p)
 		end
 	end
 	p:GetAttributeChangedSignal("ActiveAlien"):Connect(reset)
+	p:GetAttributeChangedSignal("UltimateActive"):Connect(function()
+		if sessions[p] then speed(p, sessions[p]) end
+	end)
 	reset()
 end
 Players.PlayerAdded:Connect(attach)
 Players.PlayerRemoving:Connect(function(p) sessions[p] = nil end)
 for _, p in Players:GetPlayers() do attach(p) end
 
-script.Parent:WaitForChild("MoveCooldowns"):WaitForChild("MoveStarted").Event:Connect(function(p, form, slot, ends, _, direction)
+script.Parent:WaitForChild("MoveCooldowns"):WaitForChild("MoveStarted").Event:Connect(function(p, form, slot, ends)
 	if form == "XLR8" and sessions[p] and moves[slot] then
 		local started = ends - kit.actionTimes[slot]
 		p:SetAttribute("XLR8Action", moves[slot] .. "@" .. string.format("%.4f", started))
-		Combat.start(p, slot, started, ends, direction)
+		Combat.start(p, slot, started, ends)
 	end
 end)
 
@@ -89,12 +93,14 @@ remote.OnServerEvent:Connect(function(p, action, held)
 		cue(p, "Punch0" .. variant, t, punches[variant]/60 + (s.punch == 4 and 0.38 or 0))
 		Combat.punch(p, variant)
 	elseif action == "Ultra" and t >= (p:GetAttribute("XLR8UltraReady") or 0) then
+		if not Combat.canStart(c) then return end
 		s.ultra = true
 		p:SetAttribute("XLR8UltraAt", t)
-		p:SetAttribute("XLR8UltraReady", t + 14)
-		cue(p, "UltraSpeedEnter", t, 0.3)
+		p:SetAttribute("XLR8UltraReady", t + kit.ultraDuration + kit.ultraRecharge)
+		cue(p, "UltraSpeedEnter", t, 0.4)
+		Combat.start(p, -1, t, t + 0.4)
 		speed(p, s)
-		task.delay(5, function()
+		task.delay(kit.ultraDuration, function()
 			if sessions[p] ~= s then return end
 			s.ultra = false
 			p:SetAttribute("XLR8UltraAt", nil)

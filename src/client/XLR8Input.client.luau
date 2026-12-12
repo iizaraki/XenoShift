@@ -1,6 +1,8 @@
 -- XLR8 action intent. Numbered moves continue through CombatHud and MoveCooldowns.
 local p = game:GetService("Players").LocalPlayer
 local Input = game:GetService("UserInputService")
+local Tweens = game:GetService("TweenService")
+local kit = require(game:GetService("ReplicatedStorage"):WaitForChild("HudKits")).XLR8
 local remote = game:GetService("ReplicatedStorage"):WaitForChild("XLR8Input")
 local hud = p:WaitForChild("PlayerGui"):WaitForChild("CombatHUD")
 local menu = hud:WaitForChild("Selector")
@@ -75,10 +77,66 @@ Input.InputEnded:Connect(function(input)
 	local name = active[input]
 	if name then active[input] = nil request(name, false) end
 end)
+
+-- Keep the special independent of the numbered slots and their shared cooldowns.
+local deck = hud:WaitForChild("CombatDeck")
+local special = deck.Move5:Clone()
+special.Name = "Ultra"
+special.Visible = false
+special.Position = UDim2.fromOffset(436, 88)
+special.Key.Text, special.KeyShadow.Text = "R", "R"
+special.MoveName.Text = string.upper(kit.special)
+special.Bypass0.Visible, special.Bypass1.Visible = false, false
+special.Activated:Connect(function() request("Ultra", true) end)
+special.Parent = deck
+local touch = pad.Ultra
+local strip = special.Channel:Clone()
+strip.Position = UDim2.fromOffset(8, 40)
+strip.Parent = touch
+special.Cooldown:Clone().Parent = touch
+local lime = special.Channel.BackgroundColor3
+local white = special.Key.TextColor3
+local animation
+local function showSpeed()
+	if animation then animation:Cancel() animation = nil end
+	if not enabled() then return end
+	local button = pad.Visible and touch or special
+	local key = pad.Visible and touch or special.Key
+	local width = pad.Visible and 36 or 56
+	local channel, shade = button.Channel, button.Cooldown
+	local now = workspace:GetServerTimeNow()
+	local activeLeft = (p:GetAttribute("XLR8UltraAt") or 0) + kit.ultraDuration - now
+	local rechargeLeft = (p:GetAttribute("XLR8UltraReady") or 0) - now
+	key.TextColor3 = activeLeft > 0 and lime or white
+	shade.Visible = activeLeft <= 0 and rechargeLeft > 0
+	channel.Size = UDim2.fromOffset(width, 3)
+	if activeLeft > 0 then
+		-- Drain the green strip first. Only the subsequent recharge shades the tile.
+		channel.Size = UDim2.fromOffset(width * math.min(activeLeft / kit.ultraDuration, 1), 3)
+		animation = Tweens:Create(channel, TweenInfo.new(activeLeft, Enum.EasingStyle.Linear),
+			{Size = UDim2.fromOffset(0, 3)})
+	elseif rechargeLeft > 0 then
+		local duration = math.min(rechargeLeft, kit.ultraRecharge)
+		shade.Size = UDim2.fromScale(1, duration / kit.ultraRecharge)
+		local info = TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.Out,
+			0, false, rechargeLeft - duration)
+		animation = Tweens:Create(shade, info, {Size = UDim2.fromScale(1, 0)})
+	else
+		return
+	end
+	animation.Completed:Once(function(status)
+		if status == Enum.PlaybackState.Completed then showSpeed() end
+	end)
+	animation:Play()
+end
 local function update()
 	if not enabled() then release() table.clear(active) end
 	pad.Visible = enabled() and Input.PreferredInput == Enum.PreferredInput.Touch
+	special.Visible = enabled() and not pad.Visible
+	showSpeed()
 end
+p:GetAttributeChangedSignal("XLR8UltraAt"):Connect(showSpeed)
+p:GetAttributeChangedSignal("XLR8UltraReady"):Connect(showSpeed)
 p:GetAttributeChangedSignal("ActiveAlien"):Connect(update)
 menu:GetPropertyChangedSignal("Visible"):Connect(update)
 Input:GetPropertyChangedSignal("PreferredInput"):Connect(update)
