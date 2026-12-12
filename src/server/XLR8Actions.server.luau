@@ -1,4 +1,5 @@
--- Server owns timings and mobility. These animation cues never award damage or meter.
+-- Only admitted actions reach the movement and hit resolver.
+local Combat = require(script.Parent:WaitForChild("XLR8Combat"))
 local Players = game:GetService("Players")
 local Replicated = game:GetService("ReplicatedStorage")
 local remote = Instance.new("RemoteEvent")
@@ -42,9 +43,11 @@ Players.PlayerAdded:Connect(attach)
 Players.PlayerRemoving:Connect(function(p) sessions[p] = nil end)
 for _, p in Players:GetPlayers() do attach(p) end
 
-script.Parent:WaitForChild("MoveCooldowns"):WaitForChild("MoveStarted").Event:Connect(function(p, form, slot, ends)
+script.Parent:WaitForChild("MoveCooldowns"):WaitForChild("MoveStarted").Event:Connect(function(p, form, slot, ends, _, direction)
 	if form == "XLR8" and sessions[p] and moves[slot] then
-		p:SetAttribute("XLR8Action", moves[slot] .. "@" .. string.format("%.4f", ends - kit.actionTimes[slot]))
+		local started = ends - kit.actionTimes[slot]
+		p:SetAttribute("XLR8Action", moves[slot] .. "@" .. string.format("%.4f", started))
+		Combat.start(p, slot, started, ends, direction)
 	end
 end)
 
@@ -84,6 +87,7 @@ remote.OnServerEvent:Connect(function(p, action, held)
 		s.punch = s.punch % 4 + 1
 		local variant = (s.punch - 1) % 3 + 1
 		cue(p, "Punch0" .. variant, t, punches[variant]/60 + (s.punch == 4 and 0.38 or 0))
+		Combat.punch(p, variant)
 	elseif action == "Ultra" and t >= (p:GetAttribute("XLR8UltraReady") or 0) then
 		s.ultra = true
 		p:SetAttribute("XLR8UltraAt", t)

@@ -246,7 +246,13 @@ for i, key in keys do
 		local form = currentName()
 		local timers = deadlines[form]
 		if now < busyUntil or (timers and now < (timers[i] or 0)) then return end
-		moveInput:FireServer(form, i)
+		local direction
+		if form == "XLR8" and i == 1 then
+			local character = player.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			direction = humanoid and humanoid.MoveDirection
+		end
+		moveInput:FireServer(form, i, direction)
 	end)
 end
 

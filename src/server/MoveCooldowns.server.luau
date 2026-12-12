@@ -3,6 +3,8 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local kits = require(ReplicatedStorage:WaitForChild("HudKits"))
 
+local Combat = require(script.Parent:WaitForChild("XLR8Combat"))
+
 local input = Instance.new("RemoteEvent")
 input.Name = "MoveInput"
 local started = Instance.new("BindableEvent")
@@ -14,7 +16,7 @@ Players.PlayerRemoving:Connect(function(player)
 	sessions[player] = nil
 end)
 
-input.OnServerEvent:Connect(function(player, form, slot)
+input.OnServerEvent:Connect(function(player, form, slot, direction)
 	local now = workspace:GetServerTimeNow()
 	local state = sessions[player]
 	if not state then
@@ -34,6 +36,17 @@ input.OnServerEvent:Connect(function(player, form, slot)
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.Health <= 0 or not character:IsDescendantOf(workspace) then return end
 
+	if form == "XLR8" then
+		if not Combat.canStart(character) then return end
+		if slot == 1 and direction ~= nil then
+			if typeof(direction) ~= "Vector3" or not (direction.Magnitude <= 1.01) then return end
+		else
+			direction = nil
+		end
+	else
+		direction = nil
+	end
+
 	local timers = state.cooldowns[form]
 	if not timers then
 		timers = {}
@@ -52,7 +65,7 @@ input.OnServerEvent:Connect(function(player, form, slot)
 	end
 	timers[slot] = cooldownStart + kit.cooldowns[slot]
 	input:FireClient(player, form, slot, state.busyUntil, timers[slot])
-	started:Fire(player, form, slot, state.busyUntil, timers[slot])
+	started:Fire(player, form, slot, state.busyUntil, timers[slot], direction)
 end)
 
 -- Expose the remote only once its handler is ready.

@@ -45,14 +45,14 @@ Run [play-transformations.luau](../tools/studio/play-transformations.luau) on th
 
 ## Install in the existing place
 
-Keep the existing `StarterGui.CombatHUD`, imported meshes and city scripts. Use the service names below when updating the scripts through Studio MCP in Edit mode. Update existing instances in place and avoid duplicates. The [Rojo build manifest](../tools/studio/transformations.project.json) also builds a folder containing the same fourteen sources for inspection. It contains no city or imported meshes.
+Keep the existing `StarterGui.CombatHUD`, imported meshes and city scripts. Use the service names below when updating the scripts through Studio MCP in Edit mode. Update existing instances in place and avoid duplicates. The [Rojo build manifest](../tools/studio/transformations.project.json) also builds a folder containing the same nineteen sources for inspection. It contains no city or imported meshes.
 
 | Location | Instance class | Names |
 | --- | --- | --- |
-| ReplicatedStorage | ModuleScript | HudKits, SelectorController, XLR8Clips |
-| ServerScriptService | ModuleScript | HudCharge, TransformationRules, RosterVisual, TransformationAudio |
-| ServerScriptService | Script | MoveCooldowns, Transformations, XLR8Actions |
-| StarterPlayer → StarterPlayerScripts | LocalScript | CombatHud, TransformationEffects, XLR8Motion, XLR8Input |
+| ReplicatedStorage | ModuleScript | HudKits, SelectorController, XLR8Clips, XLR8Paths, VFXEmit |
+| ServerScriptService | ModuleScript | HudCharge, TransformationRules, RosterVisual, TransformationAudio, XLR8Combat |
+| ServerScriptService | Script | MoveCooldowns, Transformations, XLR8Actions, XLR8Practice |
+| StarterPlayer → StarterPlayerScripts | LocalScript | CombatHud, TransformationEffects, XLR8Motion, XLR8Input, XLR8Effects |
 
 Run [verify-transformations.luau](../tools/studio/verify-transformations.luau) in Edit mode. It checks the parked models without adding bodies to the city. Inspect each printed height against the [lineup](STUDIO_ROSTER_LINEUP.md). An ambiguous model needs its integer `RosterIndex` set. The visual normally infers its forward direction from paired bones. A template can specify `FacingYaw` in degrees for the original model’s facing direction if needed. Supply the owner’s numeric audio ID as a string on each template’s `RevealSoundId` attribute when available.
 
@@ -60,7 +60,7 @@ Run [verify-transformations.luau](../tools/studio/verify-transformations.luau) i
 
 [Transformations](../src/server/Transformations.server.luau) creates a single TransformInput event. The client sends only the requested name and the form it saw at confirmation. The server verifies the expected form, rate limit, availability, action window, living character and clearance. The server alone changes ActiveAlien, watch charge and the move kit. [MoveCooldowns](../src/server/MoveCooldowns.server.luau) rejects human and mismatched move requests.
 
-[RosterVisual](../src/server/RosterVisual.luau) clones the parked rig and measures visible mesh bounds. It keeps the imported bones and motors, attaches each connected assembly to the player's movement root and hides the original appearance while retaining health and controls. Returning to human restores the saved properties. [TransformationEffects](../src/client/TransformationEffects.client.luau) adjusts local framing and shows nearby players a short green reveal. The hover forms have fixed visual clearance. Animation for forms beyond XLR8, flight, giant-scale movement collision, combat hitboxes and full cinematics remain separate work. The existing humanoid still provides movement and physical collision.
+[RosterVisual](../src/server/RosterVisual.luau) clones the parked rig and measures visible mesh bounds. It keeps the imported bones and motors, attaches each connected assembly to the player's movement root and hides the original appearance while retaining health and controls. Returning to human restores the saved properties. [TransformationEffects](../src/client/TransformationEffects.client.luau) adjusts local framing and shows nearby players a short green reveal. The hover forms have fixed visual clearance. Animation for forms beyond XLR8, flight, giant-scale movement collision, combat for the other forms and full cinematics remain separate work. The existing humanoid still provides movement and physical collision.
 
 [TransformationRules](../src/server/TransformationRules.luau) holds provisional form durations, independent reuse times and hover offsets. Timers use server time and survive death within the session. Offline persistence and cross-server recovery are pending. Run `luau tools/tests/TransformationRules.test.luau` to verify the clock math.
 

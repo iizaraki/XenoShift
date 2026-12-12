@@ -46,7 +46,7 @@ The five moves follow [the normal kit](../../../../docs/NORMAL_FORM_MOVESETS.md)
 | 1–5 | The five animations in the move table, after server acceptance |
 | R | Ultra Speed entry, 84 studs/s while active and exit after five seconds. The next activation opens 14 seconds after the first. |
 
-[Guard in Play](../../../../docs/images/xlr8-guard-in-play.jpg) · [Touch controls](../../../../docs/images/xlr8-mobile-controls.jpg). Guard, Sprint, Punch and Ultra Speed have separate touch targets. Speeds and timing are provisional. Damage, blocking damage, targeting, forced paths and projectile effects remain separate work.
+[Guard in Play](../../../../docs/images/xlr8-guard-in-play.jpg) · [Touch controls](../../../../docs/images/xlr8-mobile-controls.jpg). Guard, Sprint, Punch and Ultra Speed have separate touch targets. Speeds and timing are provisional. The [combat playtest](../../../../docs/XLR8_COMBAT.md) adds server movement, punch contacts, guard checks, practice enemies and local effects.
 
 Run [play-xlr8.luau](../../../../tools/studio/play-xlr8.luau) on a Play client with XLR8 idle, all cooldowns clear and 550 studs of empty space toward world −Z. A temporary 1,500-stud platform above the map was used in testing. This drives inputs and movement, checks recovery and guard, samples the forearm relative to the player root and records field of view. The test observed 17 clips, over two studs of forearm travel, and FOV near 77°, 82° and 86°. Guard and sprint are held controls. Test two-client visibility separately.
 
