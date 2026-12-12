@@ -47,8 +47,8 @@ Studio omitted unweighted controls from five normal-form exports:
 
 The open-wing Big Chill check does not cover the separate cloaked export. Recreate required attack-effect sockets as Attachments from the source offsets before wiring combat VFX. All 20 imports arrived without an Animator. Gameplay controllers, clip playback, collisions and full-body visual deformation still need testing. Atomix’s elbow bends were checked visually during the liquid test.
 
-## Reviewing the place
+## Checkpoint 9 scene
 
-Press **Play** and look across from SpawnLocation toward `Workspace.Atomix` at approximately `(0, 0, -17)`. Only his display root is anchored. The original imports for the other 19 normal forms are still stacked at the import location under models named `Scene`; their unanchored roots make that arrangement unsuitable for a gameplay lineup. Atomix’s non-reactor armor and outline meshes display in gray in the imported place. Restore those material colors from the Blender source during the character setup pass.
+Checkpoint 9 placed Atomix at approximately `(0, 0, -17)` and left the other imports stacked under models named `Scene`. [The current lineup](STUDIO_ROSTER_LINEUP.md) uses the replacement set in a scaled and colored lineup across from spawn.
 
 [See the Atomix setup and playtest recording](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).

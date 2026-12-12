@@ -30,7 +30,7 @@ The full-body check sampled 17 poses plus independent 90° bends of both elbows 
 
 ## Animated liquid in Roblox Studio
 
-The six green chambers animate in XenoShift place `111745467845008`, saved version **9**. In Studio press **Play** and look toward `Workspace.Atomix`, 17 studs from spawn on the negative Z side. His visible height is 7.02 studs. The display root is anchored.
+The six green chambers animate in XenoShift place `111745467845008`. At checkpoint **15**, the replacement `Workspace.Atomix` stands between Way Big and Alien X, near `(106.8, 0, -28)`. His visible height is 11 studs. Press **Play** and walk along the lineup to see the bubbles move. The display root is anchored.
 
 [Watch the liquid circulate during the bent-arm playtest](Atomix_Studio_Liquid.mp4) · [Client script](../../../src/client/AtomixLiquid.client.luau) · [Original reactor tile](Atomix_ReactorCells.png).
 
@@ -45,4 +45,4 @@ The Edit model carries the `AtomixReactorLiquid` tag on each of the six MeshPart
 
 For a fresh GLB import, tag the six named MeshParts and install the linked LocalScript in StarterPlayerScripts. Clones of the prepared Studio model inherit the tags. Use an unanchored root when building a playable character.
 
-In a Studio client, all 36 projections changed offset, both forearm canisters kept the moving pattern through elbow bends, and the client clone created one set of projections. Removing and restoring a chamber tag removed and restored its projections. The saved rig is in its rest pose. Atomix’s imported armor and outlines currently display in gray and still need their Blender colors restored. [Roster rig and scale measurements](../../../docs/STUDIO_IMPORT_CHECK.md).
+In a Studio client, all 36 projections changed offset, both forearm canisters kept the moving pattern through elbow bends, and the client clone created one set of projections. Removing and restoring a chamber tag removed and restored its projections. The saved rig is in its rest pose. The current import uses the source green casings, ivory ceramic armor, dark undersuit and bright optics. [Roster heights and Studio materials](../../../docs/STUDIO_ROSTER_LINEUP.md).
