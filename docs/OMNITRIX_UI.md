@@ -1,6 +1,6 @@
 # Omnitrix selector
 
-[Open the editable Figma file](https://www.figma.com/design/WAaNimAxSBbJ1U0OkWtD3H/XenoShift-Omnitrix?node-id=2-3). The **Framewisp / Import** page has nine clean frames. **Play / Omnitrix** contains the clickable prototype and its components. Keep the prototype page out of the Studio import.
+[Open the editable Figma file](https://www.figma.com/design/WAaNimAxSBbJ1U0OkWtD3H/XenoShift-Omnitrix?node-id=2-3). **Framewisp / Import** has nine original screen layouts and 27 earlier individual HUD frames. Use [checkpoint 40](#studio-watch-checkpoint) for the current gameplay HUD. The Figma watch and full-charge controls still show an earlier design because the Starter plan blocked the last edit. **Play / Omnitrix** contains the clickable prototype and its components. Keep the prototype page out of the Studio import.
 
 | Try it in Figma | Frame size | Watch HUD | First ten | Last ten |
 | --- | --- | --- | --- | --- |
@@ -12,10 +12,10 @@
 
 ### Review the flow
 
-1. Tap or click the watch in the upper right. The dial opens with Heatblast highlighted.
+1. Tap or click the watch at the top center. The dial opens with Heatblast highlighted.
 2. Choose a power symbol. The ring, name, DNA number and special update together. Each page follows the [roster](ALIEN_ROSTER.md) in clockwise order from the top. The specials come from the [normal-form movesets](NORMAL_FORM_MOVESETS.md).
 3. Use either arrow to switch between pages. The second starts with Lodestar and ends with Alien X.
-4. Press **Select** or the central watch to return to the HUD with the chosen name. Reopen the watch to review that selection. The close button returns to the initial HUD in this prototype.
+4. Press **Select** or the central watch to return to the HUD with the chosen move names and accent color. Reopen the watch to review that selection. The close button returns to the initial HUD in this prototype.
 
 All 20 entries are open for review. The prototype grants no gameplay unlocks. In Studio the server still needs to check ownership, cooldowns and transformation eligibility.
 
@@ -23,11 +23,11 @@ All 20 entries are open for review. The prototype grants no gameplay unlocks. In
 
 ### Framewisp transfer
 
-The PC watch is already in checkpoint **35**. Use the following setup for a clean rebuild. When continuing from that checkpoint, start with **OmnitrixPC01**. Reimporting a frame with a new code can create a second copy.
+The original PC watch arrived via Framewisp in checkpoint **35**. Its disabled import is kept as an artwork source. For the selector, start with **OmnitrixPC01**. Import one menu at a time. Reimporting a frame with a new code can create a second copy.
 
 1. Open [Framewisp in Figma](https://www.figma.com/community/plugin/1657351737524801007) and sign in with Roblox. Install the [Studio plugin](https://create.roblox.com/store/asset/95374365998986/Framewisp). If the store listing is down, follow [Framewisp’s manual instructions](https://framewisp.com/) for the Studio Plugins folder. Use one copy.
-2. Start with **OmnitrixPCHUD** on the import page. Choose **Send to Studio → Live** in Figma, pair with the Live panel in Studio, and turn on **Live Sync** and **Auto-sync** in Studio. Keep both panels open in Edit mode. Use the manual send on Free. Alternatively, choose **Code** in both plugins for a one-off import. See the [Framewisp guide](https://framewisp.com/docs).
-3. Inspect the new hierarchy in `StarterGui` before sending **OmnitrixPC01** and **OmnitrixPC02** separately. Check that repeat sends update the intended frame. Use the phone frames for the corresponding orientations. Only one layout and one state should be visible at a time.
+2. Select the desired menu frame on the import page. Choose **Send to Studio → Live** in Figma, pair with the Live panel in Studio, and turn on **Live Sync** and **Auto-sync** in Studio. Keep both panels open in Edit mode. Use the manual send on Free. Alternatively, choose **Code** in both plugins for a one-off import. See the [Framewisp guide](https://framewisp.com/docs).
+3. Inspect the hierarchy in `StarterGui` before sending **OmnitrixPC02**. Use the landscape phone menus on mobile. Portrait designs are retained for reference. Only one layout and one state should be visible at a time.
 4. Keep the square wheel proportional and center it within the safe area reserved for it. Verify that touch controls, system insets and the camera leave every button reachable. The phone layouts move the readout beside or below the wheel.
 5. Inspect the text mapping. Bangers is the display face. Static captions and decorative artwork use `_image` for fidelity. Changing fields use `_txt` to remain editable. Check any font substitutions in Studio. Inter carries smaller supporting text.
 
@@ -35,7 +35,7 @@ The PC watch is already in checkpoint **35**. Use the following setup for a clea
 | --- | --- |
 | `CityPreview_ignore` | Preview skyline only. The live city should be visible behind the UI. |
 | `Shade` | Open menus use a 78% opaque dark fill. Check for 0.22 background transparency in Studio. The closed HUD has no shade. |
-| `OpenWatch_button` and `Equipped_txt` | Open the selection wheel and show the chosen name. |
+| `OpenWatch_button` | Open the selection wheel. The green bar below the watch shows remaining charge. |
 | `Slot01_button` through `Slot20_button` | Select a roster index. Keep icons and captions inside their slot. |
 | `Glyph_image` and `Highlight_image` | Normal and focused appearances. Check whether the importer skipped hidden highlight layers. |
 | `AlienName_txt`, `Channel_txt` and `Special_txt` | Update all three fields when focus changes. |
@@ -43,18 +43,55 @@ The PC watch is already in checkpoint **35**. Use the following setup for a clea
 | `Select_button` and `ConfirmWatch_button` | Confirm the highlighted choice. |
 | `Close_button` | Cancel. Preserve the player's actual equipped form in game. |
 
-### Verification and remaining work
-
-MCP checks covered the nine export frames, 60 slot placements, 20 unique names, font families, control bounds and pairwise button overlap. The smallest target was 46 px at the design sizes. These measurements apply to the design canvas. A separate readback traced all 903 click destinations across 123 reachable prototype frames and verified the highlighted slot, name, special and confirmed name for each choice.
-
 ### Studio watch checkpoint
 
-![The imported PC watch in the upper right during Play](images/omnitrix-studio-watch.jpg)
+Open XenoShift place **111745467845008**, Team Create checkpoint **40**. The place was saved without publishing. The full selection wheel remains a [Figma prototype](https://www.figma.com/design/WAaNimAxSBbJ1U0OkWtD3H/XenoShift-Omnitrix?node-id=2-3). The latest HUD is editable under `StarterGui.CombatHUD`.
 
-Open XenoShift place **111745467845008**, Team Create checkpoint **35**. The PC HUD was imported from Figma node `2:2` with Framewisp Code mode, Keep layers, Full screen off and Fit & centre. The watch artwork is `rbxassetid://115510047313922`. The city mockup was excluded, leaving a transparent HUD.
+![PC at full charge with the G prompt](images/combat-hud-pc.jpg)
 
-1. Find `OmnitrixPCHUD` in the Framewisp ScreenGui under `StarterGui`. Its root uses `AnchorPoint = Vector2.new(1, 0.5)` and `Position = UDim2.fromScale(1, 0.5)` to keep the watch near the right edge on wide screens.
-2. Keep the separate ScreenGui containing the previously imported `OmnitrixPortrait02` disabled on startup. This stops that menu from appearing over the watch.
-3. Press Play. Look for `OpenWatch` under `OmnitrixPCHUDContent`. At a 938 × 420 viewport, the button measured about 70 × 85 px and the right margin was 16 px. The image loaded, `Equipped` used Bangers and its text fit. A temporary client listener verified that a mouse click fired `Activated`. The listener was discarded when Play ended.
+![Landscape mobile with the separate activation button above Jump](images/combat-hud-phone.jpg)
 
-The watch has button feedback only. Framewisp did not transfer Figma navigation. Next, transfer the two PC menu frames and connect open, select, page and cancel actions. Test mobile orientation, touch input and server transformation checks separately. This checkpoint was saved without publishing a release.
+The original watch image `rbxassetid://115510047313922` is rotated 90° at the top center. Its green meter has no text or time readout. The lower bar follows the active alien’s color and the move cards use Bangers. Diagonal marks identify the last two attacks that bypass guard. Way Big uses three centered cards. A short burst marks a charge gain and the border pulses at full charge. Reduced motion suppresses these effects.
+
+### Rebuild or replace a part
+
+1. Keep the old Framewisp PC HUD and portrait menu disabled. The [ten individual Roblox exports](../assets/ui/combat-hud/) are editable, script-free replacements. Each file contains one control. The two visibility states use separate controls, `Activate` for PC and `ActivateTouch` for mobile.
+2. For a fresh install, put [HudKits](../src/shared/HudKits.luau) in ReplicatedStorage and [HudCharge](../src/server/HudCharge.luau) in ServerScriptService as ModuleScripts. Run [build-combat-hud.luau](../tools/studio/build-combat-hud.luau) once in the Studio command bar in Edit mode. It builds the whole editable hierarchy, sets `StarterGui.ScreenOrientation` to `LandscapeSensor` and replaces any previously generated template. Back up custom edits first.
+3. Put [CombatHud](../src/client/CombatHud.client.luau) in StarterPlayerScripts as a LocalScript. The client scales controls and handles input. In checkpoint 40 all three scripts and the template are already installed.
+4. To replace a single part, insert the matching model under the parent below, preserving the name and avoiding duplicates. Keep both visibility controls hidden on startup.
+
+| Parent under CombatHUD | Individual files |
+| --- | --- |
+| Root | OpenWatch, ActivateTouch |
+| OpenWatch | WatchCharge |
+| CombatDeck | Ultimate, Activate, Move1, Move2, Move3, Move4, Move5 |
+
+### Test and connect gameplay
+
+Start Play and switch the command bar to **Server**. This temporary test applies damage to a disposable target. Repeat with a different form to check the color and moves.
+
+```luau
+local p = game.Players:GetPlayers()[1]
+local meter = require(game.ServerScriptService.HudCharge)
+meter.setForm(p, nil)
+meter.setForm(p, "Heatblast")
+meter.setWatch(p, 0.78)
+local dummy = Instance.new("Model")
+local target = Instance.new("Humanoid")
+target.RequiresNeck = false
+target.Parent = dummy
+dummy.Parent = workspace
+meter.applyDamage(p, target, 62)
+task.wait(1)
+meter.applyDamage(p, target, 38)
+dummy:Destroy()
+```
+
+- At 62% the activation control stays hidden. At 100% PC shows **Press G to activate**. Mobile shows **Activate** above Jump. The watch stays at 78% throughout this example.
+- Client BindableEvents under CombatHUD are `WatchRequested`, `MoveRequested(index, name)` and `UltimateRequested`. Keys 1–5 and the corresponding buttons emit move requests. The full-charge control and G emit the same activation request. Input alone grants no charge. Without a form assigned, Heatblast is a display preview.
+- The combat resolver must validate eligibility and pass post-guard damage to `HudCharge.applyDamage` exactly once. That method applies damage itself and credits health lost. The provisional threshold is 100 damage per full bar. The server controls `ActiveAlien`, `WatchCharge` and `UltimateCharge`. Form changes reset the lower meter. Call `spendUltimate` only after the server accepts activation.
+- Verified both landscape orientations on a simulated Galaxy A06, all 20 normal kits including text fit and bypass marks, the touch request, and keyboard input on PC. Temporary targets covered blocked damage, self hits, overkill, repeated spending and independent meter values. Physical-device testing remains open.
+
+### Next step
+
+Sync the simplified watch and separate touch button back to Figma when access returns. Update the existing component sources and individual exports before importing more menus. Then connect the watch event to the two-page selector. The live attack resolver, watch depletion, transformation eligibility and ultimate form change still need gameplay implementation.

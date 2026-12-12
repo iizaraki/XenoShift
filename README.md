@@ -12,7 +12,7 @@ The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildi
 
 ## Project documentation
 
-- [Omnitrix selector](docs/OMNITRIX_UI.md) with clickable PC and phone prototypes, previews and Framewisp import instructions.
+- [Omnitrix selector and combat HUD](docs/OMNITRIX_UI.md) with PC and mobile previews, Figma prototypes, [individual Studio exports](assets/ui/combat-hud/) and a rebuild guide.
 - [Production plan](docs/PRODUCTION_PLAN.md): game direction, scripting systems, transformations, art pipeline, city content, tools, milestones, and playtest requirements.
 - [20-alien roster](docs/ALIEN_ROSTER.md) with power tiers, strengths, build order and proposed unlock stages.
 - [Normal-form movesets for all 20 aliens](docs/NORMAL_FORM_MOVESETS.md) with special abilities, unblockables, impact weights, boss roles and PvP counters.
