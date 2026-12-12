@@ -52,6 +52,10 @@ The [normal-form moveset design](NORMAL_FORM_MOVESETS.md) covers all 20 aliens, 
 
 XLR8, Four Arms and Heatblast have a second Blender art pass. Use the revised sources and GLBs linked below for Studio testing. XLR8 has a projecting jaw, blade-shaped claws and a longer tail. Four Arms has a squared chin, fuller forearms and larger hands and feet. Heatblast has raised basalt plates, wider molten channels and a reshaped flame crown. All three exports passed their deformation checks. The next shared art task is to compare scale and ground contact in one Studio test place.
 
+### XLR8 animation handoff
+
+Grounded aliens run whenever moving. Hovering forms keep their glide. [XLR8’s 17 animation clips](../assets/aliens/xlr8/animations/README.md) cover run, sprint, five moves, Ultra Speed, three punches, guard transitions and the ready stance. The independent Blender source and 17 FBXs passed local checks. Studio playback and publishing are pending. Test the clips against the mounted XLR8 rig from [PR #40](https://github.com/iizaraki/XenoShift/pull/40) when Studio MCP reconnects.
+
 ### Heatblast art handoff
 
 **Model and rig complete in Blender.** Use the [Heatblast asset record, source, export, and previews](../assets/aliens/heatblast/README.md). The mesh has 9,888 triangles and the rig has 31 bones. The [head and neck comparison](../assets/aliens/heatblast/Heatblast_Neck.png) shows the shorter throat, projecting chin and reshaped flame crown. The jaw and chest joins passed head-turn and nod checks in the source and GLB. Reuse this asset for the first alien. The next step is to import the supplied GLB into a Studio test place, verify scale and deformation, and record the checkpoint before building movement and transformation gameplay.

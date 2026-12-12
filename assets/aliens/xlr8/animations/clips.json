@@ -1,0 +1,138 @@
+{
+  "XLR8_GuardEnter": {
+    "fps": 60,
+    "frames": 12,
+    "loop": false,
+    "markers": {
+      "Guard": 12
+    }
+  },
+  "XLR8_GuardExit": {
+    "fps": 60,
+    "frames": 13,
+    "loop": false,
+    "markers": {}
+  },
+  "XLR8_GuardHold": {
+    "fps": 60,
+    "frames": 61,
+    "loop": true,
+    "markers": {}
+  },
+  "XLR8_PassingStrike": {
+    "fps": 60,
+    "frames": 22,
+    "loop": false,
+    "markers": {
+      "Contact": 11
+    }
+  },
+  "XLR8_Punch01": {
+    "fps": 60,
+    "frames": 21,
+    "loop": false,
+    "markers": {
+      "Contact": 8
+    }
+  },
+  "XLR8_Punch02": {
+    "fps": 60,
+    "frames": 24,
+    "loop": false,
+    "markers": {
+      "Contact": 10
+    }
+  },
+  "XLR8_Punch03": {
+    "fps": 60,
+    "frames": 28,
+    "loop": false,
+    "markers": {
+      "Contact": 12
+    }
+  },
+  "XLR8_QuickStep": {
+    "fps": 60,
+    "frames": 16,
+    "loop": false,
+    "markers": {
+      "Push": 5,
+      "Brake": 12
+    }
+  },
+  "XLR8_Ready": {
+    "fps": 60,
+    "frames": 109,
+    "loop": true,
+    "markers": {}
+  },
+  "XLR8_RedlineRush": {
+    "fps": 60,
+    "frames": 46,
+    "loop": false,
+    "markers": {
+      "Launch": 14,
+      "Brake": 38
+    }
+  },
+  "XLR8_Run": {
+    "fps": 60,
+    "frames": 29,
+    "loop": true,
+    "markers": {
+      "LeftContact": 1,
+      "RightContact": 15
+    }
+  },
+  "XLR8_SkidSweep": {
+    "fps": 60,
+    "frames": 37,
+    "loop": false,
+    "markers": {
+      "Contact": 20
+    }
+  },
+  "XLR8_Sprint": {
+    "fps": 60,
+    "frames": 21,
+    "loop": true,
+    "markers": {
+      "LeftContact": 1,
+      "RightContact": 11
+    }
+  },
+  "XLR8_UltraSpeed": {
+    "fps": 60,
+    "frames": 17,
+    "loop": true,
+    "markers": {
+      "LeftContact": 1,
+      "RightContact": 9
+    }
+  },
+  "XLR8_UltraSpeedEnter": {
+    "fps": 60,
+    "frames": 19,
+    "loop": false,
+    "markers": {
+      "Launch": 9
+    }
+  },
+  "XLR8_UltraSpeedExit": {
+    "fps": 60,
+    "frames": 19,
+    "loop": false,
+    "markers": {
+      "Brake": 6
+    }
+  },
+  "XLR8_VortexRun": {
+    "fps": 60,
+    "frames": 49,
+    "loop": false,
+    "markers": {
+      "Bank": 10,
+      "Release": 40
+    }
+  }
+}

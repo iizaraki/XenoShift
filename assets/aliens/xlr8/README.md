@@ -6,6 +6,10 @@ Third alien in XenoShift’s build order. This original-series model uses the op
 
 ![XLR8 in a running stride](XLR8_Stride.png)
 
+## Animation
+
+The [17-clip library](animations/README.md) includes the run and sprint cycles, all five normal moves, Ultra Speed, three punches and the guard sequence. [Watch the motion study](animations/XLR8_Motion.mp4).
+
 ## Files
 
 | File | Use |
@@ -29,4 +33,4 @@ Open the Blender file, enable viewport overlays, select `XLR8_Rig` in the Outlin
 
 The textured character has 11,400 triangles. The skinned contour adds 2,864 for a total of 14,264 triangles across two meshes on the same 32-bone rig. The saved source and GLB include the color atlas. The contour followed the head, articulated tail and both arms in the source and a fresh GLB import. Vertex weights summed to one within 0.0002. Seven isolated rotations covered the head, tail, left and right thighs, left roller and both upper arms. In each check the intended geometry moved and the comparison geometry stayed in place.
 
-Import the GLB beside Heatblast in a Studio test place. Check scale, wheel contact with the ground and tail clearance through a stride. View the jaw and claws against both light and dark backgrounds with backface culling enabled on the ink mesh. Record the place checkpoint and asset IDs after import. Studio testing, locomotion animation and speed gameplay are pending.
+The current [Studio lineup](../../../docs/STUDIO_ROSTER_LINEUP.md) has the outline-free XLR8 at 5.5 studs. Verify the [animation library](animations/README.md) on that import when Studio is available.
