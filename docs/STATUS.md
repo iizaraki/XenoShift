@@ -2,6 +2,8 @@
 
 ## Current milestone
 
+The project uses a [slightly realistic visual style](PRODUCTION_PLAN.md#visual-direction). Keep the HUD readable against the city, with dark panels, subtle depth and colored energy cues. Checkpoint 40 predates this decision. The next UI pass should apply it to the combat HUD and wire the two-page selector.
+
 Studio checkpoint **40** contains the [editable combat HUD](OMNITRIX_UI.md#studio-watch-checkpoint). The rotated watch has a green meter and the lower bar follows the selected alien. Full charge reveals G on PC or a separate mobile button. Mobile follows both landscape orientations. All 20 normal move layouts passed the Studio phone simulation. The [ten individual exports](../assets/ui/combat-hud/) and Luau sources are in this branch. The full selector is still a Figma prototype. Next, sync the revised design to Figma when MCP access is available and connect the watch to the wheel. Combat and transformation systems still need to consume the input requests.
 
 Studio checkpoint **32** contains the [10,000 × 10,000-stud city](CITY.md) with 99 dispersed skyscrapers, 88 whole-lot complexes and a visible 40-stud boundary. Times Square now spans two blocks east of spawn. The 24-minute day and night cycle fades the lamps, sign lighting and office windows at dusk and dawn. See the [Studio guide](CITY.md#rebuild-and-test) for the build order and test scripts. All 20 display rigs are stored in `ServerStorage.ParkedAlienRoster`. The next playable encounter is the Heatblast robbery in Meridian Bank. [PC and mobile simulation tests](CITY_PERFORMANCE.md) cover the optimized window lighting. Physical phone performance remains to be measured before release.

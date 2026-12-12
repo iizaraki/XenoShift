@@ -2,6 +2,10 @@
 
 XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. The first playable release supports solo and cooperative PvE. Boss encounters and PvP are planned for later.
 
+## Visual direction
+
+XenoShift has a **slightly realistic** look. City streets, lighting and surface materials give the world a sense of scale. The watch and combat controls use dark panels, subtle depth and restrained highlights. Green identifies watch charge, and each alien’s accent color identifies their moves and ultimate meter. See the [art and UI guide](docs/PRODUCTION_PLAN.md#visual-direction).
+
 ## City in Studio
 
 [![The new Times Square at night](docs/images/city-square-night.jpg)](docs/CITY.md)
