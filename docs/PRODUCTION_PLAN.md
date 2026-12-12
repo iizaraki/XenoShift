@@ -99,7 +99,7 @@ Preserve health percentage when switching. Define brief transition protection an
 
 Use a **slightly realistic** style across the city, characters, effects and HUD. Keep familiar silhouettes easy to recognize at gameplay distance. Ground the city with believable proportions, material changes and light that responds to the time of day.
 
-For the watch and move controls, use graphite panels, a shallow bevel and a narrow rim highlight. Keep Bangers for prominent labels and numbers. Reserve green for watch energy and use the alien’s own color on the lower meter and move controls. Avoid heavy comic outlines, halftone dots, bright chrome and constant flashing.
+Use square move cards and alien buttons with small corner radii. Arrange the buttons around the circular watch dial. Keep meter ends nearly square. Use graphite panels, a shallow bevel and a narrow rim highlight. Keep Bangers for prominent labels and numbers. Reserve green for watch energy and use the alien’s own color on the lower meter and move controls. Avoid heavy comic outlines, halftone dots, bright chrome and constant flashing.
 
 Show a brief light sweep on a confirmed hit and a restrained pulse when full. Keep the watch meter free of text and timers. At full charge show **Press G to activate** on PC and a separate **Activate** button on mobile. Check legibility in sunlight and at night on PC and both landscape phone orientations.
 

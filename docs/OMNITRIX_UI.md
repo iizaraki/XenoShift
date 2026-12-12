@@ -1,6 +1,6 @@
 # Omnitrix selector
 
-[Open the editable Figma file](https://www.figma.com/design/WAaNimAxSBbJ1U0OkWtD3H/XenoShift-Omnitrix?node-id=2-3). **Framewisp / Import** has nine original screen layouts and 27 earlier individual HUD frames. Use [checkpoint 42](#studio-watch-checkpoint) for the current gameplay HUD. The Figma watch and full-charge controls still show an earlier design. The Starter plan limit blocked the last edit. Review the Studio previews below before sending any new frames. **Play / Omnitrix** contains the clickable prototype and its components. Keep the prototype page out of the Studio import.
+[Open the editable Figma file](https://www.figma.com/design/WAaNimAxSBbJ1U0OkWtD3H/XenoShift-Omnitrix?node-id=2-3). **Framewisp / Import** has nine original screen layouts and 27 earlier individual HUD frames. Use [checkpoint 43](#studio-watch-checkpoint) for the current gameplay HUD. Figma still shows the earlier rounded controls and an earlier watch and charge design. The Starter plan limit blocked the last edit. Review the Studio previews below before sending any new frames. **Play / Omnitrix** contains the clickable prototype and its components. Keep the prototype page out of the Studio import.
 
 | Try it in Figma | Frame size | Watch HUD | First ten | Last ten |
 | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ The original PC watch arrived via Framewisp in checkpoint **35**. Its disabled i
 
 ### Studio watch checkpoint
 
-Open XenoShift place **111745467845008**, Team Create checkpoint **42**. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
+Open XenoShift place **111745467845008**, Team Create checkpoint **43**. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
 
 ![Second page of the Studio selector with Alien X highlighted](images/selector-studio-pc.jpg)
 
@@ -57,14 +57,14 @@ With no server form assigned, Studio previews the chosen moves and color. The wh
 
 ![Landscape mobile with the separate activation button above Jump](images/combat-hud-phone.jpg)
 
-The original watch image `rbxassetid://115510047313922` is rotated 90° at the top center. Its green meter has no text or time readout. The lower bar is continuous with no notches. It follows the active alien’s color. The slightly realistic HUD uses dark graphite panels with subtle edge highlights, Bangers lettering and a narrow accent strip under each move. Diagonal marks identify the last two attacks that bypass guard. Way Big uses three centered cards. A light sweep follows a charge gain. A small spark and a soft edge glow indicate full charge. On PC the 16-unit G prompt sits directly on the filled line with a transparent background. Mobile has a separate button above Jump. Reduced motion suppresses these effects.
+The original watch image `rbxassetid://115510047313922` is rotated 90° at the top center. Its green meter has no text or time readout. The lower bar is continuous with no notches. It follows the active alien’s color. The 88 × 88 move buttons, 94 × 94 alien buttons and 72 × 72 touch control use square faces with 3–4 px corner radii at design size. The watch dial and the arrangement of the 20 choices remain circular. The slightly realistic HUD uses dark graphite panels with subtle edge highlights, Bangers lettering and a narrow accent strip under each move. Diagonal marks identify the last two attacks that bypass guard. Way Big uses three centered cards. A light sweep follows a charge gain. A small spark and a soft edge glow indicate full charge. On PC the 16-unit G prompt sits directly on the filled line with a transparent background. Mobile has a separate button above Jump. Reduced motion suppresses these effects.
 
 ### Rebuild or replace a part
 
 1. Keep the old Framewisp PC HUD and portrait menu disabled. The [10 HUD models](../assets/ui/combat-hud/) and [28 selector models](../assets/ui/selector/) are editable, script-free replacements. Each file contains one part or control. The two visibility states use separate controls, `Activate` for PC and `ActivateTouch` for mobile.
 2. For a fresh install, put [HudKits](../src/shared/HudKits.luau) and [SelectorController](../src/shared/SelectorController.luau) in ReplicatedStorage and [HudCharge](../src/server/HudCharge.luau) in ServerScriptService as ModuleScripts. Run [build-combat-hud.luau](../tools/studio/build-combat-hud.luau) once in the Studio command bar in Edit mode. It builds the whole editable hierarchy, sets `StarterGui.ScreenOrientation` to `LandscapeSensor` and replaces any previously generated template. Back up custom edits first.
-3. Put [CombatHud](../src/client/CombatHud.client.luau) in StarterPlayerScripts as a LocalScript. The client scales controls and handles input. In checkpoint 42 all four scripts and the template are already installed.
-4. To replace a single part, insert the matching model under the parent below, preserving the name and avoiding duplicates. Keep the selector and both activation controls hidden on startup. When replacing a container, move its separately exported children to the replacement as well.
+3. Put [CombatHud](../src/client/CombatHud.client.luau) in StarterPlayerScripts as a LocalScript. The client scales controls and handles input. In checkpoint 43 all four scripts and the template are already installed.
+4. To replace a single part, insert the matching model under the parent below, preserving the name and avoiding duplicates. Keep the selector and both activation controls hidden on startup. For manual upgrades from checkpoint 42, also set CombatDeck to 480 × 132 and update CombatHud so the move row keeps its new height. When replacing a container, move its separately exported children to the replacement as well.
 
 | Parent under CombatHUD | Individual files |
 | --- | --- |
@@ -77,7 +77,7 @@ The original watch image `rbxassetid://115510047313922` is rotated 90° at the t
 | Selector.Layout.Wheel | ConfirmWatch, Slot1 through Slot20 |
 | Selector.Layout.Readout | Previous, Next, Select |
 
-The dial (`138855322157573`), select plate (`77253084475994`), arrows, close icon and second-page glyphs reuse artwork from the Framewisp import. The first ten symbols are Studio shapes based on the PC reference. The builder lists every asset ID and recreates the controls independently of Framewisp’s runtime scripts.
+The dial (`138855322157573`), select plate (`77253084475994`), arrows, close icon and second-page glyphs reuse artwork from the Framewisp import. The first ten symbols are Studio shapes based on the PC reference. The other ten use a centered clip to hide the round rim of each imported icon. The builder lists every asset ID and recreates the controls independently of Framewisp’s runtime scripts.
 
 ### Test and connect gameplay
 

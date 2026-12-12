@@ -45,7 +45,7 @@ local function layout()
 	local bottom = touch and portrait and 140 or math.clamp(size.Y * 0.026, 10, 22)
 	deck.Position = UDim2.new(0.5, 0, 1, -bottom)
 	-- Sit above Jump on landscape, above the deck on portrait.
-	local y = portrait and bottom + 122 * deck.Responsive.Scale + 54 or math.min(186, size.Y - 60)
+	local y = portrait and bottom + deck.Size.Y.Offset * deck.Responsive.Scale + 54 or math.min(186, size.Y - 60)
 	touchButton.Position = UDim2.new(1, -62, 1, -y)
 	showControls()
 end
@@ -147,7 +147,7 @@ local function updateForm()
 		local name = kit.moves[i]
 		b.Visible = name ~= nil
 		if name then
-			b.Position = UDim2.fromOffset(240 + (i - (#kit.moves + 1) / 2) * 98, 84)
+			b.Position = UDim2.fromOffset(240 + (i - (#kit.moves + 1) / 2) * 98, b.Position.Y.Offset)
 			b.MoveName.Text = string.upper(name)
 			b.Channel.BackgroundColor3 = c
 			for j = 0, 1 do

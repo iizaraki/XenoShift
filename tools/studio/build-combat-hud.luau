@@ -63,7 +63,7 @@ local function surface(p, top, low)
 end
 
 local function glint(p, name)
-	local beam = box(p, name, 0, 0, 1, 1, "FFFFFF", 5)
+	local beam = box(p, name, 0, 0, 1, 1, "FFFFFF", 2)
 	beam.Size = UDim2.fromScale(1, 1)
 	beam.BackgroundTransparency = 1
 	make("UIGradient", beam, "Sweep", {
@@ -78,11 +78,11 @@ local function glint(p, name)
 end
 
 local function meter(p, name, x, y, w, h, hex, value, steps)
-	local m = box(p, name, x, y, w, h, ink, 7, edge)
+	local m = box(p, name, x, y, w, h, ink, 2, edge)
 	m.Outline.Thickness = 1.4
-	local track = box(m, "Track", 5, 4, w - 10, h - 8, "223135", 4)
+	local track = box(m, "Track", 5, 4, w - 10, h - 8, "223135", 1)
 	surface(track, "687C80", "EFFAFF")
-	local fill = box(track, "Fill", 0, 0, 1, 1, hex, 5)
+	local fill = box(track, "Fill", 0, 0, 1, 1, hex, 1)
 	fill.Size = UDim2.fromScale(value, 1)
 	surface(fill, "FFFFFF", "D5E2E7")
 	local shine = box(fill, "Shine", 2, 1, 1, 2, white, 1)
@@ -93,7 +93,7 @@ local function meter(p, name, x, y, w, h, hex, value, steps)
 	for i = 1, steps - 1 do
 		slat(track, "Notch" .. i, (w - 10) * i / steps, (h - 8) / 2, 3, h - 5, 18, ink)
 	end
-	local tip = box(track, "Tip", 0, 0, 3, h - 6, white, 2)
+	local tip = box(track, "Tip", 0, 0, 3, h - 6, white, 1)
 	tip.AnchorPoint = mid
 	tip.Position = UDim2.fromScale(value, 0.5)
 	tip.Visible = value > 0
@@ -130,7 +130,7 @@ make("ImageLabel", case, "Dial", {
 })
 meter(watch, "WatchCharge", 0, 116, 152, 18, lime, 1, 12)
 
-local deck = box(hud, "CombatDeck", 0, 0, 480, 122)
+local deck = box(hud, "CombatDeck", 0, 0, 480, 132)
 deck.AnchorPoint = Vector2.new(0.5, 1)
 deck.Position = UDim2.new(0.5, 0, 1, -12)
 make("UIScale", deck, "Responsive", { Scale = 0.75 })
@@ -141,7 +141,7 @@ for j = 0, 3 do
 	local ray = slat(burst, "Ray", 15, 15, j % 2 == 0 and 3 or 2, j % 2 == 0 and 30 or 17, j * 45 + 10, white)
 	ray.BackgroundTransparency = 1
 end
-local aura = box(ult, "Aura", 0, 0, 480, 25, nil, 7)
+local aura = box(ult, "Aura", 0, 0, 480, 25, nil, 2)
 border(aura, base, 3, 1)
 -- Bare lettering over the active fill. The clear hit area has no plate.
 local activate = box(deck, "Activate", 240, 20.5, 188, 32, nil, nil, nil, true)
@@ -151,33 +151,33 @@ local prompt = label(activate, "State", "Press G to activate", 0, 0, 188, 32, 16
 prompt.TextWrapped = false
 
 -- A separate touch target, outside the meter and the movement controls.
-local touch = box(hud, "ActivateTouch", 0, 0, 72, 68, ink, 15, base, true)
+local touch = box(hud, "ActivateTouch", 0, 0, 72, 72, ink, 3, base, true)
 touch.AnchorPoint = mid
 touch.Outline.Thickness = 2
 touch.Position = UDim2.new(1, -62, 1, -186)
 touch.Visible = false
 make("UIScale", touch, "Pop")
-local face = box(touch, "Face", 3, 3, 66, 62, "FFFFFF", 12)
+local face = box(touch, "Face", 3, 3, 66, 66, "FFFFFF", 1)
 surface(face, "32444A", "0E181C")
 for j = 0, 1 do
 	for _, side in {-1, 1} do
-		slat(touch, "Chevron", 36 + side * 7, 17 + j * 11, 19, 5, side * 32, base)
+		slat(touch, "Chevron", 36 + side * 7, 19 + j * 11, 19, 5, side * 32, base)
 	end
 end
-label(touch, "State", "ACTIVATE", 0, 36, 72, 24, 17, white)
+label(touch, "State", "ACTIVATE", 0, 38, 72, 24, 17, white)
 glint(touch, "Glint")
 
 for i = 1, 5 do
-	local b = box(deck, "Move" .. i, 44 + (i - 1) * 98, 84, 88, 76, ink, 10, edge, true)
+	local b = box(deck, "Move" .. i, 44 + (i - 1) * 98, 88, 88, 88, ink, 3, edge, true)
 	b.AnchorPoint = mid
 	make("UIScale", b, "Press")
-	local panel = box(b, "Panel", 3, 3, 82, 67, "FFFFFF", 7)
+	local panel = box(b, "Panel", 3, 3, 82, 79, "FFFFFF", 1)
 	surface(panel, "293B41", "0C161A")
-	local crown = box(b, "Crown", 13, 3, 62, 1, "819B9F", 1)
+	local crown = box(b, "Crown", 4, 3, 80, 1, "819B9F")
 	crown.BackgroundTransparency = 0.42
-	box(b, "Channel", 14, 69, 60, 3, base, 2)
-	label(b, "Key", tostring(i), 0, 5, 88, 33, 31, white)
-	local title = label(b, "MoveName", string.upper(kits.Heatblast.moves[i]), 4, 36, 80, 29, 16, white)
+	box(b, "Channel", 5, 81, 78, 3, base)
+	label(b, "Key", tostring(i), 0, 7, 88, 36, 33, white)
+	local title = label(b, "MoveName", string.upper(kits.Heatblast.moves[i]), 4, 43, 80, 31, 16, white)
 	title.TextScaled = true
 	make("UITextSizeConstraint", title, "Limit", {MinTextSize = 8, MaxTextSize = 16})
 	for j = 0, 1 do
@@ -298,20 +298,23 @@ for name, kit in kits do names[kit.index] = name end
 for i, name in names do
 	local angle = (i - 1) * math.pi / 5
 	local x, y = 340 + 263.5 * math.sin(angle), 328 - 263.5 * math.cos(angle)
-	local slot = box(wheel, "Slot" .. i, x, y, 94, 94, "14282A", 48, "597975", true)
+	local slot = box(wheel, "Slot" .. i, x, y, 94, 94, "14282A", 4, "597975", true)
 	slot.AnchorPoint = mid
 	slot.Outline.Thickness = 3
 	slot.Visible = i <= 10
 	make("UIScale", slot, "Pop")
+	local rim = box(slot, "Inset", 4, 4, 86, 86, nil, 2, "314D4D")
+	rim.Outline.Thickness = 2
 	if i <= 10 then
-		local rim = box(slot, "Inset", 4, 4, 86, 86, nil, 44, "314D4D")
-		rim.Outline.Thickness = 2
 		symbol(slot, i)
 	else
-		image(slot, "Glyph", glyphs[i - 10], 0, 0, 94, 94)
+		-- Clip the baked circular rim of the old Framewisp art, keeping the symbol.
+		local icon = box(slot, "Icon", 25, 25, 44, 44)
+		icon.ClipsDescendants = true
+		image(icon, "Glyph", glyphs[i - 10], -25, -25, 94, 94)
 	end
 	local width = math.clamp(13 * #name + 14, 52, 170)
-	local caption = box(slot, "Caption", 47 - width/2, 96, width, 28, "061316", 5)
+	local caption = box(slot, "Caption", 47 - width/2, 96, width, 28, "061316", 1)
 	local t = label(caption, "NameLabel", string.upper(name), 1, 0, width-2, 28, 21, white)
 	t.TextScaled = true
 	t.TextWrapped = false
@@ -333,13 +336,13 @@ image(pick, "Plate", "77253084475994", 0, 0, 426, 88)
 readoutText(pick, "Action", "SELECT", 33, 5, 230, 70, 48, ink, true)
 local page = label(panel, "Page", "PAGE   1 / 2", 104, 382, 218, 54, 31, white)
 for i, key in {"Previous", "Next"} do
-	local arrow = box(panel, key, i == 1 and 44 or 382, 420, 88, 88, "122C2B", 16, "567E76", true)
+	local arrow = box(panel, key, i == 1 and 44 or 382, 420, 88, 88, "122C2B", 3, "567E76", true)
 	arrow.AnchorPoint = mid
 	make("UIScale", arrow, "Press")
 	image(arrow, "Arrow", i == 1 and "125089208520438" or "71607823678173", 27, 27, 34, 34)
-	box(panel, "Page" .. i, 116 + 53 * i, 442, 42, 6, i == 1 and lime or "3A5759", 3)
+	box(panel, "Page" .. i, 116 + 53 * i, 442, 42, 6, i == 1 and lime or "3A5759", 1)
 end
-local close = box(menu, "Close", 0, 0, 48, 48, "122C2B", 24, "547872", true)
+local close = box(menu, "Close", 0, 0, 48, 48, "122C2B", 3, "547872", true)
 close.AnchorPoint = Vector2.new(1, 0)
 close.Position = UDim2.new(1, -12, 0, 12)
 image(close, "Cross", "113473804961484", 13, 13, 22, 22)
