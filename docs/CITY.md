@@ -1,6 +1,6 @@
 # XenoShift city
 
-Open XenoShift place `111745467845008`, Studio checkpoint **31**. Press **Play** to spawn in Civic Commons. To inspect a landmark in Edit, search its name in Explorer, select its model and press **F**. The editable map lives in `Workspace.XenoShiftCity`.
+Open XenoShift place `111745467845008`, Studio checkpoint **32**. Press **Play** to spawn in Civic Commons. To inspect a landmark in Edit, search its name in Explorer, select its model and press **F**. The editable map lives in `Workspace.XenoShiftCity`.
 
 ![Battery State and the surrounding avenues, seen from the northwest](images/city-skyline.jpg)
 
@@ -24,7 +24,7 @@ Press **Play**. Each new server begins at 5 PM. A full day lasts 24 real minutes
 
 Under `ServerScriptService.CityClock`, change the numeric **StartHour** and **DayLengthMinutes** attributes to adjust the initial hour and the length of a complete cycle. Speed changes preserve the current time. For a quick preview, set **DayLengthMinutes** to `0.5` on the **server during Play**. Stop Play to discard the preview settings. The Edit viewport stays at its daytime setting.
 
-The server shares a clock origin and day length. Each client follows server time and uses the sun's height to control 1,136 lamps and 10 sign lights as they stream into view. The 7,820 tagged facades cover all 2,608 buildings. Window lights use local strips of warm or cool color with stable per-building patterns. They have no collision or shadows. The client builds them in batches and removes them when their wall streams out or the morning fade finishes.
+The server shares a clock origin and day length. Each client follows server time and uses the sun's height to control 1,136 lamps and 10 sign lights as they stream into view. The 7,820 tagged facades cover all 2,608 buildings. Window lights use local strips of warm or cool color with stable per-building patterns. They have no collision or shadows. The client builds them in batches and skips the backs of opaque facades. It reuses strips during travel and clears them at daybreak. See the [performance report and repeatable checks](CITY_PERFORMANCE.md).
 
 ## Street furniture and parks
 
@@ -66,11 +66,11 @@ The street network has 894 connected junctions, 1,663 road segments, 3,326 marke
 - Checked the surface of every road segment and junction. All 894 junctions connect through the street graph, including the four river bridges. All 1,620 wall probes passed. At the earlier city checkpoint, an avatar walked toward the south wall and stopped at Z 4,991.47.
 - Tested six points behind each of the 122 street billboards. All 732 rays reached the intended building after adjusting five signs to fit the lower facades.
 - In Play, the server found all 14 routes with jumping disabled. The sample routes measured 278 studs from spawn to the new plaza, 252 to continue to the theater promenade, 44 up the red steps and 457 from spawn to Meridian Bank. Both garden footbridges and all four river crossings passed.
-- Ran an accelerated cycle across midnight. In one sample, 211 streamed lights and 1,813 local window strips reached full brightness together, faded with sunrise and left zero strips by about 7 AM. Near Z 4,439 a separate night sample matched all 136 loaded window walls and ten lamps. Studio streaming uses a 640-stud target radius. A fast camera jump can briefly show blank signs while the artwork renders. Mobile frame time, high-speed flight and multiplayer synchronization still need testing.
+- Ran an accelerated cycle across midnight. At checkpoint 31, a sample of 211 streamed lights and 1,813 local window strips reached full brightness together, faded with sunrise and left zero strips by about 7 AM. Near Z 4,439 a separate night sample matched all 136 loaded window walls and ten lamps. Studio streaming uses a 640-stud target radius. A fast camera jump can briefly show blank signs while the artwork renders. Mobile frame time, high-speed flight and multiplayer synchronization still need testing.
 
 ## Rebuild and test
 
-Checkpoint 31 already contains the city and its scripts. For a reconstruction, use a **separate Studio test place** with streaming enabled, a Baseplate whose top is at Y = 0, and a single SpawnLocation at (0, 0.5, 0). The detail and plaza passes use this origin. Run each builder once in the **Edit command bar**.
+Checkpoint 32 already contains the city and its scripts. For a reconstruction, use a **separate Studio test place** with streaming enabled, a Baseplate whose top is at Y = 0, and a single SpawnLocation at (0, 0.5, 0). The detail and plaza passes use this origin. Run each builder once in the **Edit command bar**.
 
 1. Run [build-city.luau](../tools/studio/build-city.luau) for the base map from checkpoint 23. It stops if `XenoShiftCity` already exists.
 2. Run [dress-city.luau](../tools/studio/dress-city.luau) for planting, lamps and street furniture. This pass requires Creator Store access in Studio.

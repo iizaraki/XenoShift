@@ -6,7 +6,7 @@ XenoShift is a planned third-person Roblox city adventure about unlocking unique
 
 [![The new Times Square at night](docs/images/city-square-night.jpg)](docs/CITY.md)
 
-In Studio checkpoint **31**, walk east from Civic Commons to Times Square. The red steps and tower face a two-block pedestrian district. Beyond the square, 122 billboards appear across 121 blocks. A 24-minute day and night cycle brings up the lights at dusk and fades them at dawn.
+In Studio checkpoint **32**, walk east from Civic Commons to Times Square. The red steps and tower face a two-block pedestrian district. Beyond the square, 122 billboards appear across 121 blocks. A 24-minute day and night cycle brings up the lights at dusk and fades them at dawn.
 
 The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildings, 17 landscaped parks and a 40-stud perimeter wall. [See the plazas, parks, lighting controls and build instructions](docs/CITY.md).
 
