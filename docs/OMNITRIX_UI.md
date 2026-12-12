@@ -32,6 +32,7 @@ All 20 entries are open for review. The prototype grants no gameplay unlocks. In
 | Layer | Purpose |
 | --- | --- |
 | `CityPreview_ignore` | Preview skyline only. The live city should be visible behind the UI. |
+| `Shade` | Open menus use a 78% opaque dark fill. Check for 0.22 background transparency in Studio. The closed HUD has no shade. |
 | `OpenWatch_button` and `Equipped_txt` | Open the selection wheel and show the chosen name. |
 | `Slot01_button` through `Slot20_button` | Select a roster index. Keep icons and captions inside their slot. |
 | `Glyph_image` and `Highlight_image` | Normal and focused appearances. Check whether the importer skipped hidden highlight layers. |
