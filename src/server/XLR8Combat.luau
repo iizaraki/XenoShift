@@ -5,6 +5,7 @@ local Replicated = game:GetService("ReplicatedStorage")
 local Collection = game:GetService("CollectionService")
 local Run = game:GetService("RunService")
 local Paths = require(Replicated.XLR8Paths)
+local ragdoll = require(script.Parent:WaitForChild("FinisherRagdoll"))
 local Meter = require(script.Parent.HudCharge)
 local FX = Instance.new("RemoteEvent")
 FX.Name = "XLR8Effects"
@@ -100,7 +101,11 @@ local function sweep(s, from, to, radius, hitCenter)
 		local lost = Meter.applyDamage(s.player, contact.h, raw, s.ultimate)
 		if lost > 0 or guard then
 			FX:FireAllClients("Hit", root, root.Position, lost, guard)
-			if s.slot == 0 then s.finishedHit = true return end
+			if s.slot == 0 then
+				s.finishedHit = true
+				if lost > 0 and not guard then return npc, root end
+				return
+			end
 		end
 		if lost > 0 and s.slot == 2 and not guard and contact.h.Health > 0 then
 			if npc:GetAttribute("ControlImmune") or npc:GetAttribute("Boss") then
@@ -134,19 +139,82 @@ local function pull(s, center, dt)
 	end
 end
 
-function Combat.punch(player, variant)
+-- Resolve displacement only for the victim of the existing punch sweep.
+-- No second query for targets and no extra damage or charge on a finisher.
+local function knockback(character, npc, root, stillValid)
+	local function movable()
+		return stillValid() and root:IsDescendantOf(workspace) and target(root) == npc
+			and not npc:GetAttribute("Boss") and not npc:GetAttribute("ControlImmune")
+			and not npc:GetAttribute("Blocking") and not npc:GetAttribute("Ragdolled")
+	end
+	if not movable() or (root.Anchored and not npc:GetAttribute("PracticeTarget")) then return end
+	local origin = root.Position
+	local away = (origin - character.HumanoidRootPart.Position) * flat
+	if away.Magnitude < .01 then return end
+	local direction = away.Unit
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = {character, npc}
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
+	local size = root.Size:Max(Vector3.new(2, 3, 1.5))
+	local function blocked(distance)
+		return workspace:Blockcast(root.CFrame, size, direction * (distance + .12), params)
+	end
+	local distance = 2
+	if blocked(distance) then return end
+	-- A shove may neither carry the target over an edge nor climb a step.
+	local floorY
+	local humanoid = npc:FindFirstChildOfClass("Humanoid")
+	local depth = humanoid.HipHeight + size.Y/2 + 1
+	if humanoid.RigType == Enum.HumanoidRigType.R6 then depth += 2 end
+	for i = 0, distance do
+		local floor = workspace:Raycast(origin + direction*i, -Vector3.yAxis*depth, params)
+		if not floor or floor.Normal.Y < .7 then return end
+		floorY = floorY or floor.Position.Y
+		if math.abs(floor.Position.Y - floorY) > .4 then return end
+	end
+	if not root.Anchored then
+		local speed = math.clamp(11 - root.AssemblyLinearVelocity:Dot(direction), 0, 11)
+		if root.AssemblyMass < math.huge then
+			root:ApplyImpulse(direction * speed * root.AssemblyMass)
+			ragdoll(npc, root, direction)
+		end
+		return
+	end
+
+	-- Practice rigs are anchored. Ease out over 0.2 s and yield to any
+	-- competing displacement, target reset, guard or form change.
+	local elapsed, last = 0, origin
+	while elapsed < .2 do
+		elapsed = math.min(.2, elapsed + Run.Heartbeat:Wait())
+		if not movable() or not root.Anchored or (root.Position - last).Magnitude > .05 then return end
+		local point = origin + direction * distance * (1 - (1 - elapsed/.2)^2)
+		local delta = point - root.Position
+		if blocked(delta.Magnitude) then return end
+		npc:PivotTo(npc:GetPivot() + delta)
+		last = point
+	end
+	ragdoll(npc, root, direction)
+end
+
+function Combat.punch(player, variant, onHit)
 	local c = player.Character
 	if not c or not valid(player, c) then return end
 	local body = c.AlienBody
+	local function stillValid()
+		return valid(player, c) and c.AlienBody == body
+	end
 	local ultimate = player:GetAttribute("UltimateActive") == true
 	FX:FireAllClients("Punch", c.HumanoidRootPart, variant)
 	task.delay(contacts[variant], function()
-		if not valid(player, c) or c.AlienBody ~= body then return end
+		if not stillValid() then return end
 		local cf = c.HumanoidRootPart.CFrame
 		local overlap, ray = filters(c)
 		local s = {player=player, slot=0, ultimate=ultimate, damage=punches[variant] * (ultimate and 1.5 or 1), frame=cf,
 			hit={}, count=0, overlap=overlap, ray=ray}
-		sweep(s, cf.Position, cf.Position + cf.LookVector * 3.5, 2.4, cf.Position)
+		local npc, root = sweep(s, cf.Position, cf.Position + cf.LookVector * 3.5, 2.4, cf.Position)
+		if npc and onHit() then knockback(c, npc, root, stillValid) end
 	end)
 end
 

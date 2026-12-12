@@ -78,22 +78,15 @@ Input.InputEnded:Connect(function(input)
 	if name then active[input] = nil request(name, false) end
 end)
 
--- Keep the special independent of the numbered slots and their shared cooldowns.
-local deck = hud:WaitForChild("CombatDeck")
-local special = deck.Move5:Clone()
-special.Name = "Ultra"
-special.Visible = false
-special.Position = UDim2.fromOffset(436, 88)
-special.Key.Text, special.KeyShadow.Text = "R", "R"
-special.MoveName.Text = string.upper(kit.special)
-special.Bypass0.Visible, special.Bypass1.Visible = false, false
+-- CombatHud positions the shared desktop indicator. Touch keeps its own pad.
+local special = hud:WaitForChild("Special")
+local desktopWidth = special.Channel.Size.X.Offset
 special.Activated:Connect(function() request("Ultra", true) end)
-special.Parent = deck
 local touch = pad.Ultra
 local strip = special.Channel:Clone()
 strip.Position = UDim2.fromOffset(8, 40)
 strip.Parent = touch
-special.Cooldown:Clone().Parent = touch
+hud.CombatDeck.Move1.Cooldown:Clone().Parent = touch
 local lime = special.Channel.BackgroundColor3
 local white = special.Key.TextColor3
 local animation
@@ -102,7 +95,7 @@ local function showSpeed()
 	if not enabled() then return end
 	local button = pad.Visible and touch or special
 	local key = pad.Visible and touch or special.Key
-	local width = pad.Visible and 36 or 56
+	local width = pad.Visible and 36 or desktopWidth
 	local channel, shade = button.Channel, button.Cooldown
 	local now = workspace:GetServerTimeNow()
 	local activeLeft = (p:GetAttribute("XLR8UltraAt") or 0) + kit.ultraDuration - now
@@ -132,7 +125,6 @@ end
 local function update()
 	if not enabled() then release() table.clear(active) end
 	pad.Visible = enabled() and Input.PreferredInput == Enum.PreferredInput.Touch
-	special.Visible = enabled() and not pad.Visible
 	showSpeed()
 end
 p:GetAttributeChangedSignal("XLR8UltraAt"):Connect(showSpeed)

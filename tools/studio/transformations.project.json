@@ -30,6 +30,9 @@
       },
       "XLR8Practice": {
         "$path": "../../src/server/XLR8Practice.server.luau"
+      },
+      "FinisherRagdoll": {
+        "$path": "../../src/server/FinisherRagdoll.luau"
       }
     },
     "StarterPlayerScripts": {

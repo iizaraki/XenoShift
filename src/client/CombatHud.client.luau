@@ -35,16 +35,65 @@ local function currentName()
 end
 local reduced = GuiService.ReducedMotionEnabled
 
+-- One desktop readout beside the watch. Each supported form owns its R action
+-- and drives Channel and Cooldown from its own replicated timestamps.
+local supportedSpecials = { XLR8 = true }
+local function makeSpecial()
+	local tile = deck.Move1
+	local button = Instance.new("TextButton")
+	button.Name = "Special"
+	button.Visible = false
+	button.Text = ""
+	button.AutoButtonColor = false
+	button.Size = UDim2.fromOffset(150, 42)
+	button.BorderSizePixel = 0
+	button.BackgroundColor3 = Color3.new(1, 1, 1)
+	tile.Recess.Panel.Surface:Clone().Parent = button
+	tile.Outline:Clone().Parent = button
+	tile.Corner:Clone().Parent = button
+	local scale = Instance.new("UIScale")
+	scale.Name = "Responsive"
+	scale.Parent = button
+	local key = tile.Key:Clone()
+	key.Text = "R"
+	key.TextSize = 26
+	key.Position = UDim2.fromOffset(4, 4)
+	key.Size = UDim2.fromOffset(32, 34)
+	key.BackgroundTransparency = 0.24
+	key.BackgroundColor3 = tile.Socket.BackgroundColor3
+	key.Parent = button
+	local label = tile.MoveName:Clone()
+	label.Position = UDim2.fromOffset(43, 2)
+	label.Size = UDim2.fromOffset(98, 28)
+	label.TextWrapped = false
+	label.Limit.MaxTextSize = 18
+	label.Parent = button
+	local socket = tile.Socket:Clone()
+	socket.Position = UDim2.fromOffset(41, 29)
+	socket.Size = UDim2.fromOffset(102, 7)
+	socket.Parent = button
+	local strip = tile.Channel:Clone()
+	strip.Position = UDim2.fromOffset(43, 31)
+	strip.Size = UDim2.fromOffset(98, 3)
+	strip.Parent = button
+	local shade = tile.Cooldown:Clone()
+	shade.BackgroundTransparency = 0.4
+	shade.Parent = button
+	button.Parent = hud
+	return button
+end
+local special = makeSpecial()
+
 local function showControls()
 	local inForm = player:GetAttribute("ActiveAlien") ~= nil
 	deck.Visible = inForm and not selecting
 	activate.Visible = ready and deck.Visible and not touch
 	touchButton.Visible = ready and deck.Visible and touch
+	special.Visible = deck.Visible and not touch and supportedSpecials[currentName()] == true
 end
 
 local function positionMoves()
-	-- Ultra Speed occupies the rightmost desktop space. Touch has its own pad.
-	local count = #moveNames + (kit == kits.XLR8 and not touch and 1 or 0)
+	local count = #moveNames
 	for i = 1, #moveNames do
 		local button = deck["Move" .. i]
 		button.Position = UDim2.fromOffset(240 + (i - (count + 1) / 2) * 98, button.Position.Y.Offset)
@@ -61,6 +110,21 @@ local function layout()
 	-- Clear the Roblox top-left controls on narrow displays.
 	local top = size.X < 580 and 60 or math.clamp(size.Y * 0.017, 6, 18)
 	watch.Position = UDim2.new(0.5, 0, 0, top)
+	local gap = watch.Size.X.Offset * watch.Responsive.Scale / 2 + 8
+	local room = size.X / 2 - gap - 8
+	local widthNeeded = special.Size.X.Offset
+	local specialScale = uiScale * math.clamp(size.Y / 790, 0.94, 1.1)
+	if room >= widthNeeded * 0.6 then
+		specialScale = math.min(specialScale, room / widthNeeded)
+		local y = top + 56 * watch.Responsive.Scale - special.Size.Y.Offset * specialScale / 2
+		-- Keep the right edge clear of the Roblox toolbar on compact windows.
+		if room - widthNeeded * specialScale < 116 then y = math.max(y, 60) end
+		special.Position = UDim2.new(0.5, gap, 0, y)
+	else
+		-- Ultra-narrow Studio viewports have no space beside the dial.
+		special.Position = UDim2.new(0.5, -widthNeeded * specialScale / 2, 0, top + watch.Size.Y.Offset * watch.Responsive.Scale + 4)
+	end
+	special.Responsive.Scale = specialScale
 	local width = math.max(1, size.X - (touch and not portrait and 228 or 32))
 	deck.Responsive.Scale = uiScale * math.min(width / 480, math.clamp(size.Y / 790, 0.7, 1.1))
 	local bottom = touch and portrait and 140 or math.clamp(size.Y * 0.026, 10, 22)
@@ -216,6 +280,7 @@ end
 local function updateForm()
 	-- The hidden deck uses the starter kit until a form is assigned.
 	kit = kits[currentName()] or kits.Heatblast
+	special.MoveName.Text = string.upper(kit.special)
 	moveNames = player:GetAttribute("UltimateActive") and kit.ultimateMoves or kit.moves
 	positionMoves()
 	local c = kit.color

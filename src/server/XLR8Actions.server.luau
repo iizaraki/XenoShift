@@ -39,7 +39,11 @@ local function attach(p)
 	end
 	p:GetAttributeChangedSignal("ActiveAlien"):Connect(reset)
 	p:GetAttributeChangedSignal("UltimateActive"):Connect(function()
-		if sessions[p] then speed(p, sessions[p]) end
+		local s = sessions[p]
+		if s then
+			s.chain = nil
+			speed(p, s)
+		end
 	end)
 	reset()
 end
@@ -49,6 +53,7 @@ for _, p in Players:GetPlayers() do attach(p) end
 
 script.Parent:WaitForChild("MoveCooldowns"):WaitForChild("MoveStarted").Event:Connect(function(p, form, slot, ends)
 	if form == "XLR8" and sessions[p] and moves[slot] then
+		sessions[p].chain = nil
 		local started = ends - kit.actionTimes[slot]
 		p:SetAttribute("XLR8CastUltimate", p:GetAttribute("UltimateActive") == true)
 		p:SetAttribute("XLR8Action", moves[slot] .. "@" .. string.format("%.4f", started))
@@ -71,6 +76,7 @@ remote.OnServerEvent:Connect(function(p, action, held)
 			p:SetAttribute("XLR8Sprint", held)
 		elseif held then
 			if s.guard or t < (p:GetAttribute("ActionEndsAt") or 0) then return end
+			s.chain = nil
 			s.guard = true
 			p:SetAttribute("Blocking", true)
 			cue(p, "GuardEnter", t, 11/60)
@@ -87,14 +93,32 @@ remote.OnServerEvent:Connect(function(p, action, held)
 	if not held or s.guard or t < s.nextCheck or t < (p:GetAttribute("ActionEndsAt") or 0) then return end
 	s.nextCheck = t + 0.06
 	if action == "Punch" then
-		if t - s.last > 1.3 then s.punch = 0 end
+		-- Swing count still enforces recovery on whiffs. Only a confirmed
+		-- damaging contact carries the hit streak into the next swing.
+		if t - s.last > 1.3 then
+			s.punch = 0
+			s.chain = nil
+		end
 		s.last = t
 		s.punch = s.punch % 4 + 1
 		local variant = (s.punch - 1) % 3 + 1
+		local previous = s.chain
+		local hits = previous and previous.body == c.AlienBody and previous.hits or 0
+		local swing = {body = c.AlienBody, hits = 0}
+		s.chain = swing
 		cue(p, "Punch0" .. variant, t, punches[variant]/60 + (s.punch == 4 and 0.38 or 0))
-		Combat.punch(p, variant)
+		Combat.punch(p, variant, function()
+			if sessions[p] ~= s or s.chain ~= swing then return false end
+			if hits < 3 then
+				swing.hits = hits + 1
+				return false
+			end
+			s.chain = nil
+			return true
+		end)
 	elseif action == "Ultra" and t >= (p:GetAttribute("XLR8UltraReady") or 0) then
 		if not Combat.canStart(c) then return end
+		s.chain = nil
 		s.ultra = true
 		p:SetAttribute("XLR8UltraAt", t)
 		p:SetAttribute("XLR8UltraReady", t + kit.ultraDuration + kit.ultraRecharge)

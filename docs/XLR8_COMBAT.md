@@ -1,6 +1,6 @@
 # XLR8 combat playtest
 
-Open XenoShift place **111745467845008**, Team Create checkpoint **66**. Press Play and select XLR8, the third symbol on page one. Face Civic Exchange from spawn. Try **3** down the center lane. If both orange targets take all 18 hits, that earns 180 of the 500 damage needed for Ultimate. Use **1**, **4** and **2** to finish charging, returning to the spawn mark to line up targets as needed. Press **G** or tap **Activate** when the lower meter is full and the current attack has ended.
+Open XenoShift place **111745467845008**, Team Create checkpoint **67**. Press Play and select XLR8, the third symbol on page one. Face Civic Exchange from spawn. Try **3** down the center lane. If both orange targets take all 18 hits, that earns 180 of the 500 damage needed for Ultimate. Use **1**, **4** and **2** to finish charging, returning to the spawn mark to line up targets as needed. Press **G** or tap **Activate** when the lower meter is full and the current attack has ended.
 
 [Watch Passing Strike and all four Ultimate attacks](../assets/aliens/xlr8/animations/XLR8_Ultimate_Studio.mp4). This silent Studio recording uses the practice targets. The test setup fills the meter and resets the marks between attacks. The preview cuts the idle wait before activation and preserves the action speeds.
 
@@ -21,9 +21,15 @@ The four numbered slots share cooldowns with their Ultimate versions. Each clock
 - **Skid Sweep** carves nine alternating hooks in normal form or 11 in Ultimate. The amber warning stays visible across all the guard-bypassing passes.
 - **Click** for a three-animation punch sequence with recovery after the fourth punch. Hold **F** to guard or **Shift** to sprint. Touch has separate Punch, Guard and Sprint buttons. Quick Step is archived and slot 5 is disabled for XLR8.
 
+### Fourth punch
+
+Land four punches with at most 1.3 seconds between swings. A miss, a guarded hit, raising your guard, using a move or changing forms breaks the streak. The fourth hit adds no extra damage. It pushes an eligible target back and gives it a half-second ragdoll. The fourth swing still has a recovery window even on a miss.
+
+The server checks walls, slopes, edges, guard and immunity. Bosses and control-immune targets keep their position. The anchored Studio dummies slide two studs and tumble around their fixed landing point. Mobile NPCs receive up to 11 studs/s of horizontal impulse. Their enabled body motors temporarily yield to ball sockets while the root stays attached. Player targets remain excluded until PvP is enabled.
+
 ### Ultra Speed
 
-Press **R** or tap **Ultra Speed** on the ground. The initial launch travels up to 66 studs in the facing direction, then steering returns. Run speed rises to 224 studs per second. The 15 seconds include the launch. The green strip drains while active, then a dark mask clears over the next 25 seconds. The next launch is available 40 seconds after the first. Other moves remain available after the 0.4-second launch.
+The desktop special sits beside the watch, separate from the four numbered moves below. Press **R** or tap **Ultra Speed** on the ground. The initial launch travels up to 66 studs in the facing direction, then steering returns. Run speed rises to 224 studs per second. The 15 seconds include the launch. The green strip drains while active, then a dark mask clears over the next 25 seconds. The next launch is available 40 seconds after the first. Other moves remain available after the 0.4-second launch.
 
 The camera stays locked at 12 studs. Actual movement widens the vertical field of view from 70° at rest to 98° at full speed and 106° during the Ultimate boost. Braking narrows the view. Reduced Motion keeps the camera at 70°. The steering controller checks ahead before a wall, using a longer braking distance at higher speeds.
 
@@ -49,6 +55,7 @@ Tag the top-level NPC model `XenoEnemy` on the server. It must have a living Hum
 
 - Run `luau tools/tests/XLR8Paths.test.luau` from the repo root. Build the [Rojo manifest](../tools/studio/transformations.project.json) for the runtime scripts.
 - In a fresh solo Studio Play session, confirm XLR8 and leave the character still. Run [play-xlr8-combat.luau](../tools/studio/play-xlr8-combat.luau) on Server, then the same file on Client within 90 seconds. The test takes about 75 seconds. The temporary helper resets the tester and practice targets between casts. It samples the server position, counts crossings and laps and adds an empty platform for boost checks. Stop Play afterward.
+- For the [finisher test](../tools/studio/play-xlr8-finisher.luau), select normal XLR8 in a fresh solo session and run the file on Server then Client. The test covers a missed third hit, a guarding target, recovery, motor restoration and rejection of a fifth input.
 - In a separate session, use [play-xlr8.luau](../tools/studio/play-xlr8.luau) on a clear, level platform to check the 16 active clips, recovery and field of view.
 - The server test measured 18 crossings and 18 hits on a center-lane target, 12 and 16 complete orbits, 11 and 13 targeted passes and nine and 11 sweeps. It rejected activation at 252 damage (50.4%), spent a full meter and verified expiry, recharge and effect cleanup.
 - The Studio preview shows the attacks in the city. Test movement and hits with two players and on a physical phone next.
