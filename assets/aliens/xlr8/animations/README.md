@@ -33,9 +33,22 @@ Use **Run** whenever XLR8 travels normally. **Sprint** is faster and **UltraSpee
 The five moves follow [the normal kit](../../../../docs/NORMAL_FORM_MOVESETS.md) and fit the 0.25, 0.35, 0.80, 0.75 and 0.60 second server action windows. Each clip is in place. The game controller supplies the dash, passing path, vortex orbit, rush and skid displacement. The character stays centered in the preview. Trails, target effects and damage belong to gameplay.
 
 1. Open the Blender action file. Select **XLR8_Rig**, then choose an action in the Action Editor. The file opens on Sprint. The embedded **xlr8_rebuild.py** script regenerates the actions and **xlr8_export.py** exports each one separately.
-2. In Studio, check the [imported XLR8](../../../../docs/STUDIO_ROSTER_LINEUP.md) on a test clone. Import the FBXs separately with the Animation Editor. Recreate the event markers using [clips.json](clips.json) if import omits them. The time for frame N is (N − 1) / 60.
-3. Use Idle priority for Ready, Movement for Run and Sprint, and Action for punches, guard and abilities. Only loop the clips marked Yes. Crossfade the locomotion tracks. Hold GuardHold between GuardEnter and GuardExit. Gate gameplay with server state.
-4. Check the rollers from the side and the six-part tail from behind. Test interruption, reversion and respawn with [the transformation work](https://github.com/iizaraki/XenoShift/pull/40). Studio MCP was disconnected during authoring. Playback, published asset IDs and runtime bindings remain pending.
+2. Rebuild [XLR8Clips](../../../../src/shared/XLR8Clips.luau) by running Blender with `--background XLR8_Actions.blend --python pack_studio.py` from this directory. The [packer](pack_studio.py) reads all 543 samples from the Blender actions and stores hip translations and signed 16-bit quaternions. Keep clips.json in sync with frame counts and loop flags.
+3. In XenoShift place **111745467845008**, checkpoint **57**, press Play and confirm XLR8. The [installation table](../../../../docs/TRANSFORMATIONS.md#install-in-the-existing-place) lists the services and scripts. The client applies the keys in the imported bind basis to visible rigs within 320 studs. The server validates inputs and replicates action timestamps. No uploaded animation IDs are required.
+
+## Play controls
+
+| Input | Result |
+| --- | --- |
+| Move / hold Left Shift | Run at 36 or sprint at 56 studs/s |
+| Left mouse | Three punch variants, then repeat the jab with 0.38 seconds of extra recovery |
+| Hold F | Guard enter, hold and release |
+| 1–5 | The five animations in the move table, after server acceptance |
+| R | Ultra Speed entry, 84 studs/s while active and exit after five seconds. The next activation opens 14 seconds after the first. |
+
+[Guard in Play](../../../../docs/images/xlr8-guard-in-play.jpg) · [Touch controls](../../../../docs/images/xlr8-mobile-controls.jpg). Guard, Sprint, Punch and Ultra Speed have separate touch targets. Speeds and timing are provisional. Damage, blocking damage, targeting, forced paths and projectile effects remain separate work.
+
+Run [play-xlr8.luau](../../../../tools/studio/play-xlr8.luau) on a Play client with XLR8 idle, all cooldowns clear and 550 studs of empty space toward world −Z. A temporary 1,500-stud platform above the map was used in testing. This drives inputs and movement, checks recovery and guard, samples the forearm relative to the player root and records field of view. The test observed 17 clips, over two studs of forearm travel, and FOV near 77°, 82° and 86°. Guard and sprint are held controls. Test two-client visibility separately.
 
 ## Blender checks
 

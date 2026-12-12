@@ -21,6 +21,9 @@
       },
       "MoveCooldowns": {
         "$path": "../../src/server/MoveCooldowns.server.luau"
+      },
+      "XLR8Actions": {
+        "$path": "../../src/server/XLR8Actions.server.luau"
       }
     },
     "StarterPlayerScripts": {
@@ -30,6 +33,12 @@
       },
       "CombatHud": {
         "$path": "../../src/client/CombatHud.client.luau"
+      },
+      "XLR8Motion": {
+        "$path": "../../src/client/XLR8Motion.client.luau"
+      },
+      "XLR8Input": {
+        "$path": "../../src/client/XLR8Input.client.luau"
       }
     },
     "ReplicatedStorage": {
@@ -39,6 +48,9 @@
       },
       "HudKits": {
         "$path": "../../src/shared/HudKits.luau"
+      },
+      "XLR8Clips": {
+        "$path": "../../src/shared/XLR8Clips.luau"
       }
     }
   }
