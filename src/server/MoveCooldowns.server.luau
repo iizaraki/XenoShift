@@ -1,7 +1,6 @@
 -- Normal move admission. Only a server-assigned form can emit MoveStarted.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local kits = require(ReplicatedStorage:WaitForChild("HudKits"))
 
 local input = Instance.new("RemoteEvent")
@@ -27,8 +26,7 @@ input.OnServerEvent:Connect(function(player, form, slot)
 	if typeof(form) ~= "string" or #form > 32 or typeof(slot) ~= "number"
 		or slot % 1 ~= 0 or slot < 1 or slot > 5 then return end
 	local active = player:GetAttribute("ActiveAlien")
-	local preview = active == nil and RunService:IsStudio()
-	if not preview and active ~= form then return end
+	if active ~= form then return end
 	local kit = kits[form]
 	if not kit or not kit.moves[slot] then return end
 	local character = player.Character
@@ -45,6 +43,7 @@ input.OnServerEvent:Connect(function(player, form, slot)
 	-- Reserve both windows without yielding. A second slot can start only
 	-- after this action finishes, even if the player switches forms.
 	state.busyUntil = now + kit.actionTimes[slot]
+	player:SetAttribute("ActionEndsAt", state.busyUntil)
 	local cooldownStart = now
 	if kit.moves[slot] == "Celestial Verdict" then
 		-- Reserve the full cooldown after the preview's deliberation window.
@@ -52,9 +51,7 @@ input.OnServerEvent:Connect(function(player, form, slot)
 	end
 	timers[slot] = cooldownStart + kit.cooldowns[slot]
 	input:FireClient(player, form, slot, state.busyUntil, timers[slot])
-	if not preview then
-		started:Fire(player, form, slot, state.busyUntil, timers[slot])
-	end
+	started:Fire(player, form, slot, state.busyUntil, timers[slot])
 end)
 
 -- Expose the remote only once its handler is ready.

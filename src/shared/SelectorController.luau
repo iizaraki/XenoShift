@@ -1,5 +1,6 @@
 -- Figma selector navigation. A highlighted slot is only a candidate.
 local GuiService = game:GetService("GuiService")
+local player = game:GetService("Players").LocalPlayer
 local Input = game:GetService("UserInputService")
 local Tweens = game:GetService("TweenService")
 
@@ -59,6 +60,13 @@ return function(hud, kits, currentName, onVisibility)
 		panel.Channel.Text = string.format("DNA    %02d / 20", index)
 		panel.AlienName.Text = string.upper(name)
 		panel.Special.Text = kits[name].special
+		if player:GetAttribute("ActiveAlien") == name then
+			panel.Select.Action.Text = "REVERT"
+		elseif player:GetAttribute("QueuedAlien") == name then
+			panel.Select.Action.Text = "CANCEL"
+		else
+			panel.Select.Action.Text = "SELECT"
+		end
 		panel.Page.Text = string.format("PAGE   %d / 2", page)
 		for i = 1, 2 do
 			panel["Page" .. i].BackgroundColor3 = i == page and green or dim
