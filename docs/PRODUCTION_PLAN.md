@@ -111,7 +111,7 @@ Each alien needs a complete, tested gameplay package.
 
 ### Modeling and rigging
 
-Use the series design for an Ultimate form where one exists. When the series has no Ultimate design for an alien, create a visibly enhanced XenoShift version. Changes to the silhouette or rig belong in Blender. Auras, trails and other gameplay effects belong in Studio. A larger Ultimate Way Big remains a proposal.
+Use the series design for an Ultimate form where one exists. When the series has no Ultimate design for an alien, create a visibly enhanced XenoShift version. Changes to the silhouette or rig belong in Blender. Auras, trails and other gameplay effects belong in Studio. Way Big stands 300 studs tall normally and 500 studs tall in Ultimate. Both forms use the existing rig.
 
 Prepare front/side reference drawings, a clear silhouette, finished mesh, UV layout, textures/materials, and a rig with clean skin weights. Include named effect attachments, a root, and suitable collision/hitbox shapes. Reuse a common rig where practical; unusual bodies may need custom rigs and dedicated animations.
 
@@ -141,7 +141,7 @@ Start with a finished district that supports missions and alien movement, then g
 
 ### Environment production
 
-Use about 100 studs as the typical building height and 70 studs as Way Big’s standing height. Compare rooflines and street sightlines against the [normal-form Studio lineup](STUDIO_ROSTER_LINEUP.md).
+Use about 100 studs as the typical building height. Normal and Ultimate Way Big stand about three and five times that height. Compare rooflines and street sightlines against the [normal-form Studio lineup](STUDIO_ROSTER_LINEUP.md).
 
 Create a modular kit of roads, intersections, zebra crossings, pavements, building shells, roof pieces, alley details, streetlights, signs, benches, and bins. Add headquarters/spawn, mission storefronts, rescue points, and navigable NPC routes; add a bank interior later. Most buildings can remain exterior-only.
 

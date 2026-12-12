@@ -17,7 +17,7 @@
 3. Use either arrow to switch between pages. The second starts with Lodestar and ends with Alien X.
 4. Press **Select** or the central watch to return to the HUD with the chosen move names and accent color. Reopen the watch to review that selection. The close button returns to the initial HUD in this prototype.
 
-All 20 entries are open for review. The prototype grants no gameplay unlocks. In Studio the server still needs to check ownership, cooldowns and transformation eligibility.
+All 20 entries are open for review. The prototype grants no gameplay unlocks. Checkpoint 51 validates transformation requests and cooldowns on the server. Heatblast, Four Arms and XLR8 start unlocked. Other slots show a [translucent lock and level requirement](images/watch-locked-slots.jpg). Selecting a different symbol turns the dial toward it.
 
 [Landscape phone preview](images/omnitrix-phone.png) · [Portrait phone preview](images/omnitrix-portrait.png)
 
@@ -45,13 +45,13 @@ The original PC watch arrived via Framewisp in checkpoint **35**. Its disabled i
 
 ### Studio watch checkpoint
 
-Open XenoShift place **111745467845008**, Team Create checkpoint **49**. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
+Open XenoShift place **111745467845008**, Team Create checkpoint **57** or later. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
 
 ![Second page of the Studio selector with Alien X highlighted](images/selector-studio-pc.jpg)
 
 ![First page in the phone simulator with XLR8 highlighted](images/selector-studio-phone.jpg)
 
-With no server form assigned, Studio previews the chosen moves and ultimate meter color. The wheel never grants a transformation, an unlock or charge. While the menu is open, move inputs and the mobile movement overlay are suspended. Closing restores the previous controls.
+Checkpoint 49 previews the chosen moves and ultimate meter color. The [transformation branch](TRANSFORMATIONS.md) changes confirmation to a server request. Human players see the watch and gain their move row on a successful reveal. While the menu is open, move inputs and the mobile movement overlay are suspended.
 
 ![PC at full charge with the G prompt](images/combat-hud-pc.jpg)
 
@@ -69,7 +69,7 @@ The 88 × 88 move buttons, 94 × 94 alien buttons and 72 × 72 touch control use
 
 1. Keep the old Framewisp PC HUD and portrait menu disabled. The [10 HUD models](../assets/ui/combat-hud/) and [28 selector models](../assets/ui/selector/) are editable, script-free replacements. Each file contains one part or control. The two visibility states use separate controls, `Activate` for PC and `ActivateTouch` for mobile.
 2. For a fresh install, put [HudKits](../src/shared/HudKits.luau) and [SelectorController](../src/shared/SelectorController.luau) in ReplicatedStorage and [HudCharge](../src/server/HudCharge.luau) in ServerScriptService as ModuleScripts. Run [build-combat-hud.luau](../tools/studio/build-combat-hud.luau) once in the Studio command bar in Edit mode. It builds the whole editable hierarchy, sets `StarterGui.ScreenOrientation` to `LandscapeSensor` and replaces any previously generated template. Back up custom edits first.
-3. Put [MoveCooldowns](../src/server/MoveCooldowns.server.luau) in ServerScriptService as an enabled Script, then [CombatHud](../src/client/CombatHud.client.luau) in StarterPlayerScripts as a LocalScript. The client waits for the server’s MoveInput event. Checkpoint 49 includes all five scripts and the template.
+3. Follow the [transformation installation table](TRANSFORMATIONS.md#install-in-the-existing-place) for the complete set of scripts on this branch. Checkpoint 49 contains the earlier five-script preview.
 4. To replace a single part, insert the matching model under the parent below, preserving the name and avoiding duplicates. Keep the selector and both activation controls hidden on startup. For manual upgrades from checkpoint 42, also set CombatDeck to 480 × 132 and update CombatHud so the move row keeps its new height. When replacing a container, move its separately exported children to the replacement as well.
 
 | Parent under CombatHUD | Individual files |
@@ -93,13 +93,12 @@ The client sends the expected form and slot to `ReplicatedStorage.MoveInput`. Th
 
 ### Test and connect gameplay
 
-Start Play and switch the command bar to **Server**. This temporary test applies damage to a disposable target. Repeat with a different form to check the color and moves.
+On the transformation branch, select Heatblast with the watch before running this test. In Play, switch the command bar to **Server**. This temporary test applies damage to a disposable target.
 
 ```luau
 local p = game.Players:GetPlayers()[1]
 local meter = require(game.ServerScriptService.HudCharge)
-meter.setForm(p, nil)
-meter.setForm(p, "Heatblast")
+assert(p:GetAttribute("ActiveAlien") == "Heatblast", "Select Heatblast first")
 meter.setWatch(p, 0.78)
 local dummy = Instance.new("Model")
 local target = Instance.new("Humanoid")
@@ -113,11 +112,11 @@ dummy:Destroy()
 ```
 
 - At 62% the activation control stays hidden. At 100% PC shows **Press G to activate**. Mobile shows **Activate** above Jump. The watch stays at 78% throughout this example.
-- Client BindableEvents under CombatHUD are `WatchRequested`, `SelectionRequested(name)`, `MoveRequested(index, name)` and `UltimateRequested`. Keys 1–5 and the corresponding buttons send intent to the server. The local MoveRequested signal fires on acceptance for the displayed form. The full-charge control and G emit the same activation request. Input alone grants no charge. Without a form assigned, Heatblast is a display preview.
+- Client BindableEvents under CombatHUD are `WatchRequested`, `SelectionRequested(name)`, `MoveRequested(index, name)` and `UltimateRequested`. Keys 1–5 and the corresponding buttons send intent to the server. The local MoveRequested signal fires on acceptance for the displayed form. The full-charge control and G emit the same activation request. Input alone grants no charge. The transformation branch blocks move input while human.
 - The combat resolver must validate eligibility and pass post-guard damage to `HudCharge.applyDamage` exactly once. That method applies damage itself and credits health lost. The provisional threshold is 100 damage per full bar. The server controls `ActiveAlien`, `WatchCharge` and `UltimateCharge`. Form changes reset the lower meter. Call `spendUltimate` only after the server accepts activation.
 - Checkpoint 49 passed a single-client Studio test on PC and the Galaxy A06 simulator in both landscape orientations. Checked 20 kits, 98 timing pairs, both meters and the full-charge controls. Two Fireball taps during one cooldown gave one start. In a Way Big test, ten invalid requests were rejected and only one of fifteen rapid requests started. Two-client and physical-phone testing remain open.
 - Earlier checks covered all 20 form colors against HudKits and verified fixed move and mobile accents across the roster. Verified all 20 slot names, DNA numbers, specials, two pages of ten and the confirm and cancel paths. Verified both landscape orientations on a simulated Galaxy A06, all 20 normal kits including text fit and bypass marks, the touch request, and keyboard input on PC. Temporary targets covered blocked damage, self hits, overkill, repeated spending and independent meter values. Physical-device testing remains open.
 
 ### Next step
 
-Sync the current HUD back to Figma when access returns. Preserve the separate controls, continuous meters, angled ultimate bar and cooldown animation. Connect the selection request to a server-validated transformation flow before release. The live combat resolver, watch depletion and ultimate form change also need gameplay implementation.
+Sync the current HUD back to Figma when access returns. Preserve the separate controls, continuous meters, angled ultimate bar and cooldown animation. Verify the [server transformation flow](TRANSFORMATIONS.md) in the current place before release. The live combat resolver, watch depletion and ultimate form change also need gameplay implementation.

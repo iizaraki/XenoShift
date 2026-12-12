@@ -28,15 +28,17 @@ local touch = false
 local kit = kits.Heatblast
 local ready = false
 local selecting = false
-local preview
+local transform = game:GetService("ReplicatedStorage"):WaitForChild("TransformInput")
 local function currentName()
-	return player:GetAttribute("ActiveAlien") or preview or "Heatblast"
+	return player:GetAttribute("ActiveAlien") or "Heatblast"
 end
 local reduced = GuiService.ReducedMotionEnabled
 
 local function showControls()
-	activate.Visible = ready and not selecting and not touch
-	touchButton.Visible = ready and not selecting and touch
+	local inForm = player:GetAttribute("ActiveAlien") ~= nil
+	deck.Visible = inForm and not selecting
+	activate.Visible = ready and deck.Visible and not touch
+	touchButton.Visible = ready and deck.Visible and touch
 end
 
 local function layout()
@@ -179,7 +181,7 @@ local function drawCooldown(slot)
 end
 
 local function updateForm()
-	-- Heatblast provides the design preview while a form has yet to be assigned.
+	-- The hidden deck uses the starter kit until a form is assigned.
 	kit = kits[currentName()] or kits.Heatblast
 	local c = kit.color
 	ult.Track.Fill.BackgroundColor3 = c
@@ -239,7 +241,7 @@ for i, key in keys do
 		ease(b.Outline, 0.14, {Color = restingEdge})
 	end)
 	connectButton(b, key, function()
-		if selecting or not kit.moves[i] then return end
+		if not deck.Visible or not kit.moves[i] then return end
 		local now = workspace:GetServerTimeNow()
 		local form = currentName()
 		local timers = deadlines[form]
@@ -271,10 +273,13 @@ watch.Activated:Connect(function()
 end)
 
 local function requestActivation()
-	if selecting or not ready or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
+	if selecting or not ready or player:GetAttribute("UltimateActive")
+		or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
 	if touch then pop(touchButton.Pop, 0.88, uiScale) end
 	sweep(ult.Track.Fill.Glint, 0.35)
 	hud.UltimateRequested:Fire()
+	local form = player:GetAttribute("ActiveAlien")
+	if form == "Way Big" then transform:FireServer(form, form, "Ultimate") end
 end
 connectButton(activate, Enum.KeyCode.G, requestActivation)
 touchButton.Activated:Connect(requestActivation)
@@ -287,23 +292,20 @@ GuiService:GetPropertyChangedSignal("ReducedMotionEnabled"):Connect(function()
 end)
 player:GetAttributeChangedSignal("WatchCharge"):Connect(function() updateWatch(true) end)
 player:GetAttributeChangedSignal("UltimateCharge"):Connect(function() updateCharge(true) end)
--- The selector can preview in Studio. Only the server may set a live form.
+-- Selection is intent. Only a committed server transformation changes the kit.
 local attachSelector = require(game:GetService("ReplicatedStorage"):WaitForChild("SelectorController"))
 local closeSelector = attachSelector(hud, kits, currentName, function(open)
 	selecting = open
 	context.Enabled = not open
 	watch.Visible = not open
-	deck.Visible = not open
 	showControls()
 end)
 hud.SelectionRequested.Event:Connect(function(name)
-	if game:GetService("RunService"):IsStudio() and not player:GetAttribute("ActiveAlien") and kits[name] then
-		preview = name
-		updateForm()
+	if kits[name] then
+		transform:FireServer(name, player:GetAttribute("ActiveAlien") or "")
 	end
 end)
 player:GetAttributeChangedSignal("ActiveAlien"):Connect(function()
-	preview = nil
 	closeSelector()
 	updateForm()
 end)

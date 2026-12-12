@@ -1,5 +1,5 @@
 -- Server-side reveal hook. The morph controller supplies the accepted revision and
--- the incoming species' RevealSoundId. Pass nil on a human reveal to end an old cue.
+-- the incoming species' RevealSoundId. Use a short built-in cue until supplied.
 local Debris = game:GetService("Debris")
 local lastRevision = setmetatable({}, {__mode = "k"})
 local activeSound = setmetatable({}, {__mode = "kv"})
@@ -15,13 +15,13 @@ local function reveal(root, revision, assetId)
         previous:Destroy()
         activeSound[root] = nil
     end
-    if type(assetId) ~= "string" or not assetId:match("^[1-9]%d*$") then
-        return
-    end
+    local supplied = type(assetId) == "string" and assetId:match("^[1-9]%d*$")
 
     local sound = Instance.new("Sound")
     sound.Name = "TransformationReveal"
-    sound.SoundId = "rbxassetid://" .. assetId
+    sound.SoundId = supplied and ("rbxassetid://" .. assetId) or "rbxasset://sounds/electronicpingshort.wav"
+    sound.Volume = supplied and 0.5 or 0.38
+    sound.RollOffMaxDistance = 120
     sound.Looped = false
     sound.Parent = root
     activeSound[root] = sound
