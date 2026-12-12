@@ -14,16 +14,20 @@ local watch = hud:WaitForChild("OpenWatch")
 local deck = hud:WaitForChild("CombatDeck")
 local ult = deck.Ultimate
 local activate = deck.Activate
-local badge = activate.Prompt
 local touchButton = hud:WaitForChild("ActivateTouch")
 local touch = false
 local kit = kits.Heatblast
 local ready = false
+local selecting = false
+local preview
+local function currentName()
+	return player:GetAttribute("ActiveAlien") or preview or "Heatblast"
+end
 local reduced = GuiService.ReducedMotionEnabled
 
 local function showControls()
-	activate.Visible = ready and not touch
-	touchButton.Visible = ready and touch
+	activate.Visible = ready and not selecting and not touch
+	touchButton.Visible = ready and not selecting and touch
 end
 
 local function layout()
@@ -76,15 +80,14 @@ local function setReady(active)
 	ready = active
 	showControls()
 	local glow = ult.Aura.Outline
-	glow.Transparency = active and 0.42 or 1
+	glow.Transparency = active and 0.55 or 1
 	if active and not reduced then
-		if not wasReady then
-			local target = touch and touchButton or badge
-			pop(target.Pop, 0.74)
-			sweep(target.Glint, 0.46, 0.15)
+		if not wasReady and touch then
+			pop(touchButton.Pop, 0.9)
+			sweep(touchButton.Glint, 0.4)
 		end
-		pulse = Tweens:Create(glow, TweenInfo.new(0.95, Enum.EasingStyle.Sine,
-			Enum.EasingDirection.InOut, -1, true), {Transparency = 0.91})
+		pulse = Tweens:Create(glow, TweenInfo.new(1.2, Enum.EasingStyle.Sine,
+			Enum.EasingDirection.InOut, -1, true), {Transparency = 0.88})
 		pulse:Play()
 	end
 end
@@ -99,7 +102,7 @@ local function paint(meter, value, animate)
 	ease(tip, animate and 0.21 or 0, {Position = UDim2.fromScale(value, 0.5)})
 	if animate and gained and not reduced then
 		sweep(fill.Glint, 0.36)
-		if meter == ult then
+		if meter == ult and value >= 1 then
 			tip.Burst.Rotation = -22
 			ease(tip.Burst, 0.31, {Rotation = 16})
 			for _, ray in tip.Burst:GetChildren() do
@@ -128,14 +131,13 @@ end
 
 local function updateForm()
 	-- Heatblast provides the design preview while a form has yet to be assigned.
-	kit = kits[player:GetAttribute("ActiveAlien")] or kits.Heatblast
+	kit = kits[currentName()] or kits.Heatblast
 	local c = kit.color
 	ult.Track.Fill.BackgroundColor3 = c
 	ult.Aura.Outline.Color = c
-	badge.Outline.Color = c
-	touchButton.Face.BackgroundColor3 = c
-	for _, item in badge:GetChildren() do
-		if item.Name == "Accent" then item.BackgroundColor3 = c end
+	touchButton.Outline.Color = c
+	for _, item in touchButton:GetChildren() do
+		if item.Name == "Chevron" then item.BackgroundColor3 = c end
 	end
 	for _, light in ult.Track.Tip:GetChildren() do
 		if light:IsA("Frame") then light.BackgroundColor3 = c end
@@ -186,14 +188,14 @@ for i, key in keys do
 		ease(b.Outline, 0.1, {Color = kit.color})
 	end)
 	b.MouseLeave:Connect(function()
-		ease(b.Outline, 0.14, {Color = Color3.fromHex("050711")})
+		ease(b.Outline, 0.14, {Color = Color3.fromHex("4F6267")})
 	end)
 	connectButton(b, key, function()
-		if not kit.moves[i] then return end
+		if selecting or not kit.moves[i] then return end
 		pop(b.Press, 0.89)
 		sweep(b.Glint, 0.29)
 		b.Crown.BackgroundColor3 = kit.color
-		ease(b.Crown, 0.5, {BackgroundColor3 = Color3.fromHex("556885")})
+		ease(b.Crown, 0.5, {BackgroundColor3 = Color3.fromHex("819B9F")})
 		hud.MoveRequested:Fire(i, kit.moves[i])
 	end)
 end
@@ -205,10 +207,9 @@ watch.Activated:Connect(function()
 end)
 
 local function requestActivation()
-	if not ready or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
-	local target = touch and touchButton or badge
-	pop(target.Pop, 0.88)
-	sweep(target.Glint, 0.35)
+	if selecting or not ready or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
+	if touch then pop(touchButton.Pop, 0.88) end
+	sweep(ult.Track.Fill.Glint, 0.35)
 	hud.UltimateRequested:Fire()
 end
 connectButton(activate, Enum.KeyCode.G, requestActivation)
@@ -222,7 +223,26 @@ GuiService:GetPropertyChangedSignal("ReducedMotionEnabled"):Connect(function()
 end)
 player:GetAttributeChangedSignal("WatchCharge"):Connect(function() updateWatch(true) end)
 player:GetAttributeChangedSignal("UltimateCharge"):Connect(function() updateCharge(true) end)
-player:GetAttributeChangedSignal("ActiveAlien"):Connect(updateForm)
+-- The selector can preview in Studio. Only the server may set a live form.
+local attachSelector = require(game:GetService("ReplicatedStorage"):WaitForChild("SelectorController"))
+local closeSelector = attachSelector(hud, kits, currentName, function(open)
+	selecting = open
+	context.Enabled = not open
+	watch.Visible = not open
+	deck.Visible = not open
+	showControls()
+end)
+hud.SelectionRequested.Event:Connect(function(name)
+	if game:GetService("RunService"):IsStudio() and not player:GetAttribute("ActiveAlien") and kits[name] then
+		preview = name
+		updateForm()
+	end
+end)
+player:GetAttributeChangedSignal("ActiveAlien"):Connect(function()
+	preview = nil
+	closeSelector()
+	updateForm()
+end)
 layout()
 updateWatch(false)
 updateForm()

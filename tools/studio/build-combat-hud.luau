@@ -5,8 +5,11 @@ local previous = gui:FindFirstChild("CombatHUD")
 assert(not previous or previous:GetAttribute("XenoHudTemplate") == 1, "Unrelated CombatHUD exists")
 local imported = gui:FindFirstChild("OmnitrixPCHUD", true)
 local source = imported and imported:FindFirstChild("Watch Artwork", true)
-local kits = require(game:GetService("ReplicatedStorage"):WaitForChild("HudKits", 5))
-local ink, edge, white, lime = "060914", "050711", "FFFFEC", "A3FF16"
+-- Avoid an earlier cached module when rebuilding after an Edit-mode source change.
+local catalog = game:GetService("ReplicatedStorage"):WaitForChild("HudKits", 5):Clone()
+local kits = require(catalog)
+catalog:Destroy()
+local ink, edge, white, lime = "080F12", "4F6267", "F3FFF9", "A8F830"
 local base = kits.Heatblast.color:ToHex()
 local color = Color3.fromHex
 local xy = UDim2.fromOffset
@@ -53,6 +56,12 @@ local function label(p, n, text, x, y, w, h, z, hex)
 	})
 end
 
+local function surface(p, top, low)
+	make("UIGradient", p, "Surface", {
+		Rotation = 90, Color = ColorSequence.new(color(top), color(low)),
+	})
+end
+
 local function glint(p, name)
 	local beam = box(p, name, 0, 0, 1, 1, "FFFFFF", 5)
 	beam.Size = UDim2.fromScale(1, 1)
@@ -70,12 +79,14 @@ end
 
 local function meter(p, name, x, y, w, h, hex, value, steps)
 	local m = box(p, name, x, y, w, h, ink, 7, edge)
-	m.Outline.Thickness = 2
-	local track = box(m, "Track", 5, 4, w - 10, h - 8, "293044", 4)
+	m.Outline.Thickness = 1.4
+	local track = box(m, "Track", 5, 4, w - 10, h - 8, "223135", 4)
+	surface(track, "687C80", "EFFAFF")
 	local fill = box(track, "Fill", 0, 0, 1, 1, hex, 5)
 	fill.Size = UDim2.fromScale(value, 1)
+	surface(fill, "FFFFFF", "D5E2E7")
 	local shine = box(fill, "Shine", 2, 1, 1, 2, white, 1)
-	shine.BackgroundTransparency = 0.32
+	shine.BackgroundTransparency = 0.58
 	shine.Size = UDim2.new(1, -4, 0, 2)
 	glint(fill, "Glint")
 	fill.Visible = value > 0
@@ -102,6 +113,7 @@ hud:SetAttribute("XenoHudTemplate", 1)
 make("BindableEvent", hud, "MoveRequested")
 make("BindableEvent", hud, "WatchRequested")
 make("BindableEvent", hud, "UltimateRequested")
+make("BindableEvent", hud, "SelectionRequested")
 -- The original single Framewisp image rotates about its own center.
 -- The charge control stays level and has no label or countdown.
 local watch = box(hud, "OpenWatch", 0, 0, 152, 136, nil, nil, nil, true)
@@ -122,74 +134,216 @@ local deck = box(hud, "CombatDeck", 0, 0, 480, 122)
 deck.AnchorPoint = Vector2.new(0.5, 1)
 deck.Position = UDim2.new(0.5, 0, 1, -12)
 make("UIScale", deck, "Responsive", { Scale = 0.75 })
-local ult = meter(deck, "Ultimate", 0, 9, 480, 23, base, 0, 8)
--- Reuse the same four ink strokes on every hit.
-local burst = box(ult.Track.Tip, "Burst", 1.5, 8.5, 40, 40)
+local ult = meter(deck, "Ultimate", 0, 8, 480, 25, base, 0, 1)
+local burst = box(ult.Track.Tip, "Burst", 1.5, 9.5, 30, 30)
 burst.AnchorPoint = mid
 for j = 0, 3 do
-	local ray = slat(burst, "Ray", 20, 20, j % 2 == 0 and 5 or 3, j % 2 == 0 and 42 or 28, j * 45 + 10, white)
+	local ray = slat(burst, "Ray", 15, 15, j % 2 == 0 and 3 or 2, j % 2 == 0 and 30 or 17, j * 45 + 10, white)
 	ray.BackgroundTransparency = 1
 end
-local aura = box(ult, "Aura", 0, 0, 480, 23, nil, 10)
-border(aura, base, 4, 1)
-local activate = box(deck, "Activate", 240, 20, 208, 36, nil, nil, nil, true)
+local aura = box(ult, "Aura", 0, 0, 480, 25, nil, 7)
+border(aura, base, 3, 1)
+-- Bare lettering over the active fill. The clear hit area has no plate.
+local activate = box(deck, "Activate", 240, 20.5, 188, 32, nil, nil, nil, true)
 activate.AnchorPoint = mid
 activate.Visible = false
-local badge = box(activate, "Prompt", 104, 18, 208, 36, ink, 5, base)
-badge.Outline.Thickness = 3
-badge.AnchorPoint = mid
-make("UIScale", badge, "Pop")
-label(badge, "State", "Press G to activate", 0, 0, 208, 36, 23, white)
-for _, side in {-1, 1} do
-	for j = 0, 1 do
-		slat(badge, "Accent", 104 + side * (84+j*6), 18, 3, 13, side * 20, base)
-	end
-end
-glint(badge, "Glint")
+local prompt = label(activate, "State", "Press G to activate", 0, 0, 188, 32, 16, ink)
+prompt.TextWrapped = false
 
 -- A separate touch target, outside the meter and the movement controls.
-local touch = box(hud, "ActivateTouch", 0, 0, 76, 72, ink, 10, edge, true)
+local touch = box(hud, "ActivateTouch", 0, 0, 72, 68, ink, 15, base, true)
 touch.AnchorPoint = mid
-touch.Outline.Thickness = 3
+touch.Outline.Thickness = 2
 touch.Position = UDim2.new(1, -62, 1, -186)
 touch.Visible = false
 make("UIScale", touch, "Pop")
-box(touch, "Face", 2, 2, 72, 68, base, 8)
+local face = box(touch, "Face", 3, 3, 66, 62, "FFFFFF", 12)
+surface(face, "32444A", "0E181C")
 for j = 0, 1 do
 	for _, side in {-1, 1} do
-		slat(touch, "Chevron", 38 + side * 8, 18 + j * 13, 24, 8, side * 31, ink)
+		slat(touch, "Chevron", 36 + side * 7, 17 + j * 11, 19, 5, side * 32, base)
 	end
 end
-box(touch, "Caption", 0, 44, 76, 23, ink, 2)
-label(touch, "State", "ACTIVATE", 0, 42, 76, 25, 19, white)
+label(touch, "State", "ACTIVATE", 0, 36, 72, 24, 17, white)
 glint(touch, "Glint")
 
--- Flat ink panels, halftone dots and contrasting key numbers.
 for i = 1, 5 do
-	local b = box(deck, "Move" .. i, 44 + (i - 1) * 98, 84, 88, 76, ink, 7, edge, true)
+	local b = box(deck, "Move" .. i, 44 + (i - 1) * 98, 84, 88, 76, ink, 10, edge, true)
 	b.AnchorPoint = mid
-	b.Outline.Thickness = 2.5
 	make("UIScale", b, "Press")
-	box(b, "Panel", 2, 2, 84, 40, "1D263A", 5)
-	for row = 1, 3 do
-		for col = 1, 4 - row do
-			local r = 6 - row
-			box(b, "Dot", 2 + col * 8, row * 8 - 1, r, r, "37425A", 4)
-		end
-	end
-	slat(b, "Crown", 20, 35, 22, 3, -10, "556885")
-	box(b, "Channel", 2, 44, 84, 30, base, 4)
-	local key = label(b, "Key", tostring(i), 0, 0, 88, 43, 38, white)
-	make("UIStroke", key, "Ink", {Color = color(ink), Thickness = 2})
-	local title = label(b, "MoveName", string.upper(kits.Heatblast.moves[i]), 4, 44, 80, 29, 17, ink)
+	local panel = box(b, "Panel", 3, 3, 82, 67, "FFFFFF", 7)
+	surface(panel, "293B41", "0C161A")
+	local crown = box(b, "Crown", 13, 3, 62, 1, "819B9F", 1)
+	crown.BackgroundTransparency = 0.42
+	box(b, "Channel", 14, 69, 60, 3, base, 2)
+	label(b, "Key", tostring(i), 0, 5, 88, 33, 31, white)
+	local title = label(b, "MoveName", string.upper(kits.Heatblast.moves[i]), 4, 36, 80, 29, 16, white)
 	title.TextScaled = true
-	make("UITextSizeConstraint", title, "Limit", {MinTextSize = 8, MaxTextSize = 17})
+	make("UITextSizeConstraint", title, "Limit", {MinTextSize = 8, MaxTextSize = 16})
 	for j = 0, 1 do
-		local mark = slat(b, "Bypass" .. j, 67 + j * 8, 14, 5, 17, 23, base)
+		local mark = slat(b, "Bypass" .. j, 68 + j * 6, 15, 3, 11, 22, base)
 		mark.Visible = i >= 4
 	end
 	glint(b, "Glint")
 end
+
+-- Figma's two-page layout, with the dial, plate and second set of glyphs
+-- from the retained Framewisp portrait import. No dependency on plugin scripts.
+local function image(parent, name, asset, x, y, width, height)
+	return make("ImageLabel", parent, name, {
+		BackgroundTransparency = 1, Image = "rbxassetid://" .. asset,
+		Size = xy(width, height), Position = xy(x, y),
+	})
+end
+
+local function readoutText(parent, name, value, x, y, w, h, size, hex, display)
+	local t = label(parent, name, value, x, y, w, h, size, hex)
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.TextScaled = true
+	t.TextWrapped = false
+	make("UITextSizeConstraint", t, "Limit", {MinTextSize = 10, MaxTextSize = size})
+	if not display then
+		t.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold)
+	end
+	return t
+end
+
+-- The page one power symbols are editable lines and silhouettes.
+local function symbol(p, index)
+	local dark = "14282A"
+	local function line(x, y, w, h, angle, fill)
+		return slat(p, "Stroke", x, y, w, h, angle or 0, fill or white)
+	end
+	local function circle(x, y, size, fill)
+		return box(p, "Disc", x - size/2, y - size/2, size, size, fill or white, size)
+	end
+	if index == 1 then
+		circle(47, 53, 37)
+		line(45, 39, 20, 28, -22)
+		line(45, 30, 10, 15, -27)
+		line(59, 44, 9, 18, 18)
+		circle(46, 62, 14, dark)
+		line(46, 56, 8, 12, -20, dark)
+	elseif index == 2 then
+		for _, side in {-1, 1} do
+			for row = 0, 1 do
+				line(47 + side * 13, 36 + row * 20, 19, 12, -side * 25)
+				line(47 + side * 19, 32 + row * 20, 9, 11, -side * 25)
+			end
+		end
+	elseif index == 3 then
+		for j = 0, 1 do
+			for _, side in {-1, 1} do
+				line(36 + 20 * j, 47 + side * 7, 22, 9, -side * 47)
+			end
+		end
+	elseif index == 4 then
+		line(47, 30, 25, 6)
+		line(47, 43, 42, 6)
+		for _, side in {-1, 1} do
+			line(47 + 16 * side, 36, 18, 6, 53 * side)
+			line(47 + 10 * side, 54, 32, 7, -50 * side)
+		end
+	elseif index == 5 then
+		circle(47, 47, 45)
+		circle(47, 47, 23, dark)
+		line(60, 42, 24, 9, 0, dark)
+		line(42, 50, 24, 8, -46)
+	elseif index == 6 then
+		for j = -1, 1 do line(47 + j * 13, 47, 7, 46 - 8 * math.abs(j), 18) end
+	elseif index == 7 then
+		for _, side in {-1, 1} do
+			line(47 + 13 * side, 49, 10, 39, 27 * side)
+			line(47 + 17 * side, 37, 15, 13, 35 * side)
+		end
+		line(47, 38, 10, 20, 0)
+		line(47, 63, 17, 7)
+	elseif index == 8 then
+		circle(48, 45, 34)
+		line(56, 36, 22, 21, 0)
+		line(38, 56, 35, 6, -45, dark)
+		line(31, 63, 20, 5, -45)
+	elseif index == 9 then
+		for j = 0, 2 do line(47, 47, 6, 48, 60 * j) end
+		line(47, 47, 6, 43, 90)
+	else
+		for j = -2, 2 do line(47 + 10 * j, 47, 6, 44 - 15 * math.abs(j)) end
+	end
+end
+
+local menu = box(hud, "Selector", 0, 0, 1, 1, "04131A")
+menu.Size = UDim2.fromScale(1, 1)
+menu.BackgroundTransparency = 0.22
+menu.Active = true
+menu.Visible = false
+menu.ZIndex = 8
+local layout = box(menu, "Layout", 0, 0, 1220, 700)
+layout.AnchorPoint = mid
+layout.Position = UDim2.fromScale(0.5, 0.5)
+make("UIScale", layout, "Responsive", {Scale = 0.5})
+local wheel = box(layout, "Wheel", 0, 10, 680, 680)
+local dial = image(wheel, "Dial", "138855322157573", 0, 0, 680, 680)
+dial.AnchorPoint = mid
+dial.Position = xy(340, 340)
+local center = box(wheel, "ConfirmWatch", 340, 335, 245, 296, nil, nil, nil, true)
+center.AnchorPoint = mid
+make("UIScale", center, "Press")
+image(center, "Artwork", "115510047313922", 0, 0, 245, 296)
+local glyphs = {
+	"74171062715265", "130751425535833", "138252825211956", "117955163747161", "91776881935094",
+	"119346575145340", "138496221467159", "109999163742794", "102647411289979", "73214560543168",
+}
+local names = {}
+for name, kit in kits do names[kit.index] = name end
+for i, name in names do
+	local angle = (i - 1) * math.pi / 5
+	local x, y = 340 + 263.5 * math.sin(angle), 328 - 263.5 * math.cos(angle)
+	local slot = box(wheel, "Slot" .. i, x, y, 94, 94, "14282A", 48, "597975", true)
+	slot.AnchorPoint = mid
+	slot.Outline.Thickness = 3
+	slot.Visible = i <= 10
+	make("UIScale", slot, "Pop")
+	if i <= 10 then
+		local rim = box(slot, "Inset", 4, 4, 86, 86, nil, 44, "314D4D")
+		rim.Outline.Thickness = 2
+		symbol(slot, i)
+	else
+		image(slot, "Glyph", glyphs[i - 10], 0, 0, 94, 94)
+	end
+	local width = math.clamp(13 * #name + 14, 52, 170)
+	local caption = box(slot, "Caption", 47 - width/2, 96, width, 28, "061316", 5)
+	local t = label(caption, "NameLabel", string.upper(name), 1, 0, width-2, 28, 21, white)
+	t.TextScaled = true
+	t.TextWrapped = false
+	make("UITextSizeConstraint", t, "Limit", {MinTextSize = 10, MaxTextSize = 21})
+end
+
+local panel = box(layout, "Readout", 764, 118, 426, 470)
+image(panel, "Signal", "71374190203867", 0, 7, 44, 21)
+readoutText(panel, "Channel", "DNA    01 / 20", 62, 0, 166, 34, 21, lime)
+box(panel, "Rule", 240, 16, 186, 2, "3A5759")
+readoutText(panel, "AlienName", "HEATBLAST", 0, 42, 426, 94, 74, white, true)
+image(panel, "Slash", "75656745900872", 0, 140, 426, 14)
+readoutText(panel, "SpecialLabel", "SPECIAL", 0, 174, 98, 39, 19, "B8CECA")
+readoutText(panel, "Special", "Fire Surf", 112, 174, 314, 39, 27, white)
+local pick = box(panel, "Select", 213, 292, 426, 88, nil, nil, nil, true)
+pick.AnchorPoint = mid
+make("UIScale", pick, "Press")
+image(pick, "Plate", "77253084475994", 0, 0, 426, 88)
+readoutText(pick, "Action", "SELECT", 33, 5, 230, 70, 48, ink, true)
+local page = label(panel, "Page", "PAGE   1 / 2", 104, 382, 218, 54, 31, white)
+for i, key in {"Previous", "Next"} do
+	local arrow = box(panel, key, i == 1 and 44 or 382, 420, 88, 88, "122C2B", 16, "567E76", true)
+	arrow.AnchorPoint = mid
+	make("UIScale", arrow, "Press")
+	image(arrow, "Arrow", i == 1 and "125089208520438" or "71607823678173", 27, 27, 34, 34)
+	box(panel, "Page" .. i, 116 + 53 * i, 442, 42, 6, i == 1 and lime or "3A5759", 3)
+end
+local close = box(menu, "Close", 0, 0, 48, 48, "122C2B", 24, "547872", true)
+close.AnchorPoint = Vector2.new(1, 0)
+close.Position = UDim2.new(1, -12, 0, 12)
+image(close, "Cross", "113473804961484", 13, 13, 22, 22)
+
 gui.ScreenOrientation = Enum.ScreenOrientation.LandscapeSensor
 if imported and imported.Parent:IsA("ScreenGui") then imported.Parent.Enabled = false end
 if previous then previous:Destroy() end
