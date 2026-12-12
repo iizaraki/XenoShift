@@ -95,6 +95,18 @@ Preserve health percentage when switching. Define brief transition protection an
 
 ## 4. Alien art and animation
 
+### Visual direction
+
+Use a **slightly realistic** style across the city, characters, effects and HUD. Keep familiar silhouettes easy to recognize at gameplay distance. Ground the city with believable proportions, material changes and light that responds to the time of day.
+
+Use square move cards and alien buttons with small corner radii. Arrange the buttons around the circular watch dial. Keep meter ends nearly square. Use graphite panels, a shallow bevel, a satin metal edge and a recessed glass display. Keep Bangers for prominent labels and numbers.
+
+Use one control palette across all 20 forms. Keep the watch charge, move lights, guard-bypass marks, selection feedback and mobile activation accents green. Maintain the same white lettering, dark keys and green hover and press feedback across forms. **Only the ultimate meter, its tip lighting and its edge glow use the active alien’s color.** Give both meters a single 1 px border at design size. Avoid heavy comic outlines, halftone dots, bright chrome and constant flashing.
+
+Show a brief light sweep on a confirmed hit and a restrained pulse when full. Keep the watch meter free of text and timers. At full charge show **Press G to activate** on PC and a separate **Activate** button on mobile. Check legibility in sunlight and at night on PC and both landscape phone orientations.
+
+### Gameplay assets
+
 Each alien needs a complete, tested gameplay package.
 
 ### Modeling and rigging
@@ -162,7 +174,7 @@ The source plan proposes the following toolset. An installed app, an exposed Cod
 | Blender - core art tool | Alien meshes, rigs, UVs, props, animation sources, and compatible exports to Studio. [1, 3] | No Blender tool was exposed in the source chat and its directory search found no matching plugin. Plan file exports and Blender Python scripts in an installed setup. This does not establish current availability. |
 | Git and GitHub - repository workflow | Version scripts/docs, track tasks and releases, and use LFS selectively for large binaries. [5] | Deferred in the PDF; now connected with read/push access verified for the current sign-in. |
 | Rojo - recommended for code | Map local source files to Roblox objects and sync code into Studio. [4] | Codex edits local files; Rojo carries mapped changes into Studio. Define synced-folder ownership. No project configuration has been added yet. |
-| Figma - optional UI tool | Watch selector, HUD, unlock screens, icons, and layouts. | Tools were exposed in the source chat, but no project file was selected. Designs still need Roblox UI implementation. |
+| Figma and Framewisp | Watch selector, HUD, unlock screens, icons and layouts. | [Selector file and Studio handoff](OMNITRIX_UI.md). Keep controls separately editable. |
 | VS Code - optional editor | Edit the same source files; add Luau language support and formatting as needed. [4] | A separate editor connection is unnecessary for file-based collaboration. |
 | Krita and Audacity - optional asset tools | Textures/icons and sound trimming/editing, respectively. [6, 7] | Use exported images/audio in the pipeline; direct app control is not needed for the proposed workflow. |
 
@@ -219,7 +231,7 @@ Complete a playable loop before expanding the roster or filling the entire city.
 ### Decisions before full production
 
 - Tune the documented starter kits in Studio, beginning with Heatblast’s guard interactions in the one-block robbery.
-- Visual style, target devices, and server size.
+- Minimum device specifications and server size. PC and landscape mobile are the initial UI targets.
 - Per-alien time limits and full cooldowns, the full Omnitrix recharge duration, and transition protection.
 - Exact unlock economy and which crimes can be completed solo.
 

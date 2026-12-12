@@ -2,6 +2,10 @@
 
 XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. The first playable release supports solo and cooperative PvE. Boss encounters and PvP are planned for later.
 
+## Visual direction
+
+XenoShift has a **slightly realistic** look. City streets, lighting and surface materials give the world a sense of scale. The HUD uses square graphite controls, recessed displays and brushed metal edges. Watch charge, move indicators and the touch controls keep their green accents across the entire roster. **Only the ultimate meter changes color with the alien.** See the [art and UI guide](docs/PRODUCTION_PLAN.md#visual-direction).
+
 ## City in Studio
 
 [![The new Times Square at night](docs/images/city-square-night.jpg)](docs/CITY.md)
@@ -12,6 +16,7 @@ The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildi
 
 ## Project documentation
 
+- [Omnitrix selector and combat HUD](docs/OMNITRIX_UI.md#studio-watch-checkpoint) with a two-page preview, [server-checked move cooldowns](docs/NORMAL_FORM_MOVESETS.md#normal-move-cooldowns), [10 HUD controls](assets/ui/combat-hud/), [28 selector parts](assets/ui/selector/) and a rebuild guide.
 - [Production plan](docs/PRODUCTION_PLAN.md): game direction, scripting systems, transformations, art pipeline, city content, tools, milestones, and playtest requirements.
 - [20-alien roster](docs/ALIEN_ROSTER.md) with power tiers, strengths, build order and proposed unlock stages.
 - [Normal-form movesets for all 20 aliens](docs/NORMAL_FORM_MOVESETS.md) with special abilities, unblockables, impact weights, boss roles and PvP counters.
