@@ -125,4 +125,85 @@ for _,spec in {{"North",true,-1},{"South",true,1},{"West",false,-1},{"East",fals
 		end
 	end
 end
-return {Extent=tostring(ext),Blocks=city:GetAttribute("BlockCount"),Parks=parks,Buildings=buildings,Towers=#towers,Highest=tallest,HighestTop=maxTop,Parts=parts,Solids=solid,HeightBands=bands,DistinctHeights=distinctCount,MinimumTowerSpacing=math.round(separation),AverageTowerSpacing=math.round(sum/#towers),LargeComplexes=complexes,ComplexWidths={math.round(widths[1]),math.round(widths[#widths])},ComplexDepths={math.round(depths[1]),math.round(depths[#depths])},MinimumSidewalkClearance=clearance,Roads=roads,ConnectedJunctions=#todo,Segments=segments,Bridges=bridges,Crossings=crossings,StripeCount=stripes,WallProbes=probes}
+local details=assert(city:FindFirstChild("Streetscape"),"Apply the streetscape pass first")
+local inventory={}
+local lamps=0
+for _,item in details:GetDescendants() do
+	assert(not item:IsA("LuaSourceContainer"),"Unexpected script in street furniture")
+	if item:IsA("Model") then inventory[item.Name]=(inventory[item.Name] or 0)+1 end
+	if item:IsA("Light") then
+		assert(item:HasTag("XenoShiftCityLamp") and not item.Shadows,"Lamp setup")
+		assert(item.Parent:IsA("BasePart") and item.Range>0,"Missing lamp lens")
+		lamps+=1
+	end
+	if item:IsA("MeshPart") then assert(not item.CanCollide and not item.CanTouch,"Foliage collision") end
+end
+assert(inventory["Garden hose reel"]==18 and inventory.Hydrant==295,"Missing water fixtures")
+assert(inventory["Water garden"]==2 and inventory["Promenade bench"]==86,"Park fixtures")
+assert(inventory.Oak+inventory.Maple==2493 and inventory.Grass+inventory.Sedge==4069,"Vegetation")
+assert(lamps==1110 and inventory["Avenue light"]==960 and inventory["Garden lantern"]==150,"Lighting inventory")
+assert(game.StarterPlayer.StarterPlayerScripts:FindFirstChild("CityLights"),"Missing streamed lighting controller")
+assert(parts==city:GetAttribute("PartCount"),"Stale part count")
+
+assert(city:GetAttribute("BuildRevision")==7)
+local square=assert(city:FindFirstChild("Times Square"))
+local boards=assert(city:FindFirstChild("City billboards"))
+local function checkBoard(b)
+	local w=b["Video wall"]
+	local r=RaycastParams.new()
+	r.FilterType=Enum.RaycastFilterType.Exclude
+	r.FilterDescendantsInstances={city["City billboards"]}
+	for _,y in {-.45,0,.45} do
+		for _,x in {-.42,.42} do
+			local ray=workspace:Raycast(w.CFrame:PointToWorldSpace(Vector3.new(x*w.Size.X,y*w.Size.Y,0)),-w.CFrame.LookVector*6,r)
+			if not ray or ray.Instance.Parent:GetFullName()~=b:GetAttribute("Address") then return false end
+		end
+	end
+	return true
+end
+
+local boardCount,displayCount=0,0
+local blocksWithSigns={}
+for _,m in boards:GetChildren() do
+	assert(m:FindFirstChild("Video wall") and checkBoard(m),"Check wall and brackets on "..m.Name)
+	local address=m:GetAttribute("Address")
+	blocksWithSigns[address:match("(.+)%.[^%.]+$")]=true
+	boardCount+=1
+end
+local signed=0
+for _ in blocksWithSigns do signed+=1 end
+assert(boardCount==122 and boardCount==boards:GetAttribute("BillboardCount") and signed==121,"Street sign coverage")
+local extraLights=0
+for _,obj in square:GetDescendants() do
+	if obj:IsA("SurfaceGui") then displayCount+=1 end
+	if obj:HasTag("XenoShiftCityLamp") then extraLights+=1 end
+end
+assert(displayCount==16 and displayCount==square:GetAttribute("BillboardCount") and extraLights==26)
+for _,item in {{"Broadway pedestrian plaza",192},{"Theater promenade",122}} do
+	local slab=square[item[1]]["Granite promenade"]
+	assert(slab.Size.X==item[2] and slab.Size.Z==212 and slab.CanCollide,"Plaza dimensions")
+end
+local clock=assert(game.ServerScriptService:FindFirstChild("CityClock"),"Missing shared clock")
+assert(clock.Enabled and game.StarterPlayer.StarterPlayerScripts.CityLights.Enabled,"Disabled lighting scripts")
+for _,tag in {"XenoShiftSignLight","XenoShiftCityLamp"} do
+	local count=0
+	for _,light in game:GetService("CollectionService"):GetTagged(tag) do
+		if light:IsDescendantOf(city) then
+			assert(light:GetAttribute("NightBrightness")>0 and not light.Shadows,"Night light settings")
+			count+=1
+		end
+	end
+	assert(count==(tag=="XenoShiftSignLight" and 10 or 1136),"Lighting group "..tag)
+end
+local owners={}
+local windows=0
+for _,obj in game:GetService("CollectionService"):GetTagged("XenoShiftWindowWall") do
+	if obj:IsDescendantOf(city) then
+		owners[obj.Parent]=true
+		windows+=1
+	end
+end
+local covered=0
+for owner in owners do assert(owner:GetAttribute("Use"));covered+=1 end
+assert(covered==buildings and windows==7820,"Night coverage")
+return {CityBillboards=boardCount,BlocksWithBillboards=signed,SquarePanels=displayCount,NightFacades=windows,Lights=lamps+extraLights,ParkTreesAndStreetTrees=inventory.Oak+inventory.Maple,Hydrants=inventory.Hydrant,HoseReels=inventory["Garden hose reel"],Extent=tostring(ext),Blocks=city:GetAttribute("BlockCount"),Parks=parks,Buildings=buildings,Towers=#towers,Highest=tallest,HighestTop=maxTop,Parts=parts,Solids=solid,HeightBands=bands,DistinctHeights=distinctCount,MinimumTowerSpacing=math.round(separation),AverageTowerSpacing=math.round(sum/#towers),LargeComplexes=complexes,ComplexWidths={math.round(widths[1]),math.round(widths[#widths])},ComplexDepths={math.round(depths[1]),math.round(depths[#depths])},MinimumSidewalkClearance=clearance,Roads=roads,ConnectedJunctions=#todo,Segments=segments,Bridges=bridges,Crossings=crossings,StripeCount=stripes,WallProbes=probes}

@@ -1,6 +1,6 @@
 # Studio roster lineup
 
-At [city checkpoint 23](CITY.md), the 20 display rigs are parked in `ServerStorage.ParkedAlienRoster`. To inspect the previous street lineup, open XenoShift place `111745467845008` at historical checkpoint **15**. Press **Play** and look across from spawn. The 20 replacement imports stand in roster order from left to right, centered 28 studs in front of spawn. In Edit mode, choose a named model in Workspace and press **F** to frame it. A four-stud gap between the visible bounds keeps adjacent wings and shoulders apart. Each display root is anchored. The earlier copies are in `ServerStorage.PreviousAlienLineup`.
+At [city checkpoint 31](CITY.md), the 20 display rigs are parked in `ServerStorage.ParkedAlienRoster`. To inspect the previous street lineup, open XenoShift place `111745467845008` at historical checkpoint **15**. Press **Play** and look across from spawn. The 20 replacement imports stand in roster order from left to right, centered 28 studs in front of spawn. In Edit mode, choose a named model in Workspace and press **F** to frame it. A four-stud gap between the visible bounds keeps adjacent wings and shoulders apart. Each display root is anchored. The earlier copies are in `ServerStorage.PreviousAlienLineup`.
 
 ## Heights and materials
 
