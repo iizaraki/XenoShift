@@ -10,6 +10,37 @@
 - Every unblockable has a visible windup and a way to evade it after the warning starts. A move can bypass ordinary guard while encounter shields, invulnerable phases, solid cover and movement boundaries still apply. The server resolves hits and each target's eligibility.
 - S-tier Lodestar occupies slot 11. Alien X is the late-game unlock. [Project roster](ALIEN_ROSTER.md)
 
+## Normal move cooldowns
+
+Only one numbered move can start at a time. Each accepted move locks the next action for its own windup and recovery. The lock ranges from 0.25 seconds for Quick Step to 1.6 seconds for Titan Toss and Celestial Verdict. Once it ends, another ready move can start while the first slot recharges. For example, after Fireball, Flame Burst can start at 0.4 seconds and Fireball is ready again at 3 seconds.
+
+These are initial playtest values in seconds. [HudKits](../src/shared/HudKits.luau) lists each move’s cooldown and action time in slot order. Short attacks recover quickly, and area attacks and holds take longer. The special, punches, watch recharge and form availability have separate rules.
+
+| Alien | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Heatblast | 3 | 6 | 7 | 12 | 16 |
+| Four Arms | 5 | 6 | 8 | 13 | 16 |
+| XLR8 | 3 | 4 | 8 | 11 | 13 |
+| Diamondhead | 4 | 5 | 7 | 12 | 16 |
+| Cannonbolt | 5 | 5 | 7 | 12 | 15 |
+| Rath | 3 | 5 | 6 | 12 | 14 |
+| Humungousaur | 5 | 7 | 8 | 14 | 17 |
+| Swampfire | 5 | 6 | 8 | 13 | 16 |
+| Big Chill | 5 | 6 | 8 | 15 | 17 |
+| Echo Echo | 3 | 5 | 7 | 12 | 15 |
+| Lodestar | 4 | 4 | 9 | 12 | 15 |
+| Ghostfreak | 10 | 7 | 4 | 13 | 15 |
+| Jetray | 3 | 5 | 6 | 11 | 15 |
+| Chromastone | 3 | 6 | 7 | 13 | 16 |
+| Feedback | 3 | 5 | 7 | 13 | 16 |
+| Gravattack | 7 | 6 | 9 | 15 | 17 |
+| Clockwork | 6 | 5 | 10 | 16 | 18 |
+| Way Big | 8 | 15 | 20 | — | — |
+| Atomix | 4 | 7 | 8 | 15 | 18 |
+| Alien X | 4 | 10 | 8 | 16 | 30 |
+
+Cooldowns start when the server accepts the move. Celestial Verdict stays dark during the 1.6-second decision window and then serves the same 30-second cooldown for either outcome. The Studio preview reserves this time. The actual vote and attack resolution are pending. Switching away from a form and back in the same session preserves its deadlines.
+
 ## Weight and impact damage
 
 Each alien has a gameplay weight expressed as a multiplier. These are starting values for playtests. Apply the attacking alien’s multiplier to the base damage of a body impact, then apply the move’s ordinary guard rule. Punches, body checks, rolls into an enemy and direct stomps qualify. Fire, beams, psychic attacks and emitted shockwaves use their listed damage. An impact can hit each target once per strike.

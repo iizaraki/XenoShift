@@ -116,12 +116,46 @@ local function glint(p, name)
 	return beam
 end
 
-local function meter(p, name, x, y, w, h, hex, value, steps)
-	-- One hairline around the track. No inset, stacked bezel or lost fill area.
-	local m = box(p, name, x, y, w, h, ink, 1, ink)
-	m.Outline.Thickness = 1
-	local track = box(m, "Track", 0, 0, w, h, "223135", 1)
-	surface(track, "46555D", "DEE6EA")
+-- The gradient axis projects h * (slope + 1/slope) across the bar.
+-- The central 96% stays solid. The two ramps make parallel, softened cuts.
+local function slant(frame, width, height)
+	local slope = 0.4
+	make("UIGradient", frame, "Slant", {
+		Rotation = math.deg(math.atan(slope)),
+		Scale = (width / height - slope) / ((slope + 1 / slope) * 0.96),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.019, 1),
+			NumberSequenceKeypoint.new(0.021, 0), NumberSequenceKeypoint.new(0.979, 0),
+			NumberSequenceKeypoint.new(0.981, 1), NumberSequenceKeypoint.new(1, 1),
+		}),
+	})
+end
+
+local function meter(p, name, x, y, w, h, hex, value, angled)
+	local m, track
+	if angled then
+		m = box(p, name, x, y, w, h)
+		for _, layer in {"Outline", "Aura"} do
+			local rim = box(m, layer, -1, -1, w + 2, h + 2, ink)
+			rim.Size = UDim2.new(1, 2, 1, 2)
+			slant(rim, w + 2, h + 2)
+		end
+		m.Aura.BackgroundColor3 = color(hex)
+		m.Aura.BackgroundTransparency = 1
+		-- Only the fill changes size. The mask stays fixed for the whole charge.
+		track = make("CanvasGroup", m, "Track", {
+			Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 2,
+		})
+		slant(track, w, h)
+		local bed = box(track, "Bed", 0, 0, w, h, "223135")
+		bed.Size = UDim2.fromScale(1, 1)
+		surface(bed, "46555D", "DEE6EA")
+	else
+		m = box(p, name, x, y, w, h, ink, 1, ink)
+		m.Outline.Thickness = 1
+		track = box(m, "Track", 0, 0, w, h, "223135", 1)
+		surface(track, "46555D", "DEE6EA")
+	end
 	local fill = box(track, "Fill", 0, 0, 1, 1, hex, 1)
 	fill.Size = UDim2.fromScale(value, 1)
 	finish(fill, 90, {{0, "AFB9BC"}, {0.18, "FFFFFF"}, {0.63, "F2F5F6"}, {1, "B2C1C8"}})
@@ -130,9 +164,6 @@ local function meter(p, name, x, y, w, h, hex, value, steps)
 	shine.Size = UDim2.new(1, -4, 0, 2)
 	glint(fill, "Glint")
 	fill.Visible = value > 0
-	for i = 1, steps - 1 do
-		slat(track, "Notch" .. i, w * i / steps, h / 2, 2, h, 18, ink)
-	end
 	local tip = box(track, "Tip", 0, 0, 2, h, white, 1)
 	tip.AnchorPoint = mid
 	tip.Position = UDim2.fromScale(value, 0.5)
@@ -150,6 +181,9 @@ local hud = make("ScreenGui", nil, "CombatHUD", {
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 3,
 })
 hud:SetAttribute("XenoHudTemplate", 1)
+-- Author the Studio preview and the responsive Play layouts at the same proportion.
+local uiScale = 0.70
+hud:SetAttribute("InterfaceScale", uiScale)
 make("BindableEvent", hud, "MoveRequested")
 make("BindableEvent", hud, "WatchRequested")
 make("BindableEvent", hud, "UltimateRequested")
@@ -159,7 +193,7 @@ make("BindableEvent", hud, "SelectionRequested")
 local watch = box(hud, "OpenWatch", 0, 0, 152, 136, nil, nil, nil, true)
 watch.AnchorPoint = Vector2.new(0.5, 0)
 watch.Position = UDim2.new(0.5, 0, 0, 7)
-make("UIScale", watch, "Responsive", { Scale = 0.65 })
+make("UIScale", watch, "Responsive", { Scale = uiScale * 0.65 })
 local case = box(watch, "Case", 76, 56, 136, 112)
 case.AnchorPoint = mid
 make("UIScale", case, "Press")
@@ -174,24 +208,30 @@ make("ImageLabel", case, "Dial", {
 	Position = UDim2.fromScale(0.5, 0.5), Rotation = 90,
 	Image = faceAsset,
 })
-meter(watch, "WatchCharge", 2, 117, 148, 11, lime, 1, 12)
+meter(watch, "WatchCharge", 2, 117, 148, 11, lime, 1)
 
 local deck = box(hud, "CombatDeck", 0, 0, 480, 132)
 deck.AnchorPoint = Vector2.new(0.5, 1)
 deck.Position = UDim2.new(0.5, 0, 1, -12)
-make("UIScale", deck, "Responsive", { Scale = 0.75 })
-local ult = meter(deck, "Ultimate", 0, 11, 480, 18, initialEnergy, 0, 1)
-local burst = box(ult.Track.Tip, "Burst", 1, 9, 30, 30)
+make("UIScale", deck, "Responsive", { Scale = uiScale * 0.75 })
+-- Center the narrower meter independently of the fixed-width move row.
+local meterRatio = 0.70
+local ult = meter(deck, "Ultimate", 0, 11, deck.Size.X.Offset * meterRatio, 18, initialEnergy, 0, true)
+ult.AnchorPoint = Vector2.new(0.5, 0)
+ult.Position = UDim2.new(0.5, 0, 0, 11)
+ult.Size = UDim2.new(meterRatio, 0, 0, 18)
+local burst = box(ult, "Burst", 0, 0, 30, 30)
+burst.Position = UDim2.new(1, -4, 0.5, 0)
+burst.ZIndex = 3
 burst.AnchorPoint = mid
 for j = 0, 3 do
 	local ray = slat(burst, "Ray", 15, 15, j % 2 == 0 and 3 or 2, j % 2 == 0 and 30 or 17, j * 45 + 10, white)
 	ray.BackgroundTransparency = 1
 end
-local aura = box(ult, "Aura", 0, 0, 480, 18, nil, 1)
-border(aura, initialEnergy, 1.6, 1)
 -- Bare lettering over the active fill. The clear hit area has no plate.
 local activate = box(deck, "Activate", 240, 20, 188, 32, nil, nil, nil, true)
 activate.AnchorPoint = mid
+activate.ZIndex = 4
 activate.Visible = false
 local prompt = label(activate, "State", "Press G to activate", 0, 0, 188, 32, 16, ink)
 prompt.TextWrapped = false
@@ -201,7 +241,7 @@ local touch = box(hud, "ActivateTouch", 0, 0, 72, 72, ink, 3, edge, true)
 touch.AnchorPoint = mid
 touch.Position = UDim2.new(1, -62, 1, -186)
 touch.Visible = false
-make("UIScale", touch, "Pop")
+make("UIScale", touch, "Pop", {Scale = uiScale})
 housing(touch, 72, 72)
 for j = 0, 1 do
 	for _, side in {-1, 1} do
@@ -228,6 +268,13 @@ for i = 1, 5 do
 		mark.Visible = i >= 4
 	end
 	glint(b, "Glint")
+	local shade = box(b, "Cooldown", 0, 0, 1, 1, "020609", 3)
+	shade.AnchorPoint = Vector2.new(0, 1)
+	shade.Position = UDim2.fromScale(0, 1)
+	shade.Size = UDim2.fromScale(1, 0)
+	shade.BackgroundTransparency = 0.24
+	shade.ZIndex = 5
+	shade.Visible = false
 end
 
 -- Figma's two-page layout, with the dial and second set of glyphs
@@ -330,7 +377,7 @@ menu.ZIndex = 8
 local layout = box(menu, "Layout", 0, 0, 1220, 700)
 layout.AnchorPoint = mid
 layout.Position = UDim2.fromScale(0.5, 0.5)
-make("UIScale", layout, "Responsive", {Scale = 0.5})
+make("UIScale", layout, "Responsive", {Scale = uiScale * 0.5})
 local wheel = box(layout, "Wheel", 0, 10, 680, 680)
 local dial = image(wheel, "Dial", "138855322157573", 0, 0, 680, 680)
 dial.AnchorPoint = mid
@@ -431,6 +478,7 @@ end
 local close = box(menu, "Close", 0, 0, 48, 48, ink, 3, edge, true)
 close.AnchorPoint = Vector2.new(1, 0)
 close.Position = UDim2.new(1, -12, 0, 12)
+make("UIScale", close, "Responsive", {Scale = uiScale})
 housing(close, 48, 48)
 image(close, "Cross", "113473804961484", 14, 14, 20, 20)
 

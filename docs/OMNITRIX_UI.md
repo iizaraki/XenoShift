@@ -1,6 +1,6 @@
 # Omnitrix selector
 
-[Open the editable Figma file](https://www.figma.com/design/WAaNimAxSBbJ1U0OkWtD3H/XenoShift-Omnitrix?node-id=2-3). **Framewisp / Import** has nine original screen layouts and 27 earlier individual HUD frames. Use [checkpoint 45](#studio-watch-checkpoint) for the current gameplay HUD. Figma still shows the earlier rounded controls and an earlier watch and charge design. The new finishes and meter edges are in the Studio exports. The Starter plan limit blocked the last edit. Review the Studio previews below before sending any new frames. **Play / Omnitrix** contains the clickable prototype and its components. Keep the prototype page out of the Studio import.
+[Open the editable Figma file](https://www.figma.com/design/WAaNimAxSBbJ1U0OkWtD3H/XenoShift-Omnitrix?node-id=2-3). **Framewisp / Import** has nine original screen layouts and 27 earlier individual HUD frames. Use [checkpoint 49](#studio-watch-checkpoint) for the current gameplay HUD. Figma still shows the earlier rounded controls and an earlier watch and charge design. The new finishes and meter edges are in the Studio exports. The Starter plan limit blocked the last edit. Review the Studio previews below before sending any new frames. **Play / Omnitrix** contains the clickable prototype and its components. Keep the prototype page out of the Studio import.
 
 | Try it in Figma | Frame size | Watch HUD | First ten | Last ten |
 | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ The original PC watch arrived via Framewisp in checkpoint **35**. Its disabled i
 
 ### Studio watch checkpoint
 
-Open XenoShift place **111745467845008**, Team Create checkpoint **45**. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
+Open XenoShift place **111745467845008**, Team Create checkpoint **49**. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
 
 ![Second page of the Studio selector with Alien X highlighted](images/selector-studio-pc.jpg)
 
@@ -57,7 +57,9 @@ With no server form assigned, Studio previews the chosen moves and ultimate mete
 
 ![Landscape mobile with the separate activation button above Jump](images/combat-hud-phone.jpg)
 
-The original watch image `rbxassetid://115510047313922` is rotated 90° at the top center. Its green meter has no text or time readout. Both bars have a single 1 px edge at design size. The fill uses the full height of the track. The green watch bar is 11 px tall and retains its segments. The 18 px ultimate bar is continuous with no notches.
+The original watch image `rbxassetid://115510047313922` is rotated 90° at the top center. Its green meter has no text or time readout. Both bars have a single 1 px edge at design size. The fill uses the full height of the track. Both fills are continuous. At design size, the watch bar is 11 px tall and the ultimate bar is 18 px tall. The ultimate bar has two parallel, forward-slanted ends. The fill, border and glow follow the same angle.
+
+The `InterfaceScale` attribute on `StarterGui.CombatHUD` sets the scale for Play. It defaults to 0.70 for the watch, move deck, mobile activation, selector and close button. Apply it once, after the normal viewport fit. The dimming layer and Roblox movement controls keep their full screen bounds. The ultimate meter is separately centered at 70% of the move row width (336 of 480 design units). Its activation prompt stays above the fill.
 
 **Only the ultimate meter changes color across forms.** Its fill and edge glow follow the alien. Move names and availability change, but every kit uses the same graphite panels, pale lettering and lime lights. Hover and press feedback, guard-bypass marks, the watch, the selector and the mobile button share this palette.
 
@@ -67,7 +69,7 @@ The 88 × 88 move buttons, 94 × 94 alien buttons and 72 × 72 touch control use
 
 1. Keep the old Framewisp PC HUD and portrait menu disabled. The [10 HUD models](../assets/ui/combat-hud/) and [28 selector models](../assets/ui/selector/) are editable, script-free replacements. Each file contains one part or control. The two visibility states use separate controls, `Activate` for PC and `ActivateTouch` for mobile.
 2. For a fresh install, put [HudKits](../src/shared/HudKits.luau) and [SelectorController](../src/shared/SelectorController.luau) in ReplicatedStorage and [HudCharge](../src/server/HudCharge.luau) in ServerScriptService as ModuleScripts. Run [build-combat-hud.luau](../tools/studio/build-combat-hud.luau) once in the Studio command bar in Edit mode. It builds the whole editable hierarchy, sets `StarterGui.ScreenOrientation` to `LandscapeSensor` and replaces any previously generated template. Back up custom edits first.
-3. Put [CombatHud](../src/client/CombatHud.client.luau) in StarterPlayerScripts as a LocalScript. The client scales controls and handles input. In checkpoint 45 all four scripts and the template are already installed.
+3. Put [MoveCooldowns](../src/server/MoveCooldowns.server.luau) in ServerScriptService as an enabled Script, then [CombatHud](../src/client/CombatHud.client.luau) in StarterPlayerScripts as a LocalScript. The client waits for the server’s MoveInput event. Checkpoint 49 includes all five scripts and the template.
 4. To replace a single part, insert the matching model under the parent below, preserving the name and avoiding duplicates. Keep the selector and both activation controls hidden on startup. For manual upgrades from checkpoint 42, also set CombatDeck to 480 × 132 and update CombatHud so the move row keeps its new height. When replacing a container, move its separately exported children to the replacement as well.
 
 | Parent under CombatHUD | Individual files |
@@ -82,6 +84,12 @@ The 88 × 88 move buttons, 94 × 94 alien buttons and 72 × 72 touch control use
 | Selector.Layout.Readout | Previous, Next, Select |
 
 The dial (`138855322157573`), page arrows, close icon and second-page glyphs reuse Framewisp artwork. The display panel and Select button are native Studio shapes. The new Select button replaces the original flat plate. The first ten symbols are Studio shapes based on the PC reference. The other ten use a centered clip to hide the round rim of each imported icon. The builder lists every asset ID and recreates the controls independently of Framewisp’s runtime scripts.
+
+### Test move cooldowns
+
+Press 1 and 2 together as Heatblast. Only the first move should start. If Fireball starts, its square darkens, then clears from top to bottom over 3 seconds. It has no added line or countdown. After 0.4 seconds, try Flame Burst while Fireball is still recharging. Switching to another form and back must preserve the remaining time. Try the same sequence by tapping on mobile. [All cooldown values](NORMAL_FORM_MOVESETS.md#normal-move-cooldowns).
+
+The client sends the expected form and slot to `ReplicatedStorage.MoveInput`. The server checks the assigned form, living character, slot, active action and cooldown before acknowledging the requesting player. A preview without an assigned form works only in Studio and cannot fire `ServerScriptService.MoveCooldowns.MoveStarted`. For a server-assigned form, this server-only event supplies the player, form, slot, action end and cooldown end. Use it to connect combat resolution. Validate the target before applying any effects. Move timers last for the player’s current server session.
 
 ### Test and connect gameplay
 
@@ -105,10 +113,11 @@ dummy:Destroy()
 ```
 
 - At 62% the activation control stays hidden. At 100% PC shows **Press G to activate**. Mobile shows **Activate** above Jump. The watch stays at 78% throughout this example.
-- Client BindableEvents under CombatHUD are `WatchRequested`, `SelectionRequested(name)`, `MoveRequested(index, name)` and `UltimateRequested`. Keys 1–5 and the corresponding buttons emit move requests. The full-charge control and G emit the same activation request. Input alone grants no charge. Without a form assigned, Heatblast is a display preview.
+- Client BindableEvents under CombatHUD are `WatchRequested`, `SelectionRequested(name)`, `MoveRequested(index, name)` and `UltimateRequested`. Keys 1–5 and the corresponding buttons send intent to the server. The local MoveRequested signal fires on acceptance for the displayed form. The full-charge control and G emit the same activation request. Input alone grants no charge. Without a form assigned, Heatblast is a display preview.
 - The combat resolver must validate eligibility and pass post-guard damage to `HudCharge.applyDamage` exactly once. That method applies damage itself and credits health lost. The provisional threshold is 100 damage per full bar. The server controls `ActiveAlien`, `WatchCharge` and `UltimateCharge`. Form changes reset the lower meter. Call `spendUltimate` only after the server accepts activation.
-- Checked all 20 form colors against HudKits and verified fixed move and mobile accents across the roster. Verified all 20 slot names, DNA numbers, specials, two pages of ten and the confirm and cancel paths. Verified both landscape orientations on a simulated Galaxy A06, all 20 normal kits including text fit and bypass marks, the touch request, and keyboard input on PC. Temporary targets covered blocked damage, self hits, overkill, repeated spending and independent meter values. Physical-device testing remains open.
+- Checkpoint 49 passed a single-client Studio test on PC and the Galaxy A06 simulator in both landscape orientations. Checked 20 kits, 98 timing pairs, both meters and the full-charge controls. Two Fireball taps during one cooldown gave one start. In a Way Big test, ten invalid requests were rejected and only one of fifteen rapid requests started. Two-client and physical-phone testing remain open.
+- Earlier checks covered all 20 form colors against HudKits and verified fixed move and mobile accents across the roster. Verified all 20 slot names, DNA numbers, specials, two pages of ten and the confirm and cancel paths. Verified both landscape orientations on a simulated Galaxy A06, all 20 normal kits including text fit and bypass marks, the touch request, and keyboard input on PC. Temporary targets covered blocked damage, self hits, overkill, repeated spending and independent meter values. Physical-device testing remains open.
 
 ### Next step
 
-Sync the current HUD back to Figma when access returns. Preserve the separate controls and the unsegmented lower bar. Connect the selection request to a server-validated transformation flow before release. The live combat resolver, watch depletion and ultimate form change also need gameplay implementation.
+Sync the current HUD back to Figma when access returns. Preserve the separate controls, continuous meters, angled ultimate bar and cooldown animation. Connect the selection request to a server-validated transformation flow before release. The live combat resolver, watch depletion and ultimate form change also need gameplay implementation.

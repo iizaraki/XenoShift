@@ -15,6 +15,15 @@ local deck = hud:WaitForChild("CombatDeck")
 local ult = deck.Ultimate
 local activate = deck.Activate
 local touchButton = hud:WaitForChild("ActivateTouch")
+-- Read once per client. Keep the screen bounds and Roblox controls at native size.
+local uiScale = hud:GetAttribute("InterfaceScale") or 1
+touchButton.Pop.Scale = uiScale
+-- Text limits are in screen pixels. Scale their floor once on this PlayerGui clone.
+for _, limit in hud:GetDescendants() do
+	if limit:IsA("UITextSizeConstraint") then
+		limit.MinTextSize = math.clamp(math.round(limit.MinTextSize * uiScale), 1, limit.MaxTextSize)
+	end
+end
 local touch = false
 local kit = kits.Heatblast
 local ready = false
@@ -36,12 +45,12 @@ local function layout()
 	local portrait = size.Y > size.X
 	touch = Input.PreferredInput == Enum.PreferredInput.Touch
 	local scale = math.clamp(size.Y / 850, 0.62, 1.1)
-	watch.Responsive.Scale = math.min(portrait and 0.69 or scale, 0.93)
+	watch.Responsive.Scale = uiScale * math.min(portrait and 0.69 or scale, 0.93)
 	-- Clear the Roblox top-left controls on narrow displays.
 	local top = size.X < 580 and 60 or math.clamp(size.Y * 0.017, 6, 18)
 	watch.Position = UDim2.new(0.5, 0, 0, top)
 	local width = math.max(1, size.X - (touch and not portrait and 228 or 32))
-	deck.Responsive.Scale = math.min(width / 480, math.clamp(size.Y / 790, 0.7, 1.1))
+	deck.Responsive.Scale = uiScale * math.min(width / 480, math.clamp(size.Y / 790, 0.7, 1.1))
 	local bottom = touch and portrait and 140 or math.clamp(size.Y * 0.026, 10, 22)
 	deck.Position = UDim2.new(0.5, 0, 1, -bottom)
 	-- Sit above Jump on landscape, above the deck on portrait.
@@ -67,10 +76,11 @@ local function sweep(beam, duration, delayTime)
 	Tweens:Create(beam.Sweep, info, {Offset = Vector2.new(1, 0)}):Play()
 end
 
-local function pop(scale, start)
+local function pop(scale, start, restingScale)
 	if reduced then return end
-	scale.Scale = start
-	ease(scale, 0.32, {Scale = 1}, Enum.EasingStyle.Back)
+	local target = restingScale or 1
+	scale.Scale = start * target
+	ease(scale, 0.32, {Scale = target}, Enum.EasingStyle.Back)
 end
 
 local pulse
@@ -79,15 +89,15 @@ local function setReady(active)
 	if pulse then pulse:Cancel() pulse = nil end
 	ready = active
 	showControls()
-	local glow = ult.Aura.Outline
-	glow.Transparency = active and 0.55 or 1
+	local glow = ult.Aura
+	glow.BackgroundTransparency = active and 0.55 or 1
 	if active and not reduced then
 		if not wasReady and touch then
-			pop(touchButton.Pop, 0.9)
+			pop(touchButton.Pop, 0.9, uiScale)
 			sweep(touchButton.Glint, 0.4)
 		end
 		pulse = Tweens:Create(glow, TweenInfo.new(1.2, Enum.EasingStyle.Sine,
-			Enum.EasingDirection.InOut, -1, true), {Transparency = 0.88})
+			Enum.EasingDirection.InOut, -1, true), {BackgroundTransparency = 0.88})
 		pulse:Play()
 	end
 end
@@ -103,9 +113,9 @@ local function paint(meter, value, animate)
 	if animate and gained and not reduced then
 		sweep(fill.Glint, 0.36)
 		if meter == ult and value >= 1 then
-			tip.Burst.Rotation = -22
-			ease(tip.Burst, 0.31, {Rotation = 16})
-			for _, ray in tip.Burst:GetChildren() do
+			ult.Burst.Rotation = -22
+			ease(ult.Burst, 0.31, {Rotation = 16})
+			for _, ray in ult.Burst:GetChildren() do
 				ray.BackgroundTransparency = 0
 				ease(ray, 0.36, {BackgroundTransparency = 1})
 			end
@@ -129,12 +139,51 @@ local function updateCharge(animate)
 	setReady(value == 1)
 end
 
+-- Only the server starts timers. The masks keep counting down behind the
+-- selector and are restored from their deadlines when switching forms.
+local moveInput = game:GetService("ReplicatedStorage"):WaitForChild("MoveInput")
+local busyUntil = 0
+local deadlines = {}
+local masks = {}
+
+local function drawCooldown(slot)
+	local button = deck["Move" .. slot]
+	local shade = button.Cooldown
+	if masks[slot] then
+		masks[slot]:Cancel()
+		masks[slot] = nil
+	end
+	shade.Visible = false
+	local timers = deadlines[currentName()]
+	local expires = timers and timers[slot]
+	if not expires or not kit.moves[slot] then return end
+	local left = expires - workspace:GetServerTimeNow()
+	if left <= 0 then return end
+	local duration = kit.cooldowns[slot]
+	local fraction = math.min(left / duration, 1)
+	shade.Size = UDim2.fromScale(1, fraction)
+	shade.Visible = true
+	-- A bottom anchor reveals the top first.
+	local info = TweenInfo.new(math.min(left, duration), Enum.EasingStyle.Linear,
+		Enum.EasingDirection.Out, 0, false, math.max(0, left - duration))
+	local tween = Tweens:Create(shade, info, {Size = UDim2.fromScale(1, 0)})
+	masks[slot] = tween
+	tween.Completed:Once(function(status)
+		if status == Enum.PlaybackState.Completed and masks[slot] == tween then
+			masks[slot] = nil
+			shade.Visible = false
+			if not selecting then sweep(button.Glint, 0.2) end
+		end
+	end)
+	tween:Play()
+end
+
 local function updateForm()
 	-- Heatblast provides the design preview while a form has yet to be assigned.
 	kit = kits[currentName()] or kits.Heatblast
 	local c = kit.color
 	ult.Track.Fill.BackgroundColor3 = c
-	ult.Aura.Outline.Color = c
+	ult.Aura.BackgroundColor3 = c
 	for _, light in ult.Track.Tip:GetChildren() do
 		if light:IsA("Frame") then light.BackgroundColor3 = c end
 	end
@@ -142,6 +191,7 @@ local function updateForm()
 		local b = deck["Move" .. i]
 		local name = kit.moves[i]
 		b.Visible = name ~= nil
+		drawCooldown(i)
 		if name then
 			b.Position = UDim2.fromOffset(240 + (i - (#kit.moves + 1) / 2) * 98, b.Position.Y.Offset)
 			b.MoveName.Text = string.upper(name)
@@ -176,9 +226,11 @@ local function connectButton(button, key, callback)
 end
 
 local keys = {Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five}
+local crownColors = {}
 for i, key in keys do
 	local b = deck["Move" .. i]
-	local restingEdge, restingCrown = b.Outline.Color, b.Crown.BackgroundColor3
+	local restingEdge = b.Outline.Color
+	crownColors[i] = b.Crown.BackgroundColor3
 	local accent = b.Channel.BackgroundColor3
 	b.MouseEnter:Connect(function()
 		ease(b.Outline, 0.1, {Color = accent})
@@ -188,13 +240,29 @@ for i, key in keys do
 	end)
 	connectButton(b, key, function()
 		if selecting or not kit.moves[i] then return end
-		pop(b.Press, 0.89)
-		sweep(b.Glint, 0.29)
-		b.Crown.BackgroundColor3 = accent
-		ease(b.Crown, 0.5, {BackgroundColor3 = restingCrown})
-		hud.MoveRequested:Fire(i, kit.moves[i])
+		local now = workspace:GetServerTimeNow()
+		local form = currentName()
+		local timers = deadlines[form]
+		if now < busyUntil or (timers and now < (timers[i] or 0)) then return end
+		moveInput:FireServer(form, i)
 	end)
 end
+
+moveInput.OnClientEvent:Connect(function(form, slot, actionEnd, expires)
+	local timers = deadlines[form] or {}
+	deadlines[form] = timers
+	timers[slot] = expires
+	busyUntil = actionEnd
+	if currentName() ~= form then return end
+	local button = deck["Move" .. slot]
+	drawCooldown(slot)
+	pop(button.Press, 0.89)
+	local crown = button.Crown
+	local resting = crownColors[slot]
+	crown.BackgroundColor3 = button.Channel.BackgroundColor3
+	ease(crown, 0.5, {BackgroundColor3 = resting})
+	hud.MoveRequested:Fire(slot, kit.moves[slot])
+end)
 
 watch.Activated:Connect(function()
 	pop(watch.Case.Press, 0.86)
@@ -204,7 +272,7 @@ end)
 
 local function requestActivation()
 	if selecting or not ready or (player:GetAttribute("UltimateCharge") or 0) < 1 then return end
-	if touch then pop(touchButton.Pop, 0.88) end
+	if touch then pop(touchButton.Pop, 0.88, uiScale) end
 	sweep(ult.Track.Fill.Glint, 0.35)
 	hud.UltimateRequested:Fire()
 end

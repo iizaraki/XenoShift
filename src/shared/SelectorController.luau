@@ -20,6 +20,9 @@ end
 return function(hud, kits, currentName, onVisibility)
 	local menu = hud:WaitForChild("Selector")
 	local layout = menu.Layout
+	local uiScale = hud:GetAttribute("InterfaceScale") or 1
+	local closeScale = menu.Close:FindFirstChild("Responsive")
+	if closeScale then closeScale.Scale = uiScale end
 	local wheel, panel = layout.Wheel, layout.Readout
 	local selected = 1
 	local names = {}
@@ -36,7 +39,7 @@ return function(hud, kits, currentName, onVisibility)
 
 	local function resize()
 		local size = hud.AbsoluteSize
-		layout.Responsive.Scale = math.max(0.1, math.min((size.X - 36) / 1220, (size.Y - 12) / 700))
+		layout.Responsive.Scale = uiScale * math.max(0.1, math.min((size.X - 36) / 1220, (size.Y - 12) / 700))
 	end
 
 	local function focus(index)
