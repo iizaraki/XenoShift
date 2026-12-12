@@ -2,9 +2,13 @@
 
 ## Current milestone
 
-All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. The reactor liquid animation is scheduled for Studio after the owner imports him. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
+Studio checkpoint **32** contains the [10,000 × 10,000-stud city](CITY.md) with 99 dispersed skyscrapers, 88 whole-lot complexes and a visible 40-stud boundary. Times Square now spans two blocks east of spawn. The 24-minute day and night cycle fades the lamps, sign lighting and office windows at dusk and dawn. See the [Studio guide](CITY.md#rebuild-and-test) for the build order and test scripts. All 20 display rigs are stored in `ServerStorage.ParkedAlienRoster`. The next playable encounter is the Heatblast robbery in Meridian Bank. [PC and mobile simulation tests](CITY_PERFORMANCE.md) cover the optimized window lighting. Physical phone performance remains to be measured before release.
 
-The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. Gameplay implementation and Studio playtesting are pending.
+All 20 roster aliens have normal-form movesets, Blender models and rigs on the default branch, including [Ghostfreak](../assets/aliens/ghostfreak/README.md). The [Atomix gallery](../README.md#atomix) shows his approved rig in motion. All 20 normal forms have outline-free Blender sources and GLBs. Studio checkpoint 10 removes 487 outline MeshParts. [Geometry and performance check](OUTLINE_REMOVAL.md). Atomix’s six reactor chambers animate in Play. Studio checkpoint 15 scales the replacement roster for a city with roughly 100-stud buildings. Way Big stands 70 studs tall, Humungousaur 18 and Gravattack 15. [Current heights, materials and Play verification](STUDIO_ROSTER_LINEUP.md). The [original import check](STUDIO_IMPORT_CHECK.md) records the baseline rigs and sizes. The [main README gallery](../README.md#alien-x) shows both approved Alien X forms and their fixed-glide previews. The next gameplay milestone is the one-block Heatblast robbery and guard test.
+
+The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the repository, with its [original version 0.1 PDF](reference/Alien_City_Game_Production_Plan.pdf) retained for reference. It covers the full gameplay and asset plan, proposed systems and tools, six build milestones, quality gates, and decisions still open. The first gameplay encounter still needs implementation and a Studio playtest.
+
+The detailed modeling entries below record earlier milestones. Use the current geometry table above for import counts and rendering requirements.
 
 ### Setup progress — 2026-12-07
 
@@ -15,7 +19,7 @@ The detailed [production plan](PRODUCTION_PLAN.md) is now recorded in the reposi
 ## Agreed game direction
 
 - XenoShift is a third-person Roblox game about transforming into aliens and responding to city crimes. Players can respond solo or cooperate against NPCs. PvP is deferred.
-- The long-term map is a single large city with buildings, skyscrapers, roads, zebra crossings, and mission locations. Start with one playable block.
+- The city environment is in Studio. Start encounter scripting with the Meridian Bank block, then use the existing roads and districts for later missions.
 - Aliens are unlockable and need distinct models, rigs, animations, abilities, VFX, and sounds.
 - Leaving an alien early returns the player to human form. Using half the charge means waiting half the full Omnitrix recharge time. The previous alien starts its own reduced cooldown immediately. After recharge, the next eligible alien starts at 100% Omnitrix charge. See the [switching rules](PRODUCTION_PLAN.md#supported-transitions). Return control to the third-person camera after the sequence.
 - The [offline cooldown rule](PRODUCTION_PLAN.md#supported-transitions) is agreed. Time offline counts toward both the watch recharge and each alien’s cooldown. Persistence and rejoin playtesting are pending.
@@ -60,7 +64,7 @@ Prototype third-person movement on one city block with **Heatblast** as the firs
 
 The approved Omniverse Atomix has a 40-bone rig in [PR #32](https://github.com/iizaraki/XenoShift/pull/32). The source and skinned GLB passed all individual joint checks. The 97 outline shells followed their meshes through the sampled poses and separate 90° elbow and knee bends. [Front and profile rig preview](../assets/aliens/atomix/Atomix_Rig.gif).
 
-Next, import the skinned GLB into the test place and animate the green reactor liquid in Studio. The handoff identifies the six surfaces and includes the tile embedded in the export. Check the loop and cylinder seam while posing the arms. Studio scale, checkpoint, live effects and asset IDs are pending. [Studio liquid handoff](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).
+Studio checkpoint 9 has the animated reactor liquid and an anchored Atomix beside spawn. Both forearm canisters held the moving pattern through elbow bends. At checkpoint 15 the replacement Atomix stands 11 studs tall and carries the source material colors on all 107 non-reactor meshes. [Studio liquid handoff](../assets/aliens/atomix/README.md#animated-liquid-in-roblox-studio).
 
 ### Clockwork rig handoff
 
@@ -110,7 +114,7 @@ Next, compare Humungousaur with Rath in a Studio test place and record the check
 
 Every alien now has a species-specific reveal sound in the design. The server audio hook and the fixed-hover visual mount passed local checks with Studio API doubles. The owner will provide the audio. No Studio session or gameplay controller was available for live integration. [Integration and playtest steps](TRANSFORMATION_PRESENTATION.md).
 
-For the Alien X Studio pass, import both GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Add the white outlines in Studio and record the checkpoint and asset IDs.
+For the Alien X Studio pass, import both GLBs into the test place. Set the visible hover gap, wire the reveal on successful transformations, and test with the owner’s recordings and a second client. Use the galaxy surface alone and record the checkpoint and asset IDs.
 
 ### Way Big rig handoff
 

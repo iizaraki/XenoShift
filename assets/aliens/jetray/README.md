@@ -1,5 +1,7 @@
 # Jetray · Alien Force
 
+**Current game asset.** The outline-free normal form has 24,273 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 13. The approved *Alien Force* model is rigged in Blender.
 
 The long yellow crests turn inward over narrow green eyes and meet at the bridge of the nose. The projecting beak exposes an uneven line of teeth. Both arms reach overhead. The gold wings stretch from the raised arms to the flanks with a bowed surface and an amber fold that grows wider toward the trailing edge.

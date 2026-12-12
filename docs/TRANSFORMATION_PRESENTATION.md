@@ -29,7 +29,7 @@ playReveal(root, revision, form.RevealSoundId)
 
 ## Studio acceptance
 
-1. Import both GLBs at the same scale. Check the dial, horns, both profiles and the rear view. Set each visual pivot offset. White outlines are a separate Studio pass.
+1. Import both GLBs at the same scale. Check the dial, horns, both profiles and the rear view. Set each visual pivot offset. Both forms use the galaxy surface alone.
 2. Stand still, glide, strafe, turn, stop and teleport. Watch the feet, fingers and shadow from the front, side and rear. They should maintain the same stance and stay clear of level ground. Verify the controller holds altitude after an airborne teleport.
 3. With the owner’s audio IDs, transform into two different aliens, revert, and select the first again. Each reveal should play its species’ cue once. Reject a cooldown-blocked switch, cancel selection, and retry a duplicate reveal. These actions should produce no extra cue.
 4. Repeat with a second client nearby. Confirm spatial audio, visible hover, clean replacement on death or respawn, and restoration of ordinary footsteps after leaving Alien X. Record the test place checkpoint, import scale, sound IDs and observed results in the PR.

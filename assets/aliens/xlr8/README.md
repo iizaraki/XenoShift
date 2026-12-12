@@ -1,5 +1,7 @@
 # XLR8
 
+**Current game asset.** The outline-free normal form has 11,400 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Third alien in XenoShift’s build order. This original-series model uses the open-face helmet, lime eyes, white chest panel, two spherical rollers and five cyan tail bands visible in the [full-body reference](https://ben10hero.com/wp-content/uploads/2016/07/xlr8.png). Mesh, rig and palette were created for the XenoShift prototype in Blender. The lower jaw now projects beyond the cyan muzzle, three flat-sided claws fan from each hand, and the five-banded tail descends behind the rollers. The running study shows a single-wheel support pose.
 
 ![XLR8 in a running stride](XLR8_Stride.png)

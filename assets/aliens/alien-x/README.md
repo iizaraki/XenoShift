@@ -30,7 +30,7 @@ Each GIF shows a fresh GLB import translated over a stationary floor. The camera
 | Toe clearance above the export origin | 0.327 | 0.550 |
 | Maximum influences on a vertex | 4 | 4 |
 
-Each of the 30 bones moved at least one skinned vertex when exercised individually. All weights summed to one within 0.000001. Over 18 glide positions per form, all joint matrices stayed fixed and each skinned vertex followed the same root translation within 0.000002 Blender units. The front, both ultimate profiles and back were rendered from the export. White outlines are reserved for Studio.
+Each of the 30 bones moved at least one skinned vertex when exercised individually. All weights summed to one within 0.000001. Over 18 glide positions per form, all joint matrices stayed fixed and each skinned vertex followed the same root translation within 0.000002 Blender units. The front, both ultimate profiles and back were rendered from the export. Both forms use the galaxy surface alone in Studio.
 
 ## Opening and importing
 

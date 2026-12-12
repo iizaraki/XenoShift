@@ -1,5 +1,7 @@
 # Swampfire
 
+**Current game asset.** The outline-free normal form has 15,966 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry eight is Swampfire in his standard *Ben 10: Alien Force* form. The swept gold petal, red cheek blades, black mask and narrow eyes follow the front illustration. The olive roots curve around dark stones at the feet. The back of the crown and the depth of the limbs are interpretations for the third-person camera. [Character drawing](https://ben10hero.com/wp-content/uploads/2016/09/swampfire_uaf_official.png) · [Reference page](https://ben10hero.com/additional-aliens/swampfire/)
 
 ![Rigged Swampfire in three-quarter view](Swampfire_Preview.png)

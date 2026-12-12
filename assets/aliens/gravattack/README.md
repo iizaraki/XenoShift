@@ -1,5 +1,7 @@
 # Gravattack · Omniverse
 
+**Current game asset.** The outline-free normal form has 29,107 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 16. Model and rig complete in Blender.
 
 ![Gravattack rig poses](Gravattack_Rig.png)

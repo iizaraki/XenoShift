@@ -1,5 +1,7 @@
 # Big Chill
 
+**Current game asset.** The outline-free normal form has 37,355 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry nine uses the lean, moth-like *Alien Force* design. The open-wing drawing guided the proportions, scalloped wing edges, blade-shaped antennae, spotted green eyes, three fingers and thumb, and two long front talons. The hood and overlapping blue wing panels follow the cloaked episode still. The rear markings and lower cloak hem are interpretations where the references leave the surface out of view. [Open-wing drawing](https://ben10hero.com/wp-content/uploads/2016/10/big_chill_render.png) · [Cloaked episode still](https://ben10hero.com/wp-content/uploads/2016/10/stld_57.png)
 
 | Wings spread | Cloaked |

@@ -1,5 +1,7 @@
 # Echo Echo
 
+**Current game asset.** The outline-free normal form has 18,618 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry ten uses Echo Echo's *Alien Force* look. The oversized white head, angled green eyes, downturned mouth, ear receivers, wrist discs and cassette shins follow the character drawing. The episode still guided the open speaker shape. The pack depth, cable route around the shoulders and intermediate mouth shapes are interpretations for this model. [Character drawing](https://ben10hero.com/wp-content/uploads/2016/10/echo_echo-1.png) · [Episode still](https://ben10hero.com/wp-content/uploads/2016/10/b10r2_134.png)
 
 ![Echo Echo in neutral stance](EchoEcho_Preview.png)

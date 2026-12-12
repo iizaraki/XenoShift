@@ -1,5 +1,7 @@
 # Lodestar
 
+**Current game asset.** The outline-free normal form has 19,500 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 This is the first Blender model for Lodestar, the S-tier magnetic alien selected for roster slot 11. It follows his *Alien Force* appearance. The metal head floats inside the open shoulder arch. Angular gold bands wrap the shoulders, forearms and shins. Both hands are open pincers and both feet have forked toes. The full-body drawing guided the silhouette. Frames from *Simple* guided the face plates, eye shape and claw profile. The standing pose and rear markings are interpretations. [Series drawing](https://ben10hero.com/wp-content/uploads/2016/12/lodestar_af_ua.png) · [Episode close-up](https://ben10hero.com/wp-content/uploads/2016/12/simple_101.png) · [Full-body episode frame](https://ben10hero.com/wp-content/uploads/2016/12/simple_107.png)
 
 ![Lodestar in his neutral standing pose](Lodestar_Preview.png)
