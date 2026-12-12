@@ -1,5 +1,7 @@
 # Rath
 
+**Current game asset.** The outline-free normal form has 29,780 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Rath is the sixth alien in the XenoShift roster. This model follows his *Alien Force* appearance. The head sits low between sloping shoulders, the brows sweep past the temples, and a single black claw curves down the outside of each wrist. The three-quarter drawing guided the face, arm proportions and placements of the stripes. The rear pattern and the depth of the forearms are interpretations for this model. [Original reference illustration](https://ben10hero.com/wp-content/uploads/2016/12/rath_af.png)
 
 ![Rath standing in three-quarter view](Rath_Preview.png)

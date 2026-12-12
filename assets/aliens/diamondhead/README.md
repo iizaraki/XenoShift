@@ -1,5 +1,7 @@
 # Diamondhead
 
+**Current game asset.** The outline-free normal form has 4,126 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 The replacement character was built in an empty Blender scene from the original-series illustration selected for XenoShift. The crown, face, arm volumes, torso, legs and skeleton are new. The saved neutral camera follows the illustration’s three-quarter view. The geometry uses corresponding points on the two arms to establish their thickness. The single drawing leaves the rear surfaces open to interpretation. [Original-series reference](https://ben10hero.com/wp-content/uploads/2016/07/diamondhead_os.png)
 
 ![Diamondhead in the reference stance](Diamondhead_Preview.png)

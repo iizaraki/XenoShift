@@ -1,5 +1,7 @@
 # Chromastone · Alien Force
 
+**Current game asset.** The outline-free normal form has 5,277 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 14. The approved *Alien Force* model is rigged in Blender.
 
 The single green eye sits beneath a heavy brow, above a tapered magenta face crystal. Two short crystals rise from the chest and three pairs sweep back from the shoulders and ribs. Dark bands run across the faceted violet torso. The hands rest on the hips to expose the front crystals and elbows in silhouette.

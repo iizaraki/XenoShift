@@ -1,5 +1,7 @@
 # Way Big · Secret of the Omnitrix
 
+**Current game asset.** The outline-free normal form has 49,434 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 18. The approved original-series model now has a 42-bone rig. Its 50 outline shells share the skin weights of the surfaces underneath. The shoulder fins, forearm blades, hands, split toes and the continuous mesh from the hips into the knees follow the rig.
 
 ![Way Big stepping on either side with close-ups of each elbow and knee](WayBig_Rig.gif)

@@ -1,5 +1,7 @@
 # Ghostfreak
 
+**Current game asset.** The outline-free normal form has 22,071 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Roster entry 12 is Ben’s original-series Ghostfreak in his protective grey skin. The model follows the hunched pose in the series drawing, including the tilted cowl, single pink eye, classic chest dial, pointed elbows, long fingers and hooked tail. The episode frame guided the shoulder slope and the way the skin opens around the eye and dial. The rear markings and front-to-back depth are interpretations. [Full-body drawing](https://ben10hero.com/wp-content/uploads/2016/07/ghostfreak_os.png) · [Episode frame](https://ben10hero.com/wp-content/uploads/2016/07/ghostfreak_ghostfreaked_out_1.png)
 
 ![Original-series Ghostfreak in the reference pose](Ghostfreak_Preview.png)

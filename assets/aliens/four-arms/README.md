@@ -1,5 +1,7 @@
 # Four Arms
 
+**Current game asset.** The outline-free normal form has 14,896 triangles. The original modeling notes and previews below include the former outline pass. [Current geometry and Studio verification](../../../docs/OUTLINE_REMOVAL.md).
+
 Second alien in the XenoShift build order. This is the editable original-series Four Arms model and rig, version 2. The model has four independently articulated arms, four amber eyes, two toes on each foot, paired forearm spurs and the Omnitrix on the upper-left sleeve. The second pass gives the chin a squarer profile, adds a brow ridge above both pairs of eyes, deepens the pectorals and forearms, and enlarges the hands and split-toed feet.
 
 ![Four Arms in a relaxed three-quarter stance](FourArms_Preview.png)

@@ -2,6 +2,14 @@
 
 XenoShift is a planned third-person Roblox city adventure about unlocking unique alien characters and abilities, transforming, responding to crimes, fighting enemy NPCs, and rescuing civilians. The first playable release supports solo and cooperative PvE. Boss encounters and PvP are planned for later.
 
+## City in Studio
+
+[![The new Times Square at night](docs/images/city-square-night.jpg)](docs/CITY.md)
+
+In Studio checkpoint **32**, walk east from Civic Commons to Times Square. The red steps and tower face a two-block pedestrian district. Beyond the square, 122 billboards appear across 121 blocks. A 24-minute day and night cycle brings up the lights at dusk and fades them at dawn.
+
+The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildings, 17 landscaped parks and a 40-stud perimeter wall. [See the plazas, parks, lighting controls and build instructions](docs/CITY.md).
+
 ## Project documentation
 
 - [Production plan](docs/PRODUCTION_PLAN.md): game direction, scripting systems, transformations, art pipeline, city content, tools, milestones, and playtest requirements.
@@ -13,7 +21,7 @@ XenoShift is a planned third-person Roblox city adventure about unlocking unique
 
 ## First playable target
 
-Build one city block, Heatblast, one robbery, a transformation sequence, NPC combat, and a saved reward. Add Four Arms second to verify switching through human form and Omnitrix recharge, then XLR8 third for fast traversal and rescue gameplay. Expand the district and roster after that loop works reliably.
+Use the existing Meridian Bank block for Heatblast’s first robbery, transformation sequence, NPC combat, and saved reward. Add Four Arms second to verify switching through human form and Omnitrix recharge, then XLR8 third for fast traversal and rescue gameplay. Expand playable encounters after that loop works reliably.
 
 The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game unlock**. XLR8’s special is Ultra Speed. Alien X always hovers, uses Space Fold as his teleport special and calls for Celestial Verdict with his fifth move. Gameplay implementation and Studio balance tests are pending.
 
@@ -21,7 +29,7 @@ The roster includes **S-tier Lodestar in slot 11** and **Alien X as a late-game 
 
 ## Current state
 
-All 20 roster aliens have Blender sources and skinned exports. Select a character to see its rig and previews. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
+All 20 roster aliens have Blender sources and skinned exports. The twenty display rigs are parked in `ServerStorage.ParkedAlienRoster` during the city build. The [Studio lineup record](docs/STUDIO_ROSTER_LINEUP.md) lists their sizes and materials. The current models use their original surfaces without outline shells. [See fresh Blender renders, triangle counts and the Studio performance check](docs/OUTLINE_REMOVAL.md). The earlier gallery images show rig and art milestones. [Compare the revised side profiles](docs/SIDE_PROFILE_REVIEW.md).
 
 | [Heatblast](assets/aliens/heatblast/README.md) | [Four Arms](assets/aliens/four-arms/README.md) | [XLR8](assets/aliens/xlr8/README.md) |
 | --- | --- | --- |
@@ -51,7 +59,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Way Big
 
-**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The skinned GLB passed independent 90° outline checks on all four joints.
+**Rigged in Blender.** The motion preview shows left and right steps with close-ups of each bending elbow and knee. The rig passed independent 90° bends on all four joints.
 
 <a href="assets/aliens/way-big/WayBig_Rig.gif"><img src="assets/aliens/way-big/WayBig_Rig.gif" width="820" alt="Way Big stepping with close-ups of the moving elbow and knee outlines on both sides"></a>
 
@@ -67,7 +75,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Atomix
 
-**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the outlines follow the armor. All six reactor chambers now circulate in Roblox Studio. [Watch the Studio playtest](assets/aliens/atomix/Atomix_Studio_Liquid.mp4).
+**Rigged in Blender.** The forearm canisters stay attached through elbow bends, the fingers curl independently, and the reactor surfaces follow the armor. All six reactor chambers now circulate in Roblox Studio. [Watch the Studio playtest](assets/aliens/atomix/Atomix_Studio_Liquid.mp4).
 
 <a href="assets/aliens/atomix/Atomix_Rig.gif"><img src="assets/aliens/atomix/Atomix_Rig.gif" width="692" alt="Atomix moving his arms, wrists, fingers and knees in front and profile views"></a>
 
@@ -87,7 +95,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Clockwork
 
-**Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor and outlines attached.
+**Rigged in Blender.** His winding key turns independently, and both hands reach and guard with the armor attached.
 
 <a href="assets/aliens/clockwork/Clockwork_Rig.png"><img src="assets/aliens/clockwork/Clockwork_Rig.png" width="520" alt="Clockwork at rest, reaching, guarding and in profile"></a>
 
@@ -103,7 +111,7 @@ All 20 roster aliens have Blender sources and skinned exports. Select a characte
 
 ### Ghostfreak
 
-Ghostfreak’s 47-bone rig controls his cowl, fingers and ten tail segments. Five skinned outlines follow the shroud.
+Ghostfreak’s 47-bone rig controls his cowl, fingers and ten tail segments.
 
 <a href="assets/aliens/ghostfreak/Ghostfreak_Rig.png"><img src="assets/aliens/ghostfreak/Ghostfreak_Rig.png" width="680" alt="Ghostfreak's neutral and reaching poses with his curled tail and shroud outlines"></a>
 
