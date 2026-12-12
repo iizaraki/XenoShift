@@ -17,7 +17,7 @@
 3. Use either arrow to switch between pages. The second starts with Lodestar and ends with Alien X.
 4. Press **Select** or the central watch to return to the HUD with the chosen move names and accent color. Reopen the watch to review that selection. The close button returns to the initial HUD in this prototype.
 
-All 20 entries are open for review. The prototype grants no gameplay unlocks. Checkpoint 51 validates transformation requests and cooldowns on the server. Studio tests allow all 20 forms.
+All 20 entries are open for review. The prototype grants no gameplay unlocks. Checkpoint 51 validates transformation requests and cooldowns on the server. Heatblast, Four Arms and XLR8 start unlocked. Other slots show a [translucent lock and level requirement](images/watch-locked-slots.jpg). Selecting a different symbol turns the dial toward it.
 
 [Landscape phone preview](images/omnitrix-phone.png) · [Portrait phone preview](images/omnitrix-portrait.png)
 
@@ -45,7 +45,7 @@ The original PC watch arrived via Framewisp in checkpoint **35**. Its disabled i
 
 ### Studio watch checkpoint
 
-Open XenoShift place **111745467845008**, Team Create checkpoint **51** or later. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
+Open XenoShift place **111745467845008**, Team Create checkpoint **57** or later. This is a saved, unpublished version. The HUD and two-page selector are editable under `StarterGui.CombatHUD`. Press Play and click the top-center watch. Choose a symbol to review its DNA number and special, then confirm with **Select** or the center watch. Reopening remembers the current choice. Closing with **X** or Backspace discards the pending choice. Left and right arrows switch pages, and Enter confirms.
 
 ![Second page of the Studio selector with Alien X highlighted](images/selector-studio-pc.jpg)
 

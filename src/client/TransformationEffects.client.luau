@@ -39,6 +39,25 @@ end
 
 local function flash(root)
 	if GuiService.ReducedMotionEnabled or not root or not root.Parent then return end
+	local light = Instance.new("PointLight")
+	light.Name = "WatchPulse"
+	light.Color = Color3.fromRGB(141, 255, 48)
+	light.Brightness = 8
+	light.Range = 28
+	light.Parent = root
+	Tweens:Create(light, TweenInfo.new(0.48), {Brightness = 0, Range = 12}):Play()
+	game:GetService("Debris"):AddItem(light, 0.55)
+	if root.Parent == player.Character then
+		local veil = Instance.new("ColorCorrectionEffect")
+		veil.Name = "WatchFlash"
+		veil.Brightness = 0.22
+		veil.TintColor = Color3.fromRGB(180, 255, 124)
+		veil.Parent = workspace.CurrentCamera
+		Tweens:Create(veil, TweenInfo.new(0.35, Enum.EasingStyle.Quad), {
+			Brightness = 0, TintColor = Color3.new(1, 1, 1),
+		}):Play()
+		game:GetService("Debris"):AddItem(veil, 0.4)
+	end
 	local glow = Instance.new("Highlight")
 	glow.Name = "WatchReveal"
 	glow.Adornee = root.Parent
@@ -92,34 +111,138 @@ local function lockZoom(distance)
 	player.CameraMaxZoomDistance = distance
 end
 
-local function frame()
-	restore()
-	local name = player:GetAttribute("ActiveAlien")
-	local height = player:GetAttribute("FormHeight")
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not name or not height or not humanoid then
-		lockZoom(12)
+-- Resize an anchored, local presentation copy. Scaling a live welded assembly
+-- would move the character's physics root. Keep one unparented copy for exit.
+local humanHeight = 5.3
+local shownHeight = humanHeight
+local presentation
+local transition
+local function finish()
+	if not transition then return end
+	for part, value in transition.hidden do
+		if part.Parent then part.LocalTransparencyModifier = value end
+	end
+	transition.copy.Parent = nil
+	if transition.exiting then transition.copy:Destroy() end
+	transition = nil
+end
+
+local function discard()
+	finish()
+	if presentation then presentation.copy:Destroy() presentation = nil end
+	shownHeight = humanHeight
+	lockZoom(12)
+end
+
+local function prepare(body, height)
+	local copy = body:Clone()
+	copy.Name = "WatchGrowth"
+	for _, item in copy:GetDescendants() do
+		if item:IsA("WeldConstraint") and item.Name == "CarrierMount" then
+			item:Destroy()
+		elseif item:IsA("BasePart") then
+			item.Anchored = true
+			item.LocalTransparencyModifier = 0
+		end
+	end
+	return {
+		copy = copy, height = height, scale = copy:GetScale(),
+		offset = body:GetAttribute("FootPivot"), floor = body:GetAttribute("FloorOffset"),
+	}
+end
+
+local function begin(character, humanoid, body, height)
+	finish()
+	if body then
+		if presentation then presentation.copy:Destroy() end
+		presentation = prepare(body, height)
+	end
+	local view = presentation
+	if not view or not view.offset or GuiService.ReducedMotionEnabled then
+		if not body and view then view.copy:Destroy() presentation = nil end
+		shownHeight = height
+		lockZoom(math.max(12, height * 1.6))
+		humanoid.CameraOffset = (previous and previous.offset or humanoid.CameraOffset)
+			+ Vector3.new(0, (height - humanHeight) * 0.46, 0)
 		return
 	end
-	previous = {
-		humanoid = humanoid, offset = humanoid.CameraOffset,
-	}
-	lockZoom(math.max(12, height * 1.6))
-	humanoid.CameraOffset = previous.offset + Vector3.new(0, (height - 5.3) * 0.46, 0)
-	if name == "Alien X" or name == "Big Chill" or name == "Jetray" or name == "Ghostfreak" then
-		for _, item in character:GetDescendants() do muteSteps(item) end
-		soundConnection = character.DescendantAdded:Connect(muteSteps)
+	local hidden = {}
+	for _, part in (body or character):GetDescendants() do
+		if part:IsA("BasePart") then
+			hidden[part] = part.LocalTransparencyModifier
+			part.LocalTransparencyModifier = 1
+		end
 	end
+	local largest = math.max(shownHeight, height)
+	transition = {
+		copy = view.copy, view = view, humanoid = humanoid, hidden = hidden,
+		exiting = not body, from = shownHeight, target = height, elapsed = 0,
+		duration = largest >= 100 and 1.35 or 0.42,
+		offset = previous and previous.offset or humanoid.CameraOffset,
+	}
+	if not body then presentation = nil end
+end
+
+RunService:BindToRenderStep("WatchGrowth", Enum.RenderPriority.Camera.Value - 1, function(dt)
+	local t = transition
+	if not t then return end
+	local root = t.humanoid.RootPart
+	if not root or t.humanoid.Health <= 0 then discard() return end
+	t.elapsed += math.min(dt, 0.1)
+	local f = math.min(t.elapsed / t.duration, 1)
+	local alpha = f * f * (3 - 2 * f)
+	-- A constant perceived rate keeps the first few studs of giant growth readable.
+	shownHeight = t.from * (t.target / t.from) ^ alpha
+	local v = t.view
+	local ratio = shownHeight / v.height
+	local position = v.offset.Position * ratio + Vector3.new(0, v.floor, 0)
+	t.copy:ScaleTo(v.scale * ratio)
+	t.copy:PivotTo(root.CFrame * CFrame.new(position) * v.offset.Rotation)
+	t.copy.Parent = workspace
+	lockZoom(math.max(12, shownHeight * 1.6))
+	t.humanoid.CameraOffset = t.offset + Vector3.new(0, (shownHeight - humanHeight) * 0.46, 0)
+	if f >= 1 then finish() end
+end)
+
+local function frame()
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then return end
+	local body = character:FindFirstChild("AlienBody")
+	local name = player:GetAttribute("ActiveAlien")
+	local height = player:GetAttribute("FormHeight")
+	if name and (not height or not body or math.abs((body:GetAttribute("ViewHeight") or 0) - height) > 0.01) then return end
+	if body and not name then return end
+	if not previous and not body then return end
+	if previous and previous.body == body then return end
+	restore()
+	if body then
+		previous = {humanoid = humanoid, offset = humanoid.CameraOffset, body = body}
+		if name == "Alien X" or name == "Big Chill" or name == "Jetray" or name == "Ghostfreak" then
+			for _, item in character:GetDescendants() do muteSteps(item) end
+			soundConnection = character.DescendantAdded:Connect(muteSteps)
+		end
+	end
+	begin(character, humanoid, body, body and height or humanHeight)
+end
+
+local function attach(character)
+	local function changed(item)
+		if item.Name == "AlienBody" or item:IsA("Humanoid") then task.defer(frame) end
+	end
+	character.ChildAdded:Connect(changed)
+	character.ChildRemoved:Connect(changed)
+	task.defer(frame)
 end
 player:GetAttributeChangedSignal("ActiveAlien"):Connect(frame)
 player:GetAttributeChangedSignal("FormHeight"):Connect(frame)
 player.CharacterRemoving:Connect(function()
 	restore()
-	lockZoom(12)
+	discard()
 end)
-player.CharacterAdded:Connect(frame)
-frame()
+player.CharacterAdded:Connect(attach)
+lockZoom(12)
+if player.Character then attach(player.Character) end
 
 -- Physical horizontal speed drives the lens. Jumping or running into a wall
 -- must not fake a burst of speed. Leave scripted cutscenes alone.

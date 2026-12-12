@@ -1,6 +1,6 @@
 # Selector transformations
 
-[PR #39](https://github.com/iizaraki/XenoShift/pull/39) put the selector and move HUD on main. Studio checkpoint **49** in XenoShift place **111745467845008** contains that preview. Checkpoint **52** saves the installed transformation scripts without publishing the game. No new rig or audio uploads are required to test the silent reveal.
+[PR #39](https://github.com/iizaraki/XenoShift/pull/39) put the selector and move HUD on main. Studio checkpoint **49** in XenoShift place **111745467845008** contains that preview. Checkpoint **57** saves the installed transformation scripts without publishing the game. No new rig or audio uploads are required to test the built-in cue.
 
 ## Player controls
 
@@ -9,7 +9,27 @@ Open the watch and choose a symbol. **Select**, Enter or the center dial request
 - Select the active form and press **Revert** to return to the original avatar.
 - Choose another available form to switch through human form. The watch refills for a fraction of 90 seconds proportional to the charge used. The server checks the queued form again before revealing it. Choose that form again and press **Cancel** to clear the queue.
 - A restricted choice, missing template, blocked space or active move leaves the current form in place. The watch shows a brief message. Move into an open area for large forms.
-- All 20 normal forms are available for local Studio testing. Outside Studio, Heatblast is the provisional starter. For other forms, server progression must grant the boolean player attribute `UnlockedAlienN`, with N equal to the roster index. This branch does not award or persist unlocks.
+- Heatblast, Four Arms and XLR8 start unlocked. Slots 4–20 use provisional levels 8, 11, 14, 18, 22, 26, 30, 35, 40, 45, 50, 55, 60, 68, 75, 85, 100 in roster order. Set the server-owned player attribute `Level` to advance, or grant `UnlockedAlienN` for one slot. The selector and server use the same HudKits thresholds. The server checks every request. XP awards and saving levels remain open.
+- To test the full roster in Studio, run `game.Players:GetPlayers()[1]:SetAttribute("Level", 100)` on the **Play server** before the client test. This lasts for the current Play session.
+
+## Movement and reveal
+
+Provisional normal speeds in studs per second come from [TransformationRules](../src/server/TransformationRules.luau). Ultimate Way Big uses 80. Reverting restores the original humanoid speed.
+
+| Form | Speed | Form | Speed |
+| --- | ---: | --- | ---: |
+| Heatblast | 23 | Lodestar | 24 |
+| Four Arms | 20 | Ghostfreak | 25 |
+| XLR8 | 36 | Jetray | 32 |
+| Diamondhead | 21 | Chromastone | 23 |
+| Cannonbolt | 24 | Feedback | 26 |
+| Rath | 28 | Gravattack | 19 |
+| Humungousaur | 22 | Clockwork | 18 |
+| Swampfire | 22 | Way Big | 60 |
+| Big Chill | 26 | Atomix | 24 |
+| Echo Echo | 23 | Alien X | 30 |
+
+A client-only anchored copy grows or shrinks around the feet while the server-controlled mount stays intact. The camera follows the visible size over 0.42 seconds for ordinary forms and 1.35 seconds for giants. Nearby players see the green pulse and server body swap. Reduced motion skips the local growth and light effects. A temporary built-in electronic ping plays unless the template provides a reveal sound ID.
 
 ## Camera and Play checks
 
@@ -21,7 +41,7 @@ Way Big’s parked 70-stud template stays intact. The server scales a fresh clon
 
 For a Play-only test, select Way Big at Civic Commons, wait for the reveal, then run `game.Players:GetPlayers()[1]:SetAttribute("UltimateCharge", 1)` on the Play server. Press G in open space. Check 480 then 800 studs in the local zoom limits and verify charge is spent only on success. No test charge is granted in the saved place.
 
-Run [play-transformations.luau](../tools/studio/play-transformations.luau) on the Play client at a clear spawn with a full watch. It confirms the 20 choices through the HUD event, checks the connected assemblies, hidden avatar and fixed zoom, then reverts. In the first Play session Heatblast and Four Arms passed watch clicks, Way Big timed out after 45 seconds and the original avatar and 12-stud camera returned. The original place also logged an asset type mismatch for 203785492.
+Run [play-transformations.luau](../tools/studio/play-transformations.luau) on the Play client at a clear spawn with a full watch and test level 100. It confirms the 20 choices through the HUD event, checks the connected assemblies, hidden avatar and fixed zoom, then reverts. In the first Play session Heatblast and Four Arms passed watch clicks, Way Big timed out after 45 seconds and the original avatar and 12-stud camera returned. The original place also logged an asset type mismatch for 203785492.
 
 ## Install in the existing place
 

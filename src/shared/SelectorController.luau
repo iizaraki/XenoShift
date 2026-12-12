@@ -43,7 +43,51 @@ return function(hud, kits, currentName, onVisibility)
 		layout.Responsive.Scale = uiScale * math.max(0.1, math.min((size.X - 36) / 1220, (size.Y - 12) / 700))
 	end
 
+	-- Slots remain selectable for preview while locked. Draw the padlock
+	-- in UI geometry so it works with Bangers and on devices without emoji.
+	local function box(parent, size, position, color)
+		local part = Instance.new("Frame")
+		part.Size = size
+		part.Position = position
+		part.BackgroundColor3 = color
+		part.BorderSizePixel = 0
+		part.Parent = parent
+		return part
+	end
+	local function makeLock(slot)
+		local shade = box(slot, UDim2.fromScale(1, 1), UDim2.new(), Color3.fromRGB(4, 12, 18))
+		shade.Name = "Locked"
+		shade.BackgroundTransparency = 0.25
+		shade.ZIndex = 3
+		slot.Corner:Clone().Parent = shade
+		local arch = box(shade, UDim2.fromOffset(23, 24), UDim2.fromOffset(35, 24), white)
+		arch.BackgroundTransparency = 1
+		Instance.new("UICorner", arch).CornerRadius = UDim.new(0.5, 0)
+		local stroke = Instance.new("UIStroke", arch)
+		stroke.Color, stroke.Thickness = white, 5
+		local latch = box(shade, UDim2.fromOffset(40, 30), UDim2.fromOffset(27, 41), white)
+		Instance.new("UICorner", latch).CornerRadius = UDim.new(0, 4)
+		box(latch, UDim2.fromOffset(6, 14), UDim2.fromOffset(17, 8), dim)
+		return shade
+	end
+	local function unlocked(index)
+		local name = names[index]
+		if player:GetAttribute("ActiveAlien") == name or player:GetAttribute("QueuedAlien") == name then return true end
+		return (player:GetAttribute("RosterLevel") or 1) >= kits[name].level
+			or player:GetAttribute("UnlockedAlien" .. index) == true
+	end
+
 	local function focus(index)
+		local delta = index - selected
+		if delta ~= 0 and math.ceil(index / 10) == math.ceil(selected / 10) then
+			if delta > 5 then delta -= 10 elseif delta < -5 then delta += 10 end
+			-- Clockwise for the next slot, counterclockwise for the previous.
+			-- The artwork settles upright even with rapid direction changes.
+			if not GuiService.ReducedMotionEnabled then
+				wheel.Dial.Rotation = -math.sign(delta) * (16 + math.abs(delta) * 6)
+				animate(wheel.Dial, 0.26, {Rotation = 0})
+			end
+		end
 		selected = index
 		local page = math.ceil(selected / 10)
 		last[page] = selected
@@ -52,7 +96,9 @@ return function(hud, kits, currentName, onVisibility)
 			local slot = wheel["Slot" .. i]
 			local chosen = i == selected
 			slot.Visible = math.ceil(i / 10) == page
-			slot.Focus.Visible = chosen
+			local locked = slot:FindFirstChild("Locked") or makeLock(slot)
+			locked.Visible = not unlocked(i)
+			slot.Focus.Visible = chosen and not locked.Visible
 			animate(slot.Outline, 0.1, {Color = chosen and green or dim, Thickness = chosen and 4 or 1.25})
 			slot.Caption.NameLabel.TextColor3 = chosen and green or white
 			animate(slot.Pop, 0.15, {Scale = chosen and 1.035 or 1})
@@ -60,7 +106,9 @@ return function(hud, kits, currentName, onVisibility)
 		panel.Channel.Text = string.format("DNA    %02d / 20", index)
 		panel.AlienName.Text = string.upper(name)
 		panel.Special.Text = kits[name].special
-		if player:GetAttribute("ActiveAlien") == name then
+		if not unlocked(index) then
+			panel.Select.Action.Text = "LEVEL " .. kits[name].level
+		elseif player:GetAttribute("ActiveAlien") == name then
 			panel.Select.Action.Text = "REVERT"
 		elseif player:GetAttribute("QueuedAlien") == name then
 			panel.Select.Action.Text = "CANCEL"
@@ -126,6 +174,7 @@ return function(hud, kits, currentName, onVisibility)
 
 	local function confirm()
 		if not menu.Visible then return end
+		if not unlocked(selected) then press(wheel["Slot" .. selected].Pop) return end
 		local name = names[selected]
 		close()
 		hud.SelectionRequested:Fire(name)
@@ -172,6 +221,9 @@ return function(hud, kits, currentName, onVisibility)
 	bind(menu.Close, Enum.KeyCode.Backspace, close)
 	wheel.ConfirmWatch.Activated:Connect(confirm)
 	hud.WatchRequested.Event:Connect(open)
+	player.AttributeChanged:Connect(function(key)
+		if menu.Visible and (key == "RosterLevel" or key:match("^UnlockedAlien%d+$")) then focus(selected) end
+	end)
 	hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not hud.Enabled then close() end

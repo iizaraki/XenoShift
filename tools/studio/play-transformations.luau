@@ -8,6 +8,7 @@ for name, kit in kits do order[kit.index] = name end
 assert(#order == 20)
 local character = player.Character
 local initial = character.Head.Transparency
+local speed = character.Humanoid.WalkSpeed
 local function waitUntil(predicate, limit)
 	local timeout = time() + limit
 	repeat task.wait(0.05) until predicate() or time() > timeout
@@ -19,7 +20,8 @@ for _, name in order do
 	waitUntil(function()
 		return player:GetAttribute("ActiveAlien") == name and character:FindFirstChild("AlienBody")
 	end, 5)
-	task.wait(0.15)
+	task.wait(name == "Way Big" and 1.65 or 0.58)
+	assert(character.Humanoid.WalkSpeed == player:GetAttribute("FormSpeed"))
 	local count = 0
 	for _, part in character.AlienBody:GetDescendants() do
 		if part:IsA("BasePart") then
@@ -34,10 +36,12 @@ for _, name in order do
 	assert(math.abs(player.CameraMinZoomDistance - target) < 0.01)
 	assert(player.CameraMinZoomDistance == player.CameraMaxZoomDistance)
 	print(name, count, target)
-	task.wait(0.47)
+	task.wait(0.15)
 end
 hud.SelectionRequested:Fire(order[#order])
 waitUntil(function() return not player:GetAttribute("ActiveAlien") and not character:FindFirstChild("AlienBody") end, 3)
+task.wait(0.6)
+assert(character.Humanoid.WalkSpeed == speed and not workspace:FindFirstChild('WatchGrowth'))
 assert(character.Head.Transparency == initial and not hud.CombatDeck.Visible)
 assert(player.CameraMinZoomDistance == 12 and player.CameraMaxZoomDistance == 12)
 return "20/20 swaps, mounts, zoom locks and final reversion passed"

@@ -2,7 +2,6 @@
 -- health and respawns. A confirmed selection attaches one imported visual.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 local kits = require(ReplicatedStorage:WaitForChild("HudKits"))
 local Rules = require(script.Parent.TransformationRules)
@@ -22,9 +21,9 @@ local function message(player, reason)
 end
 
 local function allowed(player, name)
-	-- Studio can exercise every import without granting progression.
-	return RunService:IsStudio() or name == "Heatblast"
-		or player:GetAttribute("UnlockedAlien" .. kits[name].index) == true
+	local kit = kits[name]
+	return (player:GetAttribute("RosterLevel") or 1) >= kit.level
+		or player:GetAttribute("UnlockedAlien" .. kit.index) == true
 end
 
 local function live(player, state)
@@ -56,8 +55,12 @@ end
 local function revert(player, state, now, silent)
 	if not state.name then return end
 	local root = state.character and state.character:FindFirstChild("HumanoidRootPart")
+	state.lockUntil = now + (state.name == "Way Big" and 1.4 or 0.55)
 	Rules.leave(state, now)
 	state.restore()
+	if state.humanoid and state.humanoid.Parent then state.humanoid.WalkSpeed = state.originalSpeed end
+	state.humanoid = nil
+	player:SetAttribute("FormSpeed", nil)
 	state.restore = nil
 	meter.setForm(player, nil)
 	player:SetAttribute("UltimateActive", nil)
@@ -85,9 +88,12 @@ local function enter(player, state, name, now)
 		message(player, "Rig unavailable")
 		return
 	end
+	state.humanoid, state.originalSpeed = humanoid, humanoid.WalkSpeed
+	humanoid.WalkSpeed = Rules.forms[name].speed
+	player:SetAttribute("FormSpeed", humanoid.WalkSpeed)
 	state.restore = Rig.show(character, body)
 	Rules.enter(state, name, now)
-	state.lockUntil = now + 0.55
+	state.lockUntil = now + (info.scale and 1.4 or 0.55)
 	player:SetAttribute("FormHeight", info.size.Y + (Rules.forms[name].hover or 0))
 	meter.setWatch(player, 1)
 	meter.setForm(player, name)
@@ -104,6 +110,13 @@ end
 
 local function connect(player)
 	if sessions[player] then return end
+	local function syncLevel()
+		local level = player:GetAttribute("Level")
+		if typeof(level) ~= "number" then level = 1 end
+		player:SetAttribute("RosterLevel", math.max(1, math.floor(level)))
+	end
+	player:GetAttributeChangedSignal("Level"):Connect(syncLevel)
+	syncLevel()
 	local state = Rules.new()
 	state.revision = 0
 	sessions[player] = state
@@ -160,7 +173,9 @@ remote.OnServerEvent:Connect(function(player, name, expected, action)
 		if not meter.spendUltimate(player) then body:Destroy() return end
 		state.restore()
 		state.restore = Rig.show(character, body)
-		state.lockUntil = now + 0.55
+		state.lockUntil = now + 1.4
+		humanoid.WalkSpeed = Rules.forms[name].ultimateSpeed
+		player:SetAttribute("FormSpeed", humanoid.WalkSpeed)
 		player:SetAttribute("FormHeight", info.size.Y)
 		player:SetAttribute("UltimateActive", true)
 		effect(state, root, nil)
@@ -170,7 +185,6 @@ remote.OnServerEvent:Connect(function(player, name, expected, action)
 	end
 	if name == state.name then
 		revert(player, state, now, false)
-		state.lockUntil = now + 0.55
 		return
 	end
 	if state.pending == name then
@@ -189,7 +203,6 @@ remote.OnServerEvent:Connect(function(player, name, expected, action)
 		local info, reason = resolve(name, humanoid, root)
 		if not info then message(player, reason) return end
 		revert(player, state, now, false)
-		state.lockUntil = now + 0.55
 		state.pending = name
 		player:SetAttribute("QueuedAlien", name)
 		message(player, "Recharging for " .. name)

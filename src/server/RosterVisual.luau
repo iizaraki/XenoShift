@@ -131,6 +131,12 @@ function Rig.prepare(info, root, pivot)
 		clone:SetAttribute("TargetHeightStuds", info.size.Y)
 	end
 	clone.Name = "AlienBody"
+	local floor = root.CFrame:ToObjectSpace(pivot * info.offset:Inverse()).Y
+	local humanoid = root.Parent and root.Parent:FindFirstChildOfClass("Humanoid")
+	local hover = humanoid and floor + footOffset(humanoid, root) or 0
+	clone:SetAttribute("FootPivot", info.offset)
+	clone:SetAttribute("FloorOffset", floor)
+	clone:SetAttribute("ViewHeight", info.size.Y + math.round(hover * 100) / 100)
 	local parents = {}
 	local function head(part)
 		while parents[part] ~= part do part = parents[part] end
