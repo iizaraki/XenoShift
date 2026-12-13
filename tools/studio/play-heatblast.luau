@@ -20,7 +20,22 @@ local function now()
 end
 local began = now()
 local result = {movingBones = {}, count = 0, samples = 0}
+-- A remodel carries a weighted flame tip. Retain support for the old rig
+-- so the same check can be run after restoring the previous template.
+local crown = body:GetAttribute("HeatblastRemodel") and assert(body:FindFirstChild("FX_Crown", true))
+local reduced = game:GetService("GuiService").ReducedMotionEnabled
+local endpoints = {}
+if crown then
+	local vents = 0
+	for _, item in body:GetDescendants() do
+		if item:IsA("Beam") and item.Name == "HeatblastTongue" then table.insert(endpoints, item) end
+		if item:IsA("Attachment") and item.Name == "HeatblastVent" then vents += 1 end
+	end
+	assert(#endpoints == 3 and vents == 12, "Missing flame anchors")
+	result.crownDegrees = {}
+end
 local function clip(name, duration, action)
+	local low, high = math.huge, 0
 	local requested = now()
 	local first, last, stamp
 	local refs, moved, wrists = {}, {}, {}
@@ -41,6 +56,14 @@ local function clip(name, duration, action)
 			-- the rig themselves. Measure in local space, independent of travel.
 			if action or t - first >= .11 then
 				frames += 1
+				if crown then
+					local angle = math.deg(select(2, crown.Transform:ToAxisAngle()))
+					low, high = math.min(low, angle), math.max(high, angle)
+					for _, beam in endpoints do
+						local length = (beam.Attachment1.WorldPosition - beam.Attachment0.WorldPosition).Magnitude
+						assert(beam.Enabled and length > .27 and length < 1.12, "Crown detached during " .. name)
+					end
+				end
 				for _, bone in bones do
 					if moved[bone] then continue end
 					local pose = bone.Transform
@@ -76,6 +99,16 @@ local function clip(name, duration, action)
 	elseif name == "FireSurf" then
 		assert(last - first > 2.65, "Fire Surf ended early")
 		result.surfSeconds = math.round((last - first) * 100) / 100
+	end
+	if crown then
+		result.crownDegrees[name] = {minimum = low, maximum = high}
+		if reduced then
+			assert(high < .1, "Crown sway stayed active with reduced motion")
+		elseif name == "Ready" then
+			assert(high - low > 1, "Crown was static at idle")
+		elseif name == "Sprint" then
+			assert(high > 18 and high > result.crownDegrees.Ready.maximum, "Crown did not lean back during sprint")
+		end
 	end
 	result.movingBones[name] = count
 	result.samples += frames

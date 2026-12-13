@@ -4,6 +4,8 @@ local Players = game:GetService("Players")
 local Run = game:GetService("RunService")
 local Gui = game:GetService("GuiService")
 local tracks = require(game:GetService("ReplicatedStorage"):WaitForChild("HeatblastClips"))
+local Fire = require(script.Parent:WaitForChild("HeatblastFire"))
+local vents = require(game:GetService("ReplicatedStorage"):WaitForChild("HeatblastVents"))
 local data, clips = tracks.data, tracks.clips
 local stride = 6 + #tracks.names * 8
 local read = buffer.readi16
@@ -22,6 +24,7 @@ local function bind(body, root)
 	end
 	local hips, origin = body:FindFirstChild("Pelvis", true), body:FindFirstChild("Root", true)
 	state.scale = (hips.WorldPosition - origin.WorldPosition).Magnitude / 1.41
+	state.fire = Fire.bind(body, root, state.scale, vents)
 	return state
 end
 
@@ -132,7 +135,7 @@ local function light(state, key, age)
 	end
 end
 
-local function step(p, root, state, now, dt)
+local function step(p, root, state, now, dt, distance)
 	local velocity = root.AssemblyLinearVelocity
 	local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
 	local moving = speed > 1.2
@@ -173,18 +176,25 @@ local function step(p, root, state, now, dt)
 		joint.bone.Transform = blend < 1 and joint.start:Lerp(target, blend) or target
 	end
 	if age then light(state, key, age) end
+	Fire.update(state.fire, speed, distance, dt)
+end
+
+local function release(p)
+	local state = rigs[p]
+	if state then Fire.destroy(state.fire) end
+	rigs[p] = nil
 end
 
 local function watch(p)
 	local function update()
 		active[p] = p:GetAttribute("ActiveAlien") == "Heatblast" or nil
-		if not active[p] then rigs[p] = nil end
+		if not active[p] then release(p) end
 	end
 	p:GetAttributeChangedSignal("ActiveAlien"):Connect(update)
 	update()
 end
 Players.PlayerAdded:Connect(watch)
-Players.PlayerRemoving:Connect(function(p) rigs[p], active[p] = nil, nil end)
+Players.PlayerRemoving:Connect(function(p) release(p) active[p] = nil end)
 for _, p in Players:GetPlayers() do watch(p) end
 
 Run.PreSimulation:Connect(function(dt)
@@ -194,13 +204,19 @@ Run.PreSimulation:Connect(function(dt)
 		local c = p.Character
 		local body = c and c:FindFirstChild("AlienBody")
 		local root = c and c:FindFirstChild("HumanoidRootPart")
-		if not body or not root or body:GetAttribute("RosterIndex") ~= 1 then rigs[p] = nil continue end
-		if p ~= Players.LocalPlayer and (root.Position - workspace.CurrentCamera.CFrame.Position).Magnitude > 320 then continue end
+		if not body or not root or body:GetAttribute("RosterIndex") ~= 1 then release(p) continue end
+		local camera = workspace.CurrentCamera
+		local distance = camera and (root.Position - camera.CFrame.Position).Magnitude or 0
 		local state = rigs[p]
-		if not state or state.body ~= body then
+		if state and state.body ~= body then release(p) state = nil end
+		if distance > 320 and p ~= Players.LocalPlayer then
+			if state then Fire.update(state.fire, 0, distance, dt) end
+			continue
+		end
+		if not state then
 			state = bind(body, root)
 			rigs[p] = state
 		end
-		if state then step(p, root, state, now, dt) end
+		if state then step(p, root, state, now, dt, distance) end
 	end
 end)
