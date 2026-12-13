@@ -1,6 +1,6 @@
 # Heatblast model and rig
 
-Open the [new model and Studio setup](remodel/README.md) for the current art pass. The [remodeled skin](remodel/Heatblast_Remodel.blend) keeps the chest dial, skeleton and 15 actions. Studio checkpoint **74** uses the [remodeled skin](remodel/Heatblast_Remodel.glb) with animated fire in slot 1. The earlier template remains in `ServerStorage.HeatblastBeforeRemodel.Original`.
+Open the [new model and Studio setup](remodel/README.md) for the current art pass. The [remodeled skin](remodel/Heatblast_Remodel.blend) keeps the chest dial, skeleton and 15 actions. Studio checkpoint **75** uses the [remodeled skin](remodel/Heatblast_Remodel.glb) with animated fire in slot 1. The earlier template remains in `ServerStorage.HeatblastBeforeRemodel.Original`.
 
 [Run and sprint in Studio](remodel/Heatblast_Studio_Run.mp4) · [Idle and fire in daylight and at night](remodel/Heatblast_Studio_Lighting.mp4)
 

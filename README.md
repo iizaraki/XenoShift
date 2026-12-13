@@ -18,7 +18,7 @@ The **10,000 × 10,000-stud** city has 99 skyscrapers, 88 large-footprint buildi
 
 [![Heatblast from the front, three-quarter view, side and back](assets/aliens/heatblast/remodel/Heatblast_Remodel_Turnaround.png)](assets/aliens/heatblast/remodel/README.md)
 
-[Watch the flame tips bend](assets/aliens/heatblast/remodel/Heatblast_Crown.gif) · [Inspect the new rig in action](assets/aliens/heatblast/remodel/Heatblast_Remodel_Action.png) · [Blender source, GLB and Studio setup](assets/aliens/heatblast/remodel/README.md). The 8,812-triangle model keeps all 15 clips. Select Heatblast in Studio checkpoint **74**. The fire on his head bends back as he sprints, and smaller flames follow 12 body cracks.
+[Watch the flame tips bend](assets/aliens/heatblast/remodel/Heatblast_Crown.gif) · [Inspect the new rig in action](assets/aliens/heatblast/remodel/Heatblast_Remodel_Action.png) · [Blender source, GLB and Studio setup](assets/aliens/heatblast/remodel/README.md). The 8,812-triangle model keeps all 15 clips. Select Heatblast in Studio checkpoint **75**. The fire on his head bends back as he sprints, and smaller flames follow 12 body cracks.
 
 [Watch the revised run and sprint](assets/aliens/heatblast/remodel/Heatblast_Studio_Run.mp4) · [Compare idle at noon and midnight](assets/aliens/heatblast/remodel/Heatblast_Studio_Lighting.mp4)
 

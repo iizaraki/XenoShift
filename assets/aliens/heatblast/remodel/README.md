@@ -30,11 +30,15 @@ The player's avatar animator could turn the head nearly 180° and reset the arms
 
 The in-game run and sprint add forward lean through the spine and chest. The arms alternate against the legs and the palms turn inward. These adjustments apply to the remodeled skin in Studio. The packed Blender clips still supply the foot contacts and combat timing.
 
+The imported thumbs sit on the wrong edges of the palms relative to the finger curl. The Studio controller reflects each posed thumb across the line from wrist to middle knuckle, then uses a neutral wrist during the arm swing. Keep this correction only for this import. If the source hands are rebuilt, check the thumb side before using the controller again. The GLB and Blender files retain the original pivots.
+
+![Right and left hands from opposite sides at rest](Heatblast_Studio_Hands.jpg)
+
 The crown and vents use the mesh's local bind pose so the first frame of a turn cannot displace them. The chest emblem renders on both sides. The fissures use emission strength 0.91 and tint RGB (255, 104, 66). The recordings use the same camera position for both lighting conditions. The city's normal day length and start hour are unchanged.
 
 ## Studio import
 
-**Already installed in place `111745467845008`, checkpoint 74**. Start Play and select Heatblast to use `ServerStorage.ParkedAlienRoster.Heatblast`. The installer below is for a fresh copy of the place with the earlier skin. No further upload is needed in this project.
+**Already installed in place `111745467845008`, checkpoint 75**. Start Play and select Heatblast to use `ServerStorage.ParkedAlienRoster.Heatblast`. The installer below is for a fresh copy of the place with the earlier skin. No further upload is needed in this project.
 
 | Asset | Roblox ID |
 | --- | --- |
@@ -68,6 +72,6 @@ blender -b --factory-startup --disable-autoexec assets/aliens/heatblast/remodel/
 
 The [Blender test](../../../../tools/tests/heatblast_remodel.py) checked 685 frames across all 15 actions. The worst frame had 22 of 13,249 edges outside 0.45–1.8 times rest length. All vertices have normalized weights with at most two influences. The GLB reimport matched the source weights, positions, triangles and joint origins. The rebuild reproduced the mesh hash.
 
-In Studio, the importer kept the 28 motion bones and weighted `FX_Crown`. The two unused palm marker bones stayed in Blender. The game uses the animated hand bones for its cast effects. In checkpoint 74 the solo test sampled 476 poses across 15 clips in 18.04 seconds. It detected 0° of unwanted head or wrist rotation across the animation step. The hands settled at the hips after Fire Surf. Peak front-to-back wrist separation on the weaker side was 2.40 studs running and 2.51 sprinting. The crown tipped 1.66–9.79° at idle and 22.25–27.91° in sprint. All three flames stayed attached. A separate check at seven headings kept the flame bases within 0.44 studs of the crown.
+In Studio, the importer kept the 28 motion bones and weighted `FX_Crown`. The two unused palm marker bones stayed in Blender. The game uses the animated hand bones for its cast effects. In checkpoint 75 the solo test sampled 814 poses across 15 clips in 17.47 seconds. A separate pass checked both thumbs on all 523 packed samples, with inward palms through idle, running and sprinting. It detected 0° of unwanted head or wrist rotation across the animation step. The hands settled at the hips after Fire Surf. Peak front-to-back wrist separation on the weaker side was 2.41 studs running and 2.58 sprinting. The crown tipped 1.51–9.53° at idle and 22.47–27.79° in sprint. All three flames stayed attached. A separate check at seven headings kept the flame bases within 0.44 studs of the crown.
 
 At 8, 80 and 160 studs the earlier distance test enabled 16, 1 and 0 emitters respectively. Returning to 6 studs re-enabled all 16. Reverting to human removed the skin, isolated controller and fire while retaining the avatar animator. The city and glow were checked at noon and midnight. A physical phone and a second player still need testing.

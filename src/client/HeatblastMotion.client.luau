@@ -24,10 +24,10 @@ for _, sign in {-1, 1} do
 	local side = sign == 1 and ".R" or ".L"
 	rest("Clavicle" .. side, 0, 0, 0)
 	rest("UpperArm" .. side, 5, 0, -4 * sign)
-	rest("Forearm" .. side, -26 - sign, 35 * sign, -12 * sign)
-	rest("Hand" .. side, 7, 10 * sign, 5 * sign)
+	rest("Forearm" .. side, -26 - sign, 72 * sign, -5 * sign)
+	rest("Hand" .. side, -9, 4 * sign, 10 * sign)
 	rest("Thumb" .. side, 0, 0, 0, .14)
-	for i = 1, 3 do rest("Finger" .. i .. side, 0, 0, 0, .32) end
+	for i = 1, 3 do rest("Finger" .. i .. side, 0, 0, 0, .17) end
 end
 
 -- The avatar Animator resolves joints under the entire character, including
@@ -45,6 +45,26 @@ local function isolate(body)
 	controller.Parent = body
 end
 
+-- The imported thumbs are on the opposite edge from the finger curl.
+-- Mirror each rigid digit in the palm's own frame, across the line
+-- from wrist to middle knuckle. Preserve its animated bend and spread.
+local function thumbCorrection(bone, side)
+	local hand = bone.Parent
+	local middle = hand["Finger2" .. side].Position.Unit
+	local across = hand["Finger3" .. side].Position - hand["Finger1" .. side].Position
+	local normal = (across - middle * middle:Dot(across)).Unit
+	local function mirror(v)
+		return v - 2 * v:Dot(normal) * normal
+	end
+	local bind = bone.CFrame
+	return function(pose)
+		local cf = bind * pose
+		-- Y points along the digit. Reversing X restores a right-handed frame.
+		return bind:ToObjectSpace(CFrame.fromMatrix(mirror(cf.Position),
+			-mirror(cf.XVector), mirror(cf.YVector), mirror(cf.ZVector)))
+	end
+end
+
 local function bind(body, root)
 	local state = {body = body, joints = {}, phase = 0, clock = 0, moving = 0}
 	-- The remodeled mesh is already aligned to the player's axes in slot 1.
@@ -60,7 +80,7 @@ local function bind(body, root)
 		-- this out of the wrist joint so the hands follow the elbow.
 		local turnPalm
 		if name == "Forearm.L" or name == "Forearm.R" then
-			local twist = name == "Forearm.L" and -1.32 or 1.32
+			local twist = name == "Forearm.L" and 1.36 or -1.36
 			turnPalm = basis * CFrame.Angles(0, twist, 0) * basis:Inverse()
 		end
 		state.joints[i] = {
@@ -77,8 +97,11 @@ local function bind(body, root)
 		isolate(body)
 		-- Discard any transforms written before the client saw the new body.
 		for _, joint in state.joints do
-			joint.start = CFrame.identity
-			joint.bone.Transform = CFrame.identity
+			if joint.name:match("^Thumb") then
+				joint.thumb = thumbCorrection(joint.bone, joint.name:sub(-2))
+			end
+			joint.start = joint.thumb and joint.thumb(CFrame.identity) or CFrame.identity
+			joint.bone.Transform = joint.start
 		end
 		local tip = body:FindFirstChild("FX_Crown", true)
 		if tip then tip.Transform = CFrame.identity end
@@ -213,10 +236,11 @@ local function runPose(joint, rotation, fast, wave)
 		pitch = -14 - 5 * drive + 2 * drive * drive
 		rotation *= joint.turnPalm
 	elseif name == "Hand.L" or name == "Hand.R" then
-		local inward = name == "Hand.L" and -1 or 1
-		return CFrame.Angles(math.rad(-9), .31 * inward, 0) * rotation
+		-- Align the wrist-to-middle-knuckle line with the swinging forearm.
+		local side = name == "Hand.L" and -1 or 1
+		return CFrame.Angles(math.rad(-9), 0, math.rad(10 * side))
 	elseif joint.digit then
-		return CFrame.identity:Lerp(rotation, .4)
+		return CFrame.identity:Lerp(rotation, .43)
 	else
 		return rotation
 	end
@@ -282,6 +306,7 @@ local function step(p, root, state, now, dt, distance)
 			rotation = rotation:Lerp(pose(gait, state.phase * gait.intervals, i, state.scale), strideWeight)
 		end
 		local target = joint.inverse * rotation * joint.basis
+		if joint.thumb then target = joint.thumb(target) end
 		joint.bone.Transform = blend < 1 and joint.start:Lerp(target, blend) or target
 	end
 	if age then light(state, key, age) end

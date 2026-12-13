@@ -34,6 +34,32 @@ if crown then
 	assert(#endpoints == 3 and vents == 12, "Missing flame anchors")
 	result.crownDegrees = {}
 end
+-- The thumb belongs on the Finger3 side of the wrist-to-knuckle line.
+-- A steady wrist alone cannot distinguish a left hand from a right hand.
+local function checkHands(name, settled)
+	local mesh = body.PrimaryPart.CFrame
+	for i, wrist in hands do
+		local side = i == 1 and ".L" or ".R"
+		local function offset(digit)
+			return mesh:VectorToObjectSpace(wrist[digit .. side].TransformedWorldCFrame.Position
+				- wrist.TransformedWorldCFrame.Position)
+		end
+		local middle = offset("Finger2").Unit
+		local edge = offset("Finger3") - offset("Finger1")
+		local radial = (edge - middle * edge:Dot(middle)).Unit
+		local thumb = offset("Thumb").Unit
+		assert(radial:Dot(thumb) > .5, "Thumb on wrong side during " .. name .. side)
+		if settled then
+			-- The two mirrored hands have opposite winding. In the mesh
+			-- frame both cross products point along -X when palms face in.
+			assert(radial:Cross(middle).X < -.6, "Palm turned out during " .. name .. side)
+			if name == "Ready" then
+				assert(thumb.Z < -.45, "Thumb pointing back at idle" .. side)
+			end
+		end
+	end
+end
+
 -- Measure in mesh space so turning the player cannot hide a twisted arm.
 local head = crown and assert(body:FindFirstChild("Head", true))
 local function checkIdle(reference)
@@ -100,6 +126,7 @@ local function clip(name, duration, action)
 			if action or t - first >= .11 then
 				frames += 1
 				if crown then
+					checkHands(name, (gait and t - first > .16) or (name == "Ready" and t - first > .3))
 					if name == "Ready" and t - first > .3 then checkIdle(wrists) end
 					if gait then
 						local mesh = body.PrimaryPart.CFrame
@@ -236,6 +263,7 @@ local ok, reason = pcall(function()
 		task.wait(.85)
 		assert(body:GetAttribute("PlayingClip") == "Ready", "Unstable recovery after Fire Surf")
 		checkIdle({})
+		checkHands("Ready", true)
 	end
 end)
 stop()
