@@ -54,6 +54,9 @@
       },
       "HeatblastMotion": {
         "$path": "../../src/client/HeatblastMotion.client.luau"
+      },
+      "HeatblastFire": {
+        "$path": "../../src/client/HeatblastFire.luau"
       }
     },
     "ReplicatedStorage": {
@@ -75,6 +78,9 @@
       },
       "HeatblastClips": {
         "$path": "../../src/shared/HeatblastClips.luau"
+      },
+      "HeatblastVents": {
+        "$path": "../../src/shared/HeatblastVents.luau"
       }
     }
   }
