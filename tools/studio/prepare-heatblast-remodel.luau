@@ -157,8 +157,10 @@ if part.MeshId == "rbxassetid://118165540766732" then
 	assert(bones.FX_Crown and bones.FX_Crown:IsDescendantOf(bones.Head), "Missing weighted flame joint")
 	assert(appearance and appearance.ColorMap == "rbxassetid://111713701766133", "Unexpected Heatblast color map")
 	appearance.EmissiveMaskContent = Content.fromUri("rbxassetid://130329584314413")
-	appearance.EmissiveTint = Color3.fromRGB(255, 195, 94)
-	appearance.EmissiveStrength = 1.13
+	-- The upper chest inlay faces inward on this import.
+	part.DoubleSided = true
+	appearance.EmissiveTint = Color3.fromRGB(255, 104, 66)
+	appearance.EmissiveStrength = .91
 end
 assert((appearance and appearance.ColorMap ~= "") or part.TextureID ~= "", "Missing Heatblast color texture")
 print(string.format("Heatblast 28/28 bones, FX_Crown %s, height %.3f, mesh %s, color %s",

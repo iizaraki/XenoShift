@@ -11,19 +11,78 @@ local stride = 6 + #tracks.names * 8
 local read = buffer.readi16
 local rigs, active = {}, {}
 
+-- Ready shares the jab's starting guard. At rest, keep its breathing and
+-- weight shift, but open the fingers and let the arms hang off the shoulders.
+-- Store rotations in the same character axes as the sampled clips.
+local idle = {}
+local function rest(name, x, y, z, retain)
+	idle[name] = {pose = CFrame.Angles(math.rad(x), math.rad(y), math.rad(z)), weight = 1 - (retain or 0)}
+end
+rest("Head", 0, 0, 0, .17)
+rest("Neck", 0, 0, 0, .25)
+for _, sign in {-1, 1} do
+	local side = sign == 1 and ".R" or ".L"
+	rest("Clavicle" .. side, 0, 0, 0)
+	rest("UpperArm" .. side, 5, 0, -4 * sign)
+	rest("Forearm" .. side, -26 - sign, 35 * sign, -12 * sign)
+	rest("Hand" .. side, 7, 10 * sign, 5 * sign)
+	rest("Thumb" .. side, 0, 0, 0, .14)
+	for i = 1, 3 do rest("Finger" .. i .. side, 0, 0, 0, .32) end
+end
+
+-- The avatar Animator resolves joints under the entire character, including
+-- this skin's Head. Give the mounted model its own animation scope before
+-- sampling a pose. The hidden humanoid keeps its tracks for reversion.
+local function isolate(body)
+	local controller = body:FindFirstChildOfClass("AnimationController")
+	if not controller then
+		controller = Instance.new("AnimationController")
+		controller.Name = "HeatblastPoseController"
+	end
+	if not controller:FindFirstChildOfClass("Animator") then
+		Instance.new("Animator", controller)
+	end
+	controller.Parent = body
+end
+
 local function bind(body, root)
 	local state = {body = body, joints = {}, phase = 0, clock = 0, moving = 0}
+	-- The remodeled mesh is already aligned to the player's axes in slot 1.
+	-- Its weld may still be settling on the first replicated frame.
+	local remodeled = body:GetAttribute("HeatblastRemodel") == true
+	state.remodeled = remodeled
 	for i, name in tracks.names do
 		local bone = body:FindFirstChild(name, true)
 		if not bone or not bone:IsA("Bone") then return end
-		local basis = root.CFrame:ToObjectSpace(bone.WorldCFrame).Rotation
+		local basis = if remodeled then Fire.bindPose(bone).Rotation
+			else root.CFrame:ToObjectSpace(bone.WorldCFrame).Rotation
+		-- Turn the palms inward around the length of the forearm. Keep
+		-- this out of the wrist joint so the hands follow the elbow.
+		local turnPalm
+		if name == "Forearm.L" or name == "Forearm.R" then
+			local twist = name == "Forearm.L" and -1.32 or 1.32
+			turnPalm = basis * CFrame.Angles(0, twist, 0) * basis:Inverse()
+		end
 		state.joints[i] = {
-			bone = bone, basis = basis, inverse = basis:Inverse(), start = bone.Transform,
+			name = name, bone = bone, basis = basis, inverse = basis:Inverse(), start = bone.Transform,
+			idle = remodeled and idle[name], turnPalm = turnPalm,
+			digit = name:match("^Finger") or name:match("^Thumb"),
 			leg = name == "Pelvis" or name:match("^Thigh") or name:match("^Shin") or name:match("^Foot"),
 		}
 	end
 	local hips, origin = body:FindFirstChild("Pelvis", true), body:FindFirstChild("Root", true)
-	state.scale = (hips.WorldPosition - origin.WorldPosition).Magnitude / 1.41
+	state.scale = if remodeled then (Fire.bindPose(hips).Position - Fire.bindPose(origin).Position).Magnitude / 1.41
+		else (hips.WorldPosition - origin.WorldPosition).Magnitude / 1.41
+	if remodeled then
+		isolate(body)
+		-- Discard any transforms written before the client saw the new body.
+		for _, joint in state.joints do
+			joint.start = CFrame.identity
+			joint.bone.Transform = CFrame.identity
+		end
+		local tip = body:FindFirstChild("FX_Crown", true)
+		if tip then tip.Transform = CFrame.identity end
+	end
 	state.fire = Fire.bind(body, root, state.scale, vents)
 	return state
 end
@@ -135,10 +194,42 @@ local function light(state, key, age)
 	end
 end
 
+-- Lower the shoulders around the spine while retaining the baked foot
+-- contacts. The neck counters most of the lean. Drive each elbow back
+-- as the foot on the same side lands, with the other hand moving forward.
+local function runPose(joint, rotation, fast, wave)
+	local name = joint.name
+	local lean = fast and 20 or 16
+	local pitch
+	if name == "Spine" then pitch = -.62 * lean
+	elseif name == "Chest" then pitch = -.38 * lean
+	elseif name == "Neck" then pitch = .63 * lean
+	elseif name == "Head" then pitch = .23 * lean
+	elseif name == "UpperArm.L" or name == "UpperArm.R" then
+		local drive = name == "UpperArm.L" and wave or -wave
+		pitch = -5 - 4 * drive
+	elseif name == "Forearm.L" or name == "Forearm.R" then
+		local drive = name == "Forearm.L" and wave or -wave
+		pitch = -14 - 5 * drive + 2 * drive * drive
+		rotation *= joint.turnPalm
+	elseif name == "Hand.L" or name == "Hand.R" then
+		local inward = name == "Hand.L" and -1 or 1
+		return CFrame.Angles(math.rad(-9), .31 * inward, 0) * rotation
+	elseif joint.digit then
+		return CFrame.identity:Lerp(rotation, .4)
+	else
+		return rotation
+	end
+	return CFrame.Angles(math.rad(pitch), 0, 0) * rotation
+end
+
 local function step(p, root, state, now, dt, distance)
 	local velocity = root.AssemblyLinearVelocity
 	local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
-	local moving = speed > 1.2
+	-- Avoid repeatedly raising the arms when the root jitters at rest.
+	local threshold = state.remodeled and (state.inStride and .75 or 1.6) or 1.2
+	local moving = speed > threshold
+	state.inStride = moving
 	local sprint = p:GetAttribute("HeatblastSprint") and not p:GetAttribute("Blocking")
 	local gaitName = sprint and "Sprint" or "Run"
 	local gait = clips[gaitName]
@@ -150,8 +241,20 @@ local function step(p, root, state, now, dt, distance)
 	end
 	state.moving += math.clamp((moving and 1 or 0) - state.moving, -dt*9, dt*9)
 	local key, age, token = choose(p, now)
+	-- Keep the guard between consecutive hits, then gradually relax.
+	if key then state.lowerAfter = now + .3 end
 	if not key then key = moving and gaitName or "Ready" end
+	local relaxed = 0
+	if key == "Ready" then
+		relaxed = math.clamp((now - (state.lowerAfter or 0)) / .42, 0, 1)
+		relaxed = relaxed * relaxed * (3 - 2 * relaxed)
+	end
 	if state.key ~= key or state.token ~= token then
+		state.fade = clips[key].loop and .11 or .058
+		if state.remodeled then
+			if key == "Ready" then state.fade = .23
+			elseif state.key == "Ready" then state.fade = .115 end
+		end
 		state.key, state.token, state.clock, state.lit = key, token, 0, false
 		state.body:SetAttribute("PlayingClip", key)
 		for _, joint in state.joints do joint.start = joint.bone.Transform end
@@ -161,12 +264,18 @@ local function step(p, root, state, now, dt, distance)
 	local frame = (age or state.clock) * clip.fps
 	if key == gaitName then frame = state.phase * gait.intervals end
 	frame = clip.loop and frame % clip.intervals or math.min(clip.intervals, frame)
-	local blend = math.min(1, state.clock / (clip.loop and .11 or .058))
+	local blend = math.min(1, state.clock / state.fade)
 	blend = blend*blend*(3-2*blend)
+	local swing = state.remodeled and key == gaitName and math.cos(state.phase * 2 * math.pi + .12)
 	local strideWeight = state.moving
 	if key == "FireSurf" then strideWeight = 0 end
 	for i, joint in state.joints do
 		local rotation = pose(clip, frame, i, state.scale)
+		if swing then
+			rotation = runPose(joint, rotation, sprint, swing)
+		elseif joint.idle and relaxed > 0 then
+			rotation = rotation:Lerp(joint.idle.pose, relaxed * joint.idle.weight)
+		end
 		-- Keep the legs running through a moving jab or block. A stationary
 		-- cast retains the animator's planted feet, hip drive and weight shift.
 		if joint.leg and strideWeight > 0 and clip ~= gait then

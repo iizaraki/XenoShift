@@ -1,5 +1,5 @@
 -- Solo Studio Play > Client. Select Heatblast with fresh cooldowns, then
--- stand still on a level street with at least 55 clear studs toward world -Z.
+-- stand still on a level street with at least 70 clear studs toward world -Z.
 local Run = game:GetService("RunService")
 local Replicated = game:GetService("ReplicatedStorage")
 local p = game.Players.LocalPlayer
@@ -34,6 +34,44 @@ if crown then
 	assert(#endpoints == 3 and vents == 12, "Missing flame anchors")
 	result.crownDegrees = {}
 end
+-- Measure in mesh space so turning the player cannot hide a twisted arm.
+local head = crown and assert(body:FindFirstChild("Head", true))
+local function checkIdle(reference)
+	local base = body.PrimaryPart.CFrame
+	for index, bone in {hands[1], hands[2], head} do
+		local frame = base:ToObjectSpace(bone.TransformedWorldCFrame)
+		local first = reference[bone] or frame
+		reference[bone] = first
+		local angle = math.deg(select(2, first:ToObjectSpace(frame):ToAxisAngle()))
+		result.idleDegrees = math.max(result.idleDegrees or 0, angle)
+		assert(angle < 5, bone.Name .. " twisted at idle")
+		if bone ~= head then
+			local side = index == 1 and -1 or 1
+			assert(frame.Y < -.15 and frame.X * side > .8, bone.Name .. " did not relax at the hip")
+			assert((first.Position - frame.Position).Magnitude < .14, bone.Name .. " drifted at idle")
+		end
+	end
+end
+
+-- A normal post-simulation sample can miss the avatar Animator stealing
+-- these joints during animation evaluation. Check both sides of that step.
+local function checkOwnership()
+	local controller = body:FindFirstChildOfClass("AnimationController")
+	assert(controller and controller:FindFirstChildOfClass("Animator"), "Missing isolated animator")
+	local peak = 0
+	for _ = 1, 12 do
+		Run.PreAnimation:Wait()
+		local h, left, right = head.Transform, hands[1].Transform, hands[2].Transform
+		Run.PreSimulation:Wait()
+		for i, frame in {h, left, right} do
+			local joint = i == 1 and head or hands[i - 1]
+			peak = math.max(peak, math.deg(select(2, frame:ToObjectSpace(joint.Transform):ToAxisAngle())))
+		end
+	end
+	result.idleOverrideDegrees = peak
+	assert(peak < 5, "Avatar animation interrupted the idle pose")
+end
+
 local function clip(name, duration, action)
 	local low, high = math.huge, 0
 	local requested = now()
@@ -41,6 +79,11 @@ local function clip(name, duration, action)
 	local refs, moved, wrists = {}, {}, {}
 	local frames, count = 0, 0
 	local guardLift = 0
+	local gait = crown and (name == "Run" or name == "Sprint")
+	local reach = {0, 0}
+	local hip = gait and body:FindFirstChild("Pelvis", true)
+	local feet = gait and {body:FindFirstChild("Foot.L", true), body:FindFirstChild("Foot.R", true)}
+	local lean = 0
 	repeat
 		Run.PostSimulation:Wait()
 		local t = now()
@@ -57,11 +100,30 @@ local function clip(name, duration, action)
 			if action or t - first >= .11 then
 				frames += 1
 				if crown then
+					if name == "Ready" and t - first > .3 then checkIdle(wrists) end
+					if gait then
+						local mesh = body.PrimaryPart.CFrame
+						local function depth(joint)
+							return mesh:PointToObjectSpace(joint.TransformedWorldCFrame.Position).Z
+						end
+						lean = math.max(lean, depth(hip) - depth(head))
+						-- The hand on the side of the leading foot should swing back.
+						for i, wrist in hands do
+							if depth(feet[i]) < depth(feet[3-i]) then
+								reach[i] = math.max(reach[i], depth(wrist) - depth(hands[3-i]))
+							end
+						end
+					end
 					local angle = math.deg(select(2, crown.Transform:ToAxisAngle()))
 					low, high = math.min(low, angle), math.max(high, angle)
 					for _, beam in endpoints do
 						local length = (beam.Attachment1.WorldPosition - beam.Attachment0.WorldPosition).Magnitude
 						assert(beam.Enabled and length > .27 and length < 1.12, "Crown detached during " .. name)
+						if name == "Ready" then
+							-- Length alone cannot detect a whole jet floating beside the head.
+							local gap = (beam.Attachment0.WorldPosition - crown.TransformedWorldCFrame.Position).Magnitude
+							assert(gap < .56, "Flame detached from crown at spawn")
+						end
 					end
 				end
 				for _, bone in bones do
@@ -100,6 +162,11 @@ local function clip(name, duration, action)
 		assert(last - first > 2.65, "Fire Surf ended early")
 		result.surfSeconds = math.round((last - first) * 100) / 100
 	end
+	if gait then
+		local swing = math.min(reach[1], reach[2])
+		assert(swing > 1.9 and lean > (name == "Run" and .7 or .95), name .. " lost arm swing or torso lean")
+		result[name] = {swingStuds = swing, forwardStuds = lean}
+	end
 	if crown then
 		result.crownDegrees[name] = {minimum = low, maximum = high}
 		if reduced then
@@ -127,18 +194,19 @@ local function stop()
 	if guard then input:FireServer("Guard", false) guard = false end
 end
 local ok, reason = pcall(function()
-	clip("Ready", .85)
+	if crown then checkOwnership() end
+	clip("Ready", crown and 2.6 or .85)
 	local start = root.Position
 	moving = true
 	Run:BindToRenderStep("HeatblastTestMovement", Enum.RenderPriority.Input.Value + 1, function()
 		p:Move(Vector3.new(0, 0, -1), false)
 	end)
-	clip("Run", .55)
+	clip("Run", crown and .8 or .55)
 	assert(start.Z - root.Position.Z > 1, "Run blocked")
 	start = root.Position
 	sprint = true
 	input:FireServer("Sprint", true)
-	clip("Sprint", .55)
+	clip("Sprint", crown and .75 or .55)
 	assert(p:GetAttribute("HeatblastSprint") and start.Z - root.Position.Z > 1, "Sprint blocked or not admitted")
 	stop()
 	task.wait(.2)
@@ -164,6 +232,11 @@ local ok, reason = pcall(function()
 	input:FireServer("Ultra", true)
 	clip("FireSurf", 3, true)
 	assert(body:GetAttribute("PlayingClip") == "Ready", "Did not return to Ready after Fire Surf")
+	if crown then
+		task.wait(.85)
+		assert(body:GetAttribute("PlayingClip") == "Ready", "Unstable recovery after Fire Surf")
+		checkIdle({})
+	end
 end)
 stop()
 result.elapsed = math.round((now() - began) * 100) / 100

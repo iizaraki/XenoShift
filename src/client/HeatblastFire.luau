@@ -5,8 +5,8 @@ local Fire = {}
 local colors = ColorSequence.new({
 	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 248, 150)),
 	ColorSequenceKeypoint.new(.28, Color3.fromRGB(255, 226, 59)),
-	ColorSequenceKeypoint.new(.67, Color3.fromRGB(255, 170, 19)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 97, 10)),
+	ColorSequenceKeypoint.new(.67, Color3.fromRGB(255, 144, 18)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 79, 8)),
 })
 local fade = NumberSequence.new({
 	NumberSequenceKeypoint.new(0, .48),
@@ -34,17 +34,17 @@ local function flame(base, crown, core, unit)
 	e.Enabled = false
 	e.Texture = "rbxasset://textures/particles/fire_main.dds"
 	e.Color, e.Transparency = colors, fade
-	e.LightEmission, e.LightInfluence, e.Brightness = .58, 0, crown and 1.4 or 1.9
+	e.LightEmission, e.LightInfluence, e.Brightness = .58, 0, crown and 2.1 or 2.0
 	e.LockedToPart = true
 	e.EmissionDirection = Enum.NormalId.Right
 	e.SpreadAngle = crown and Vector2.new(16, 12) or Vector2.new(26, 21)
 	e.Rotation, e.RotSpeed = NumberRange.new(-24, 24), NumberRange.new(-85, 85)
 	e.Rate = core and 21 or crown and 13 or 11
 	e.Lifetime = crown and NumberRange.new(.16, .23) or NumberRange.new(.14, .22)
-	local speed = (core and 2.95 or crown and 2.1 or .83) * unit
+	local speed = (core and 3.55 or crown and 2.55 or .94) * unit
 	e.Speed = NumberRange.new(.63 * speed, speed)
 	e.Acceleration = Vector3.yAxis * (crown and 5 or 2.5) * unit
-	local width = (core and .38 or crown and .26 or .20) * unit
+	local width = (core and .61 or crown and .42 or .23) * unit
 	e.Size = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, width * .63),
 		NumberSequenceKeypoint.new(.2, width, width * .12),
@@ -54,6 +54,15 @@ local function flame(base, crown, core, unit)
 	e.Parent = base
 	return e
 end
+
+-- The three generated head vents are deep inside the solid flame. Lift the
+-- jets to the curved surface in bind-pose axes (same units as the vent map).
+-- Pivot around the animated flame joint so running never leaves a jet behind.
+local crestOffsets = {
+	[-1] = Vector3.new(-.042, .155, .002),
+	[0] = Vector3.new(.105, .235, .069),
+	[1] = Vector3.new(.077, .147, .048),
+}
 
 local function crown(v, unit)
 	-- Three narrow highlights lift off the sculpted flames above the brow.
@@ -65,11 +74,11 @@ local function crown(v, unit)
 	beam.LightInfluence, beam.LightEmission, beam.Brightness = 0, .38, 1.25
 	beam.Color = colors
 	beam.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, .65), NumberSequenceKeypoint.new(.45, .48),
-		NumberSequenceKeypoint.new(.81, .58), NumberSequenceKeypoint.new(1, 1),
+		NumberSequenceKeypoint.new(0, .65), NumberSequenceKeypoint.new(.45, .36),
+		NumberSequenceKeypoint.new(.78, .72), NumberSequenceKeypoint.new(1, 1),
 	})
-	beam.Width0, beam.Width1 = (v.core and .24 or .16) * unit, .01
-	beam.CurveSize0, beam.CurveSize1 = .35 * v.height, .4 * v.height
+	beam.Width0, beam.Width1 = (v.core and .29 or .20) * unit, .01
+	beam.CurveSize0, beam.CurveSize1 = .43 * v.height, .32 * v.height
 	beam.Parent = v.base
 	v.beam = beam
 	if not v.core then return end
@@ -92,6 +101,18 @@ local function crown(v, unit)
 	v.light = light
 end
 
+-- The carrier weld can still be aligning when AlienBody replicates. Bone
+-- world frames also include ancestor animation. Compose local rest frames
+-- on the imported MeshPart so neither changes the permanent binding.
+function Fire.bindPose(bone)
+	local frame = CFrame.identity
+	while bone and bone:IsA("Bone") do
+		frame = bone.CFrame * frame
+		bone = bone.Parent
+	end
+	return frame
+end
+
 function Fire.bind(body, root, scale, vents)
 	if body:GetAttribute("HeatblastRemodel") ~= true then return end
 	local unit = scale / 1.74
@@ -99,7 +120,7 @@ function Fire.bind(body, root, scale, vents)
 	-- Only the tip weights use this joint. Older imports may omit it.
 	local tip = body:FindFirstChild("FX_Crown", true)
 	if tip and tip:IsA("Bone") then
-		local basis = root.CFrame:ToObjectSpace(tip.WorldCFrame).Rotation
+		local basis = Fire.bindPose(tip).Rotation
 		state.tip = {bone = tip, rest = tip.Transform, basis = basis, inverse = basis:Inverse()}
 	end
 	local center
@@ -114,7 +135,8 @@ function Fire.bind(body, root, scale, vents)
 		local part = bone:FindFirstAncestorWhichIsA("BasePart")
 		if not part then continue end
 		-- Vents are offsets from the bind-pose bone head in root axes.
-		local basis = root.CFrame:ToObjectSpace(bone.WorldCFrame).Rotation
+		local bind = Fire.bindPose(bone)
+		local basis = bind.Rotation
 		local isCrown = vent.kind == "crown"
 		local v = {
 			bone = bone, part = part, core = vent == center,
@@ -125,7 +147,10 @@ function Fire.bind(body, root, scale, vents)
 		v.flame = flame(v.base, isCrown, v.core, unit)
 		if isCrown then
 			v.side = v.core and 0 or math.sign(vent.point.X)
-			v.height = unit * (v.core and .82 or v.side < 0 and .46 or .57)
+			v.height = unit * (v.core and .71 or v.side < 0 and .52 or .48)
+			local origin = bind.Position + (vent.point + crestOffsets[v.side]) * scale
+			v.bone = state.tip and state.tip.bone or bone
+			v.point = Fire.bindPose(v.bone):PointToObjectSpace(origin)
 			v.phase = i * 2.4
 			crown(v, unit)
 		end
@@ -196,13 +221,13 @@ function Fire.update(state, speed, distance, dt)
 			local wave = reduced and 0 or math.sin(10*t + v.phase)
 			local flicker = reduced and 0 or .65 * math.sin(15*t + v.phase) + .35 * math.sin(27*t - v.phase)
 			local drift = back * (.055 + .37 * lean) + right * (.12 * sway)
-			local bend = right * (.21 * v.side + .15 * wave)
+			local bend = right * (.14 * v.side + .28 * wave)
 			local endPoint = point + (up * (1 + .10 * flicker - .09 * lean) + drift + bend * .48) * v.height
-			v.base.CFrame = along(point, up + drift + bend * 1.5)
-			v.tip.CFrame = along(endPoint, up + drift + bend * 2 + right * (.31 * flicker))
+			v.base.CFrame = along(point, up + drift + bend * 1.08)
+			v.tip.CFrame = along(endPoint, up + drift - bend * 2.25 + right * (.39 * flicker))
 			if v.light and level == 3 then v.light.Brightness = .43 + .07 * flicker end
 		else
-			v.base.CFrame = along(point + normal * (.012 * unit), normal + up * .68)
+			v.base.CFrame = along(point + normal * (.024 * unit), normal + up * .68)
 		end
 	end
 	state.level = level

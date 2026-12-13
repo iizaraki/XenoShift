@@ -20,9 +20,21 @@ The close-up replays rotations sampled from the Studio controller on the Blender
 | Scale | 3.665 m high in Blender, Z up, facing −Y. Slot 1 is 6.5 studs including the flame. |
 | Playback | Actions stay in the Blender file and in the game’s packed clips. The GLB holds the skinned rest pose. |
 
+## Studio movement and lighting
+
+[Watch the run and sprint](Heatblast_Studio_Run.mp4) · [Compare the idle pose at noon and midnight](Heatblast_Studio_Lighting.mp4)
+
+[![Heatblast standing in the city at noon and midnight](Heatblast_Studio_Lighting.jpg)](Heatblast_Studio_Lighting.mp4)
+
+The player's avatar animator could turn the head nearly 180° and reset the arms between animation and simulation. `HeatblastMotion` now isolates the mounted rig under a local `AnimationController`. The default animator stays with the player's avatar. A rest pose lowers the hands and steadies the head while the chest breathes. Heatblast keeps his guard between punches and then eases back to rest.
+
+The in-game run and sprint add forward lean through the spine and chest. The arms alternate against the legs and the palms turn inward. These adjustments apply to the remodeled skin in Studio. The packed Blender clips still supply the foot contacts and combat timing.
+
+The crown and vents use the mesh's local bind pose so the first frame of a turn cannot displace them. The chest emblem renders on both sides. The fissures use emission strength 0.91 and tint RGB (255, 104, 66). The recordings use the same camera position for both lighting conditions. The city's normal day length and start hour are unchanged.
+
 ## Studio import
 
-**Already installed in place `111745467845008`, checkpoint 71**. Start Play and select Heatblast to use `ServerStorage.ParkedAlienRoster.Heatblast`. The installer below is for a fresh copy of the place with the earlier skin. No further upload is needed in this project.
+**Already installed in place `111745467845008`, checkpoint 74**. Start Play and select Heatblast to use `ServerStorage.ParkedAlienRoster.Heatblast`. The installer below is for a fresh copy of the place with the earlier skin. No further upload is needed in this project.
 
 | Asset | Roblox ID |
 | --- | --- |
@@ -38,7 +50,7 @@ The Cloud importer brought in a 3.665-stud character with an invalid emission re
 
 1. To test another import in a place with the older template, import **Heatblast_Remodel.glb** as one skinned mesh with textures. Preserve bone names including `.L` and `.R`. Verify a color map or texture is present. Leave the original roster entry in place.
 2. Select just the outer imported Model. In Edit mode use [prepare-heatblast-remodel.luau](../../../../tools/studio/prepare-heatblast-remodel.luau) in the Command Bar with `MODE = "check"` first. Verify orientation, height, the 28 required bones and the flame joint. Then use `MODE = "install"` once. The script clones the imported MeshPart, sets `HeatblastRemodel` on the new template and preserves the previous template and raw import under `ServerStorage.HeatblastBeforeRemodel`.
-3. Start a fresh solo Play session. Select Heatblast. Watch the crown at idle and while holding **Shift** to sprint. Hold **F** to guard, punch, try **1–5** and **R**, then revert to check cleanup. Use the [Studio animation test](../../../../tools/studio/play-heatblast.luau) on clear ground.
+3. Start a fresh solo Play session. Select Heatblast. Watch the crown at idle and while holding **Shift** to sprint. Hold **F** to guard, punch, try **1–5** and **R**, then revert to check cleanup. Use the [Studio animation test](../../../../tools/studio/play-heatblast.luau) on the client with fresh cooldowns and at least 70 studs of flat street clear toward world −Z.
 4. To roll back, stop Play and run the same installer with `MODE = "restore"`. The original returns to slot 1, the raw import to its previous Workspace parent and the retired skin to ServerStorage.
 
 [HeatblastMotion](../../../../src/client/HeatblastMotion.client.luau) runs [HeatblastFire](../../../../src/client/HeatblastFire.luau) after posing the rig. [HeatblastVents](../../../../src/shared/HeatblastVents.luau) maps three crown jets and twelve body seams into the animated bone frames. Close up, the client adds sparks and one small light. Beyond 64 studs it keeps the head beams and one emitter. Beyond 155 studs it disables all fire effects. Reduced motion keeps steady beams and removes the sway. Keep the [Rojo package](../../../../tools/studio/transformations.project.json) and vent positions together.
@@ -56,6 +68,6 @@ blender -b --factory-startup --disable-autoexec assets/aliens/heatblast/remodel/
 
 The [Blender test](../../../../tools/tests/heatblast_remodel.py) checked 685 frames across all 15 actions. The worst frame had 22 of 13,249 edges outside 0.45–1.8 times rest length. All vertices have normalized weights with at most two influences. The GLB reimport matched the source weights, positions, triangles and joint origins. The rebuild reproduced the mesh hash.
 
-In Studio, the importer kept the 28 motion bones and weighted `FX_Crown`. The two unused palm marker bones stayed in Blender. The game uses the animated hand bones for its cast effects. A solo Play run sampled 670 poses over 14.23 seconds and checked three attached crown beams through all 15 clips. The tip rotated 2.69–6.19° at idle and 22.50–26.01° while sprinting. At 8, 80 and 160 studs the client enabled 16, 1 and 0 emitters respectively. Returning to 6 studs re-enabled all 16. Reverting to human removed the model and its fire.
+In Studio, the importer kept the 28 motion bones and weighted `FX_Crown`. The two unused palm marker bones stayed in Blender. The game uses the animated hand bones for its cast effects. In checkpoint 74 the solo test sampled 476 poses across 15 clips in 18.04 seconds. It detected 0° of unwanted head or wrist rotation across the animation step. The hands settled at the hips after Fire Surf. Peak front-to-back wrist separation on the weaker side was 2.40 studs running and 2.51 sprinting. The crown tipped 1.66–9.79° at idle and 22.25–27.91° in sprint. All three flames stayed attached. A separate check at seven headings kept the flame bases within 0.44 studs of the crown.
 
-The mesh, color map, replacement emission mask and particle textures loaded. Studio’s capture showed the HUD over an empty viewport. Visually check the flame silhouette and light against the city by day and night. Phone and two-player checks remain open.
+At 8, 80 and 160 studs the earlier distance test enabled 16, 1 and 0 emitters respectively. Returning to 6 studs re-enabled all 16. Reverting to human removed the skin, isolated controller and fire while retaining the avatar animator. The city and glow were checked at noon and midnight. A physical phone and a second player still need testing.
